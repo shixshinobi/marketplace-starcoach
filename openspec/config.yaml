@@ -1,0 +1,18 @@
+schema: spec-driven
+context: |
+  Write artifacts in Persian. Keep code, file names, SHALL and WHEN/THEN in English.
+  Before writing artifacts, read GLOSSARY.md and docs/adr/ if they exist.
+  Use glossary terms exactly. If something conflicts with an ADR, flag it.
+rules:
+  proposal:
+    - Always state what is out of scope
+  tasks:
+    - Each task is a small vertical slice that names the behavior to test
+operations:
+  apply:
+    guidance:
+      - Follow the tdd skill for every task that changes behavior
+      - Use the diagnosing-bugs skill when a bug is not obvious
+  archive:
+    guidance:
+      - Confirm code-review was run and its findings were handled
