@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
+import { BrandMark } from "@/components/BrandMark/BrandMark";
 import { Button } from "@/components/Button/Button";
+import { Divider } from "@/components/Divider/Divider";
 import { Field } from "@/components/Field/Field";
+import { ItemCard } from "@/components/ItemCard/ItemCard";
+import { ReadinessTag } from "@/components/ReadinessTag/ReadinessTag";
+import { TileBand } from "@/components/TileBand/TileBand";
 import { formatBaha } from "@/lib/format";
+import type { Item } from "@/lib/item";
+import { SECTIONS } from "@/lib/sections";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -17,6 +24,27 @@ const COLOURS = [
   ["surface", "سطح"],
   ["ink", "متن"],
 ] as const;
+
+const ITEMS: Item[] = [
+  { id: "jug", name: "تنگ سفالی", baha: 350, photo: "/samples/jug.svg", readiness: "ready" },
+  {
+    id: "necklace",
+    name: "گردنبند مهره‌ای",
+    baha: 480,
+    photo: "/samples/necklace.svg",
+    readiness: "made-to-order",
+  },
+  { id: "pickles", name: "ترشی مخلوط", baha: 190, photo: "/samples/pickles.svg", readiness: "ready" },
+  { id: "wide", name: "تنگ پهن", baha: 1250, photo: "/samples/jug-wide.svg", readiness: "ready" },
+  {
+    id: "long",
+    name: "گلدان بزرگ سفالی با لعاب فیروزه‌ای و نقش بته‌جقه‌ی دست‌نگار برای کنار شومینه و ورودی خانه‌های قدیمی و حیاط‌های پر از شمعدانی",
+    baha: 2400,
+    photo: "/samples/jug.svg",
+    readiness: "made-to-order",
+  },
+  { id: "broken", name: "کوزه‌ی لعابی", photo: "/samples/missing.svg", readiness: "ready" },
+];
 
 export default function DesignSystemPage() {
   return (
@@ -37,6 +65,35 @@ export default function DesignSystemPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className={styles.section}>
+        <h2>نقش‌ها</h2>
+        <div className={styles.row}>
+          <BrandMark size={96} />
+          <BrandMark size={48} />
+          <BrandMark />
+        </div>
+        <Divider />
+        {SECTIONS.map(({ id, label }) => (
+          <figure key={id}>
+            <figcaption>{label}</figcaption>
+            <TileBand section={id} />
+          </figure>
+        ))}
+      </section>
+
+      <section className={styles.section}>
+        <h2>کارت ساخته</h2>
+        <div className={styles.cards}>
+          {ITEMS.map((item) => (
+            <ItemCard key={item.id} item={item} />
+          ))}
+        </div>
+        <div className={styles.row}>
+          <ReadinessTag readiness="ready" />
+          <ReadinessTag readiness="made-to-order" />
+        </div>
       </section>
 
       <section className={styles.section}>

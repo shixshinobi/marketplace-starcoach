@@ -1,0 +1,24 @@
+.band {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  background: var(--surface);
+}
+
+/* The light seam also keeps main and second apart: they are equally dark. */
+.tile {
+  aspect-ratio: 1;
+  outline: 1px solid var(--surface);
+  outline-offset: -1px;
+}
+
+.tile svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+@media (min-width: 768px) {
+  .band {
+    grid-template-columns: repeat(14, 1fr);
+  }
+}
