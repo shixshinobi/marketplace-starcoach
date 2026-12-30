@@ -16,3 +16,11 @@ export function formatBaha(baha?: number | null): string {
   ].filter(Boolean);
   return `${parts.join(" و ")} تومان`;
 }
+
+/** A phone number in readable groups: ۰۹۰۰ ۰۰۰ ۰۰۱. */
+export const formatPhone = (phone: string) =>
+  toPersianDigits(phone.replace(/^(\d{4})(\d{3})(\d+)$/, "$1 $2 $3"));
+
+/** A score out of 5: ۴٫۸ از ۵. */
+export const formatScore = (score: number) =>
+  `${toPersianDigits(score.toFixed(1)).replace(".", "٫")} از ۵`;

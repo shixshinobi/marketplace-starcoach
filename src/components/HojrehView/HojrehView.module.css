@@ -1,0 +1,20 @@
+.page {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.intro {
+  display: grid;
+  gap: var(--space-2);
+  max-inline-size: 65ch;
+}
+
+.city {
+  color: var(--main);
+  font-weight: 700;
+}
+
+.works {
+  display: grid;
+  gap: var(--space-4);
+}

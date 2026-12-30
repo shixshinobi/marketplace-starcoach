@@ -1,54 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
+import { allStill, band, orders, seen, tiles, watchTiles } from "./tiles";
 
 const go = (page: Page, name: string) =>
   page
     .getByRole("navigation", { name: "بخش‌های اصلی" })
     .getByRole("link", { name })
     .click({ noWaitAfter: true });
-const band = (page: Page) => page.locator("[data-phase]").first();
-
-/** Where every tile really is, and in which order the tiles stand. */
-const tiles = (page: Page) =>
-  band(page).evaluate((el) => {
-    const edge = el.getBoundingClientRect();
-    return [...el.querySelectorAll<HTMLElement>("[data-tile]")].map((tile) => {
-      const box = tile.getBoundingClientRect();
-      const { transform } = getComputedStyle(tile);
-      return {
-        id: tile.dataset.tile,
-        order: tile.style.order,
-        still: transform === "none" || transform === "matrix(1, 0, 0, 1, 0, 0)",
-        out: box.right <= edge.left || box.left >= edge.right,
-      };
-    });
-  });
-const allStill = async (page: Page) => (await tiles(page)).every((tile) => tile.still);
-const orders = async (page: Page) => (await tiles(page)).map((tile) => tile.order).join();
-
-/** Looks at the tiles in every frame from now on, whatever it is that moves them. */
-const watchTiles = (page: Page) =>
-  band(page).evaluate((el) => {
-    const w = window as unknown as { seen: { frames: number; moving: number } };
-    w.seen = { frames: 0, moving: 0 };
-    const look = () => {
-      w.seen.frames++;
-      const isMoving = [...el.querySelectorAll("[data-tile]")].some((tile) => {
-        const { transform, translate, rotate, scale } = getComputedStyle(tile);
-        return [transform, translate, rotate, scale].some((value) => value !== "none");
-      });
-      if (isMoving) w.seen.moving++;
-      requestAnimationFrame(look);
-    };
-    look();
-  });
-/** What `watchTiles` saw, once there was enough time for a whole motion. */
-const seen = async (page: Page) => {
-  await page.waitForTimeout(900);
-  return page.evaluate(
-    () => (window as unknown as { seen: { frames: number; moving: number } }).seen,
-  );
-};
-
 /** Holds back page data so that the next section is slow, as on a poor connection. */
 const slowDown = (page: Page, ms: number, pages = /_rsc=/) =>
   page.route(pages, async (route) => {
@@ -86,7 +43,7 @@ test("the new page can be pressed before the tiles are back", async ({ page }) =
       new Promise<{ phase?: string; reached: boolean }>((done) => {
         new MutationObserver((_, observer) => {
           const text = document.querySelector("main p");
-          if (!text?.textContent?.includes("پاسخش را همین‌جا")) return;
+          if (!text?.textContent?.includes("به‌زودی این‌جا می‌آید")) return;
           observer.disconnect();
           const box = text.getBoundingClientRect();
           // What a finger would touch there: nothing may lie over the page or make it inert.

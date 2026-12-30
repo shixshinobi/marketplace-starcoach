@@ -1,0 +1,18 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-3);
+}
+
+.sign {
+  display: grid;
+  align-content: start;
+  padding: var(--space-3) var(--space-4);
+  border-inline-start: 4px solid var(--accent);
+  background: var(--surface);
+  font-size: 14px;
+}
+
+.sign strong {
+  font-size: 16px;
+}

@@ -11,7 +11,8 @@
     "test": "node scripts/vitest.mjs run",
     "test:watch": "node scripts/vitest.mjs",
     "test:e2e": "playwright test",
-    "characters": "node scripts/optimize-characters.mjs"
+    "characters": "node scripts/optimize-characters.mjs",
+    "photos": "node scripts/optimize-photos.mjs"
   },
   "dependencies": {
     "next": "^16.5.3",

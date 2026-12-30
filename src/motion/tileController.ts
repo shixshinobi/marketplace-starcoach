@@ -85,6 +85,16 @@ export function createTileController(initial: SectionId, options: Options) {
       comeBackIfReady();
     },
 
+    /** Goes to a section's arrangement at once and drops any motion still going on. */
+    jump(section: SectionId) {
+      clearTimeout(moveTimer);
+      clearTimeout(waitTimer);
+      target = section;
+      arrived = true;
+      isOut = false;
+      if (state.phase !== "settled" || state.section !== section) change("settled", section);
+    },
+
     dispose() {
       clearTimeout(moveTimer);
       clearTimeout(waitTimer);

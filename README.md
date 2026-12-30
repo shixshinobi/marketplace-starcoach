@@ -28,6 +28,9 @@ npm run dev
 
 - **رنگ، فاصله و زمان حرکت:** `src/styles/tokens.css`؛ فقط زمان کاشی‌ها در `src/motion/tileController.ts` است
 - **اجزای مشترک:** `src/components`
+- **سازنده‌ها و ساخته‌های نمونه:** `src/data`
+- **قاعده‌های صافی و پیشکش:** `src/lib/browse.ts` و `src/lib/gifts.ts`
+- **عکس‌های نمونه:** `public/photos`؛ عکاس و مجوز هر کدام در `src/data/photoCredits.ts` است
 - **واژه‌ها:** `GLOSSARY.md`
 - **نمونه‌های طراحی:** `docs/design`
 - **مشخصات و تغییرها:** `openspec`

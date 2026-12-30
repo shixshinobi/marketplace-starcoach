@@ -8,7 +8,7 @@ import { ItemCard } from "@/components/ItemCard/ItemCard";
 import { ReadinessTag } from "@/components/ReadinessTag/ReadinessTag";
 import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { formatBaha } from "@/lib/format";
-import type { Item } from "@/lib/item";
+import type { CardItem } from "@/lib/item";
 import { FormDemo } from "./FormDemo";
 import { MomentDemo } from "./MomentDemo";
 import { MotionDemo } from "./MotionDemo";
@@ -28,25 +28,23 @@ const COLOURS = [
   ["ink", "متن"],
 ] as const;
 
-const ITEMS: Item[] = [
-  { id: "jug", name: "تنگ سفالی", baha: 350, photo: "/samples/jug.svg", readiness: "ready" },
+const ITEMS: CardItem[] = [
+  { id: "jug", name: "تنگ سفالی", baha: 350, photo: "/samples/jug.svg" },
   {
     id: "necklace",
     name: "گردنبند مهره‌ای",
     baha: 480,
     photo: "/samples/necklace.svg",
-    readiness: "made-to-order",
   },
-  { id: "pickles", name: "ترشی مخلوط", baha: 190, photo: "/samples/pickles.svg", readiness: "ready" },
-  { id: "wide", name: "تنگ پهن", baha: 1250, photo: "/samples/jug-wide.svg", readiness: "ready" },
+  { id: "pickles", name: "ترشی مخلوط", baha: 190, photo: "/samples/pickles.svg" },
+  { id: "wide", name: "تنگ پهن", baha: 1250, photo: "/samples/jug-wide.svg" },
   {
     id: "long",
     name: "گلدان بزرگ سفالی با لعاب فیروزه‌ای و نقش بته‌جقه‌ی دست‌نگار برای کنار شومینه و ورودی خانه‌های قدیمی و حیاط‌های پر از شمعدانی",
     baha: 2400,
     photo: "/samples/jug.svg",
-    readiness: "made-to-order",
   },
-  { id: "broken", name: "کوزه‌ی لعابی", photo: "/samples/missing.svg", readiness: "ready" },
+  { id: "broken", name: "کوزه‌ی لعابی", photo: "/samples/missing.svg" },
 ];
 
 const POSES: [Pose, string][] = [

@@ -134,6 +134,46 @@ describe("with reduced motion", () => {
   });
 });
 
+describe("jumping, for pages inside a section", () => {
+  it("changes the arrangement at once", () => {
+    const tiles = setup();
+    tiles.jump("messages");
+    vi.advanceTimersByTime(2000);
+    expect(seen).toEqual(["settled:messages"]);
+  });
+
+  it("says nothing when nothing changes", () => {
+    const tiles = setup();
+    tiles.jump("bazaar");
+    vi.advanceTimersByTime(2000);
+    expect(seen).toEqual([]);
+  });
+
+  it.each([
+    ["leaving", 100],
+    ["waiting", 1000],
+  ])("ends a motion that is still %s, and nothing of it comes later", (phase, ms) => {
+    const tiles = setup();
+    tiles.leave("messages");
+    vi.advanceTimersByTime(ms);
+    expect(seen.at(-1)).toBe(`${phase}:bazaar`);
+    tiles.jump("bazaar");
+    const said = [...seen];
+    expect(said.at(-1)).toBe("settled:bazaar");
+    vi.advanceTimersByTime(3000);
+    expect(seen).toEqual(said);
+  });
+
+  it("can move again afterwards", () => {
+    const tiles = setup();
+    tiles.jump("messages");
+    tiles.leave("hojreh");
+    tiles.arrive("hojreh");
+    vi.advanceTimersByTime(2000);
+    expect(seen.at(-1)).toBe("settled:hojreh");
+  });
+});
+
 it("goes quiet once disposed", () => {
   const tiles = setup();
   tiles.leave("messages");

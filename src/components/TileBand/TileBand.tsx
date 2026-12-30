@@ -41,6 +41,10 @@ function planFlights(band: HTMLElement): Flight[] {
   });
 }
 
+const stop = (tile: HTMLElement) => {
+  for (const running of tile.getAnimations()) running.cancel();
+};
+
 function leave(band: HTMLElement) {
   const easeOut = curve(band, "--ease-out");
   const easeInOut = curve(band, "--ease-in-out");
@@ -50,7 +54,7 @@ function leave(band: HTMLElement) {
     from: getComputedStyle(flight.tile).transform,
   }));
   for (const { tile, away, tilt, delay, from } of flights) {
-    for (const running of tile.getAnimations()) running.cancel();
+    stop(tile);
     const shake = from === "none" ? `rotate(${tilt * 7}deg) scale(0.95)` : from;
     tile.animate(
       [
@@ -66,7 +70,7 @@ function leave(band: HTMLElement) {
 function comeBack(band: HTMLElement) {
   const easeOut = curve(band, "--ease-out");
   for (const { tile, away, tilt, delay } of planFlights(band)) {
-    for (const running of tile.getAnimations()) running.cancel();
+    stop(tile);
     tile.animate(
       [
         { transform: away, easing: easeOut },
@@ -82,12 +86,18 @@ type TileBandProps = { section: SectionId; phase?: TilePhase };
 
 export function TileBand({ section, phase = "settled" }: TileBandProps) {
   const band = useRef<HTMLDivElement>(null);
+  const before = useRef(phase);
   const arrangement = ARRANGEMENTS[section];
 
   useLayoutEffect(() => {
     if (!band.current) return;
     if (phase === "leaving") leave(band.current);
     if (phase === "returning") comeBack(band.current);
+    // A motion that was dropped half-way: the tiles are still out, or on their way.
+    if (phase === "settled" && (before.current === "leaving" || before.current === "waiting")) {
+      band.current.querySelectorAll<HTMLElement>("[data-tile]").forEach(stop);
+    }
+    before.current = phase;
   }, [phase]);
 
   return (

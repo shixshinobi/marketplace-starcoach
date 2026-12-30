@@ -7,6 +7,9 @@ export const SECTIONS = [
 
 export type SectionId = (typeof SECTIONS)[number]["id"];
 
+/** Whether this is one of the three pages themselves and not a page inside them. */
+export const isMainPage = (pathname: string) => SECTIONS.some(({ href }) => href === pathname);
+
 /** The section a page belongs to. Inner pages, such as a ساخته, belong to the bazaar. */
 export function sectionOf(pathname: string): SectionId {
   const match = SECTIONS.find(

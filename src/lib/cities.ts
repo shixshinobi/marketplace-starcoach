@@ -1,0 +1,40 @@
+/** The cities a خریدار can choose: every provincial capital, and the towns of our سازنده‌ها. */
+export const CITIES = [
+  { id: "arak", name: "اراک" },
+  { id: "ardabil", name: "اردبیل" },
+  { id: "urmia", name: "ارومیه" },
+  { id: "isfahan", name: "اصفهان" },
+  { id: "ahvaz", name: "اهواز" },
+  { id: "ilam", name: "ایلام" },
+  { id: "bojnurd", name: "بجنورد" },
+  { id: "bandar-abbas", name: "بندرعباس" },
+  { id: "bushehr", name: "بوشهر" },
+  { id: "birjand", name: "بیرجند" },
+  { id: "tabriz", name: "تبریز" },
+  { id: "tehran", name: "تهران" },
+  { id: "khorramabad", name: "خرم‌آباد" },
+  { id: "rasht", name: "رشت" },
+  { id: "zahedan", name: "زاهدان" },
+  { id: "zanjan", name: "زنجان" },
+  { id: "sari", name: "ساری" },
+  { id: "semnan", name: "سمنان" },
+  { id: "sanandaj", name: "سنندج" },
+  { id: "shahrekord", name: "شهرکرد" },
+  { id: "shiraz", name: "شیراز" },
+  { id: "qazvin", name: "قزوین" },
+  { id: "qom", name: "قم" },
+  { id: "karaj", name: "کرج" },
+  { id: "kerman", name: "کرمان" },
+  { id: "kermanshah", name: "کرمانشاه" },
+  { id: "gorgan", name: "گرگان" },
+  { id: "lalejin", name: "لالجین" },
+  { id: "mashhad", name: "مشهد" },
+  { id: "neyshabur", name: "نیشابور" },
+  { id: "hamedan", name: "همدان" },
+  { id: "yasuj", name: "یاسوج" },
+  { id: "yazd", name: "یزد" },
+] as const;
+
+export type CityId = (typeof CITIES)[number]["id"];
+
+export const cityName = (id: CityId) => CITIES.find((city) => city.id === id)!.name;
