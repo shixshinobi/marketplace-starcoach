@@ -1,0 +1,22 @@
+.word {
+  --from: 70%;
+  display: inline-block;
+  animation: weave 340ms var(--ease-out) calc(var(--i) * 55ms) backwards;
+}
+
+.word:nth-child(even) {
+  --from: -70%;
+}
+
+@keyframes weave {
+  from {
+    opacity: 0;
+    transform: translateY(var(--from));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word {
+    animation: none;
+  }
+}

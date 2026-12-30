@@ -61,3 +61,17 @@
   gap: var(--space-4);
   align-items: center;
 }
+
+.check {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-block-size: var(--touch);
+  cursor: pointer;
+}
+
+.check input {
+  inline-size: 20px;
+  block-size: 20px;
+  accent-color: var(--main);
+}

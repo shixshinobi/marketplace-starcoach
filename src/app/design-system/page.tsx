@@ -6,11 +6,11 @@ import { Divider } from "@/components/Divider/Divider";
 import { Field } from "@/components/Field/Field";
 import { ItemCard } from "@/components/ItemCard/ItemCard";
 import { ReadinessTag } from "@/components/ReadinessTag/ReadinessTag";
-import { TileBand } from "@/components/TileBand/TileBand";
+import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { formatBaha } from "@/lib/format";
 import type { Item } from "@/lib/item";
-import { SECTIONS } from "@/lib/sections";
 import { MomentDemo } from "./MomentDemo";
+import { MotionDemo } from "./MotionDemo";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -59,7 +59,7 @@ const POSES: [Pose, string][] = [
 export default function DesignSystemPage() {
   return (
     <main className={styles.page}>
-      <h1>اجزای بازارچه سنتی</h1>
+      <WovenTitle>اجزای بازارچه سنتی</WovenTitle>
 
       <section className={styles.section}>
         <h2>رنگ‌ها</h2>
@@ -85,12 +85,11 @@ export default function DesignSystemPage() {
           <BrandMark />
         </div>
         <Divider />
-        {SECTIONS.map(({ id, label }) => (
-          <figure key={id}>
-            <figcaption>{label}</figcaption>
-            <TileBand section={id} />
-          </figure>
-        ))}
+      </section>
+
+      <section className={styles.section}>
+        <h2>نوار کاشی و حرکت آن</h2>
+        <MotionDemo />
       </section>
 
       <section className={styles.section}>

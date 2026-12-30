@@ -1,3 +1,15 @@
+.leaf,
+.full {
+  animation: come-in 420ms var(--ease-out) backwards;
+}
+
+@keyframes come-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
 .leaf {
   display: block;
   flex: none;
@@ -25,4 +37,11 @@
 
 .compact {
   max-block-size: 140px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leaf,
+  .full {
+    animation: none;
+  }
 }

@@ -1,4 +1,5 @@
 import { Character, type Pose } from "@/components/Character/Character";
+import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import styles from "./ComingSoon.module.css";
 
 type ComingSoonProps = { title: string; text: string; pose: Pose };
@@ -9,7 +10,7 @@ export function ComingSoon({ title, text, pose }: ComingSoonProps) {
     <div className={styles.wrap}>
       <Character pose={pose} />
       <div className={styles.text}>
-        <h1>{title}</h1>
+        <WovenTitle>{title}</WovenTitle>
         <p>{text}</p>
       </div>
     </div>

@@ -6,29 +6,39 @@ import type { ReactNode } from "react";
 import { BrandMark } from "@/components/BrandMark/BrandMark";
 import { TileBand } from "@/components/TileBand/TileBand";
 import { SECTIONS, sectionOf } from "@/lib/sections";
+import { useTileMotion } from "@/motion/useTileMotion";
 import styles from "./AppFrame.module.css";
 
 /** The fixed frame around every page: brand, menu and tile band. */
 export function AppFrame({ children }: { children: ReactNode }) {
   const section = sectionOf(usePathname());
+  const tiles = useTileMotion(section);
   return (
     <>
       <header className={styles.header}>
         <div className={styles.bar}>
-          <Link href="/" className={styles.brand}>
+          <Link href="/" className={styles.brand} onNavigate={() => tiles.leave("bazaar")}>
             <BrandMark />
             بازارچه سنتی
           </Link>
           <nav className={styles.menu} aria-label="بخش‌های اصلی">
             {SECTIONS.map(({ id, href, label }) => (
-              <Link key={id} href={href} aria-current={id === section ? "page" : undefined}>
+              <Link
+                key={id}
+                href={href}
+                aria-current={id === section ? "page" : undefined}
+                onNavigate={() => tiles.leave(id)}
+              >
                 {label}
               </Link>
             ))}
           </nav>
         </div>
       </header>
-      <TileBand section={section} />
+      <TileBand section={tiles.section} phase={tiles.phase} />
+      <span role="status" className="visually-hidden">
+        {tiles.phase === "waiting" ? "در حال آوردن صفحه" : ""}
+      </span>
       <main className={styles.main}>{children}</main>
     </>
   );
