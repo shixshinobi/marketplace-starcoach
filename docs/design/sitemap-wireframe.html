@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نقشه‌ی بازارچه سنتی</title>
+<meta name="claude:search" content="A Persian, right-to-left clickable wireframe of a handicraft marketplace. A phone screen sits beside a site map; people walk the buyer path or the maker path, search, save, send a message, add an item and see it in the showcase. A switch changes the word used for a product. Also: prototype, sitemap, user flow.">
+<style>
+@font-face{font-family:Vazirmatn;font-weight:400;src:url(fonts/Vazirmatn-Regular.ttf)}
+@font-face{font-family:Vazirmatn;font-weight:700;src:url(fonts/Vazirmatn-Bold.ttf)}
+*{box-sizing:border-box;min-width:0}
+body{--bg:#eff8f8;--ink:#0a2b30;--m:#0f6f7b;--s:#bc293f;--a:#f0b94d;--w:#fdfcf7;--l:#0a2b3033;margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1{font-size:clamp(26px,3.6vw,38px);line-height:1.4}h2{font-size:19px;line-height:1.5}h3{font-size:16px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+.page{max-width:1160px;margin:auto;padding:28px max(16px,4vw) 48px;display:grid;grid-template-columns:372px minmax(0,1fr);gap:14px 52px;align-items:start}
+.page>header{grid-column:1/-1;margin-bottom:10px}
+.phone{position:sticky;top:16px;height:min(760px,calc(100vh - 32px));min-height:560px;background:var(--w);border:9px solid #14181a;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;font-size:14.5px;line-height:1.7}
+.top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--l);font-weight:700;font-size:17px;min-height:54px}
+.top button{min-width:44px;min-height:32px;font-size:14px;color:var(--m);font-weight:700}
+#scr{flex:1;overflow-y:auto;padding:14px 16px 22px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--l)}
+.tabs button{min-height:54px;text-align:center;font-size:12.5px;line-height:1.4}.tabs [aria-current]{color:var(--m);font-weight:700;box-shadow:inset 0 3px var(--m)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}.cards button{display:block;width:100%}.cards b{display:block;margin-top:6px;line-height:1.5}
+.pic{aspect-ratio:1/1.05;background:var(--m);clip-path:url(#fr)}.pic svg{display:block;width:100%;height:100%}.big{aspect-ratio:1/.85}
+.row{display:flex;gap:12px;align-items:center;width:100%}.row .pic{width:62px;flex:none}.row>div:last-child{flex:1}
+.box{border:1px solid var(--l);border-radius:10px;padding:12px}
+.btn{display:block;width:100%;min-height:46px;background:var(--m);color:#fff;border-radius:9px;font-weight:700;text-align:center;padding:8px 14px}
+.btn.o{background:none;color:var(--m);border:1.5px solid var(--m)}
+.in{width:100%;min-height:46px;border:1.5px solid #0a2b3080;border-radius:9px;padding:8px 12px;background:#fff;font-size:16px}
+label.f{display:grid;gap:3px;font-weight:700}
+.chips{display:flex;gap:7px;overflow-x:auto;flex:none;padding:3px}.chips button{flex:none;min-height:40px;padding:4px 13px;border:1.5px solid var(--l);border-radius:8px}.chips [aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
+.tag{display:inline-block;background:var(--a);color:#1d1408;border-radius:6px;padding:1px 10px;font-weight:700;font-size:13px}.tag.r{background:var(--s);color:#fff}
+.msg{max-width:84%;padding:9px 13px;border-radius:12px;background:#0a2b3012;align-self:flex-end;overflow-wrap:anywhere}.msg.me{background:var(--m);color:#fff;align-self:flex-start}
+.sm{font-size:13px}.hint{background:#f0b94d40;border-radius:9px;padding:9px 12px}
+.side{display:grid;gap:24px}
+.routes{display:grid;gap:14px}.route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.route button{min-height:44px;padding:5px 13px;border-radius:8px;background:#fff;border:1.5px solid var(--l)}.route .on{background:var(--m);color:#fff;border-color:var(--m)}
+.now{background:var(--m);color:#fff;border-radius:12px;padding:16px 20px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.map button{min-height:44px;padding:4px 10px;border-radius:8px;width:100%}.map button:hover{background:#0f6f7b1a}.map .on{background:var(--a)!important;font-weight:700}
+.map ul ul{border-inline-start:2px solid var(--m);margin-inline-start:16px;padding-inline-start:6px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.words button{min-height:46px;padding:5px 18px;border:1.5px solid var(--ink);border-radius:9px;background:#fff}.words [aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.phone{position:relative;top:0;width:min(372px,100%);margin:auto;height:680px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="fr" clipPathUnits="objectBoundingBox"><path d="M0 .36C0 .12 .14 0 .38 0H1V.64C1 .88 .86 1 .62 1H0Z"/></clipPath></defs></svg>
+<div class="page">
+<header><h1>در بازارچه راه برو</h1><p>این طرح جای هر چیز و مسیرها را نشان می‌دهد، نه ظاهر نهایی را. داخل موبایل بزن یا از نقشه بپر.</p></header>
+<div class="phone"><div class="top" id="top"></div><div id="scr" tabindex="-1"></div><nav class="tabs" id="tabs" aria-label="منوی پایین"></nav></div>
+<div class="side">
+<div class="now" aria-live="polite"><h2 id="nt"></h2><p id="nd"></p></div>
+<section class="routes" id="routes"></section>
+<section><h2>واژه‌ی جایگزین «محصول»</h2><div class="words" id="words"></div></section>
+<section><h2 style="margin-bottom:8px">نقشه</h2><div class="map" id="map"></div></section>
+<p class="sm">آدم‌ها، قیمت‌ها و شماره‌ها نمونه‌اند. پیامی به تلگرام واقعی فرستاده نمی‌شود.</p>
+</div></div>
+<script>
+{
+const f=n=>+n.toFixed(2),{PI,sin,cos}=Math;
+const art={
+ beads:`<rect width="200" height="224" fill="var(--a)"/><path d="M34 0C30 110 60 168 100 172S170 110 166 0" fill="none" stroke="var(--ink)" stroke-width="2"/>${Array.from({length:17},(_,i)=>{const t=i/16,q=PI*(1-t);const x=100+68*cos(q),y=46+126*sin(q)**.8;return `<circle cx="${f(x)}" cy="${f(y)}" r="${i%2?9:12}" fill="${i%2?'var(--w)':'var(--s)'}"/><circle cx="${f(x-3)}" cy="${f(y-3)}" r="2.6" fill="#fff" opacity=".65"/>`}).join('')}<path d="M100 178l17 20-17 24-17-24z" fill="var(--m)"/><path d="M100 178l17 20-17 4z" fill="#fff" opacity=".25"/>`,
+ jar:`<rect width="200" height="224" fill="var(--s)"/><rect y="176" width="200" height="48" fill="var(--ink)" opacity=".28"/><path d="M58 66h84c14 12 16 24 16 38v72c0 12-8 18-18 18H60c-10 0-18-6-18-18v-72c0-14 2-26 16-38z" fill="#e9efe6"/><path d="M48 100h104v74c0 8-6 13-13 13H61c-7 0-13-5-13-13z" fill="#b9c36a"/>${[[66,118,'#e06a3a'],[92,112,'#f2ead2'],[120,120,'#7f9a3c'],[138,142,'#e06a3a'],[74,146,'#7f9a3c'],[104,144,'#e06a3a'],[126,168,'#f2ead2'],[66,170,'#e06a3a'],[96,172,'#7f9a3c']].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="12" fill="${c[2]}"/>`).join('')}<path d="M54 40h92l10 32H44z" fill="var(--m)"/><rect x="52" y="60" width="96" height="6" fill="var(--a)"/><path d="M142 84c8 10 9 60 4 92" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>`,
+ jug:`<rect width="200" height="224" fill="var(--m)"/><rect y="182" width="200" height="42" fill="#000" opacity=".2"/><path d="M130 66c44-4 44 62 8 72" fill="none" stroke="var(--w)" stroke-width="11"/><path d="M76 34h50l-6 40c30 14 38 46 32 74-4 22-14 40-22 46H72c-8-6-18-24-22-46-6-28 2-60 32-74z" fill="var(--w)"/><path d="M50 128h103c1 8 0 16-2 24H52c-2-8-3-16-2-24z" fill="var(--a)"/><path d="M112 74c30 14 34 50 28 76-4 20-10 36-18 44h8c8-6 18-24 22-46 6-28-2-60-32-74z" fill="#000" opacity=".13"/>`};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const W={d:['دست‌ساخته','دست‌ساخته‌ها','دست‌ساخته‌های'],t:['متاع','متاع‌ها','متاع‌های'],p:['محصول','محصول‌ها','محصول‌های']};
+const CATS=['زیورآلات','سفال و سرامیک','بافتنی و پارچه','چوب و چرم','خانه و دکور','خوراکی خانگی'];
+const M={n:['نرگس','سفالگر در همدان','همدان','jug'],l:['لیلا','زیورساز در اصفهان','اصفهان','beads'],r:['ریحانه','ترشی و مربای خانگی در رشت','رشت','jar']};
+let S={v:'home',h:[],w:'d',id:2,me:'n',cat:'',q:'',city:'',saved:[],phone:0,maker:0,tab:'items',draft:'',th:{},step:1,add:{},ig:1,tg:1,items:[
+{id:1,n:'گردنبند مهره‌ای',p:'۴۸۰ هزار تومان',k:'beads',c:0,m:'l',t:'سفارشی',s:1},{id:2,n:'تنگ سفالی',p:'۳۵۰ هزار تومان',k:'jug',c:1,m:'n',t:'آماده',s:1},
+{id:3,n:'ترشی مخلوط',p:'۱۹۰ هزار تومان',k:'jar',c:5,m:'r',t:'آماده',s:0},{id:4,n:'دستبند سنگی',p:'۲۶۰ هزار تومان',k:'beads',c:0,m:'l',t:'آماده',s:1},
+{id:5,n:'کوزه‌ی لعابی',p:'قیمت با تماس',k:'jug',c:1,m:'n',t:'سفارشی',s:1},{id:6,n:'مربای بهار نارنج',p:'۲۱۰ هزار تومان',k:'jar',c:5,m:'r',t:'آماده',s:1},
+{id:7,n:'گلدان سفالی',p:'',k:'jug',c:1,m:'n',t:'آماده',s:1,need:1}]};
+const th=()=>S.th[S.id]||[],say=(by,t)=>{S.th[S.id]=[...th(),{by,t}]};
+const w=()=>W[S.w],it=()=>S.items.find(x=>x.id===S.id)||S.items[0],live=()=>S.items.filter(x=>!x.need);
+const pic=(k,c='')=>`<div class="pic ${c}"><svg viewBox="0 0 200 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[k]}</svg></div>`;
+const go=(v,t,a='',c='btn')=>`<button type="button" class="${c}" data-go="${v}" ${a}>${t}</button>`;
+const card=x=>`<button type="button" data-item="${x.id}">${pic(x.k)}<b>${esc(x.n)}</b>${esc(x.p)}</button>`;
+const cards=a=>`<div class="cards">${a.map(card).join('')}</div>`;
+const mk=(m)=>`<button type="button" class="row" data-maker="${m}">${pic(M[m][3])}<div><b>حجره‌ی ${M[m][0]}</b><br><span class="sm">${M[m][1]}</span></div></button>`;
+const msgs=me=>th().map(x=>`<div class="msg ${x.by===me?'me':''}">${esc(x.t)}</div>`).join('');
+const send=me=>`<form class="row" data-send="${me}"><input class="in" id="txt" aria-label="متن پیام" placeholder="پیامت را بنویس" value="${esc(S.draft)}" autocomplete="off"><button class="btn" style="width:auto;flex:none">بفرست</button></form>`;
+const threads=(a,v)=>a.filter(x=>S.th[x.id]).map(x=>`<button type="button" class="box row" data-th="${x.id}" data-to="${v}">${pic(x.k)}<div><b>${v==='chat'?'حجره‌ی '+M[x.m][0]:'خریدار: سارا'}</b><br>${esc(S.th[x.id].at(-1).t)}</div></button>`).join('');
+const V={
+home:{t:'خانه',d:'کشف کردن. هر بخش می‌گوید چرا این چیزها کنار هم آمده‌اند.',r:()=>`<button type="button" class="in" data-go="list" style="flex:none">دنبال چه می‌گردی؟</button><h2>سرِ گنجه</h2>${cards(live().slice(0,2))}<h2>استادکار هفته</h2><div class="box">${mk('n')}</div><h2>تازه از حجره‌ها</h2>${cards(live().slice(-2).reverse())}<h2>چشم‌روشنی</h2>${cards([S.items.find(x=>x.id===5),S.items.find(x=>x.id===4)])}<h2>سفره‌ی خانگی</h2>${cards(live().filter(x=>x.c===5).slice(0,2))}`},
+list:{t:'ویترین',d:'پیدا کردن. همه‌چیز این‌جاست، با جست‌وجو، دسته و شهر.',r:()=>`<input class="in" id="q" type="search" aria-label="جست‌وجو" placeholder="مثلا گردنبند" value="${esc(S.q)}" style="flex:none"><div class="chips">${['همه',...CATS].map((c,i)=>`<button type="button" data-cat="${i?i-1:''}" aria-pressed="${String(S.cat)===String(i?i-1:'')}">${c}</button>`).join('')}</div><select class="in" id="city" aria-label="شهر" style="flex:none"><option value="">همه‌ی ایران</option>${Object.values(M).map(m=>`<option ${S.city===m[2]?'selected':''}>${m[2]}</option>`).join('')}</select><div id="res">${res()}</div>`},
+item:{t:()=>'صفحه‌ی '+w()[0],d:'تصمیم گرفتن. عکس، قیمت، سازنده و یک دکمه‌ی اصلی.',r:()=>{const x=it(),m=M[x.m];return `${pic(x.k,'big')}<div><span class="tag">${x.t}</span></div><h2>${esc(x.n)}</h2><b>${esc(x.p)}</b><p>${x.s?'ارسال به همه‌ی ایران':'فقط '+m[2]}. ساخته‌ی دست ${m[0]}.</p><div class="box">${mk(x.m)}</div>${go('contact','تماس با سازنده')}<button type="button" class="btn o" data-save="${x.id}">${S.saved.includes(x.id)?'در گنجه‌ی من هست':'بگذار در گنجه‌ی من'}</button>`}},
+contact:{t:'راه‌های تماس',d:'خرید از این‌جا شروع می‌شود. پیام اول می‌آید و تلفن برای عجله است.',r:()=>`<h2>چطور با ${M[it().m][0]} حرف می‌زنی؟</h2>${go('chat','پیام در بازارچه')}<div class="box"><b>تلفن</b><br>۰۹۱۲ ۰۰۰ ۰۰ ۰۰</div><div class="box"><b>تلگرام و بله</b><br>همان شماره</div>`},
+chat:{t:()=>'گفت‌وگو با '+M[it().m][0],d:'خریدار می‌نویسد. فقط برای اولین پیام شماره‌اش را می‌گیریم.',r:()=>`<div class="box row">${pic(it().k)}<div><b>${esc(it().n)}</b><br>${esc(it().p)}</div></div>${msgs('b')||`<p>هنوز پیامی نیست. مثلا بپرس: برای جمعه آماده می‌شود؟</p>`}${th().length?`<div class="hint">پیام رسید. ${go('tg','ببین سازنده در تلگرام چه می‌بیند','','')}</div>`:''}${send('b')}`},
+phone:{t:'تأیید شماره',d:'فقط یک بار، همان لحظه‌ی فرستادن اولین پیام. متن پیام پاک نمی‌شود.',r:()=>`<h2>جواب را به چه شماره‌ای خبر بدهیم؟</h2><label class="f" for="ph">شماره‌ی موبایل<input class="in" id="ph" inputmode="tel" value="۰۹۱۲ ۰۰۰ ۰۰ ۰۰"></label><label class="f" for="cd">کد آزمایشی<input class="in" id="cd" inputmode="numeric" value="۱۲۳۴"></label><button type="button" class="btn" data-ok="buyer">تأیید و فرستادن پیام</button><p class="hint">پیام تو: ${esc(S.draft)}</p>`},
+inbox:{t:'پیام‌های من',d:'گفت‌وگوهایی که به‌عنوان خریدار شروع کرده‌ای.',r:()=>Object.keys(S.th).length?threads(S.items,'chat'):`<p>هنوز با کسی حرف نزده‌ای.</p>${go('list','دیدن ویترین')}`},
+saved:{t:'گنجه‌ی من',d:'چیزهایی که خریدار نشان کرده تا بعدا برگردد. ورود لازم ندارد.',r:()=>S.saved.length?cards(S.items.filter(x=>S.saved.includes(x.id))):`<p>گنجه‌ات خالی است. در صفحه‌ی هر ${w()[0]} می‌توانی آن را نگه داری.</p>${go('list','دیدن ویترین')}`},
+shop:{t:()=>'حجره‌ی '+M[S.mk||it().m][0],d:'روی عمومی حجره. خریدار سازنده را می‌شناسد و همه‌ی کارهایش را می‌بیند.',r:()=>{const k=S.mk||it().m,m=M[k];return `<div class="row">${pic(m[3])}<div><h2>حجره‌ی ${m[0]}</h2>${m[1]}</div></div><p><b>۴٫۸ از ۵</b>، با مُهر بازارچه</p><div class="box"><h3>داستان ${m[0]}</h3>چند خط درباره‌ی خودش و عکس کارگاه یا آشپزخانه.</div><h2>${w()[2]} ${m[0]}</h2>${cards(live().filter(x=>x.m===k))}`}},
+login:{t:'باز کردن حجره',d:'ورود سازنده با شماره‌ی موبایل، و یک راه سریع برای داور.',r:()=>`<h2>حجره‌ات را باز کن</h2><p>${w()[1]}یت را بگذار تا خریدارها پیدایت کنند.</p><label class="f" for="ph">شماره‌ی موبایل<input class="in" id="ph" inputmode="tel" placeholder="۰۹۱۲"></label><button type="button" class="btn" data-ok="maker">فرستادن کد</button><button type="button" class="btn o" data-ok="maker">ورود آزمایشی به حجره‌ی نرگس</button>`},
+my:{t:'حجره‌ی من',d:'روی خصوصی حجره. کارهای سازنده در سه بخش: ساخته‌ها، پیام‌ها و اتصال‌ها.',r:()=>`<div class="chips">${[['items',w()[1]],['msgs','پیام‌ها'],['link','اتصال‌ها']].map(t=>`<button type="button" data-tab="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')}</div>`+({items:()=>`${go('add','افزودن '+w()[0])}${S.items.filter(x=>x.m===S.me).map(x=>`<button type="button" class="box row" ${x.need?`data-fix="${x.id}"`:`data-item="${x.id}"`}>${pic(x.k)}<div><b>${esc(x.n)}</b><br>${x.need?'<span class="tag r">قیمت ندارد، کاملش کن</span>':esc(x.p)}</div></button>`).join('')}`,
+msgs:()=>S.items.some(x=>x.m===S.me&&S.th[x.id])?threads(S.items.filter(x=>x.m===S.me),'mchat'):`<p>هنوز پیامی نداری. اگر مسیر خریدار را بروی و پیام بفرستی، این‌جا می‌آید.</p>`,
+link:()=>`<div class="box"><h3>اینستاگرام</h3><p>${S.ig?`پیج حجره‌ی ${M[S.me][0]} وصل است. پست‌های فروش خودشان می‌آیند.`:'وصل نیست.'}</p><button type="button" class="btn o" data-flip="ig">${S.ig?'قطع اتصال':'وصل کردن'}</button></div><div class="box"><h3>تلگرام</h3><p>${S.tg?'هر پیام تازه با متن کامل به تلگرامت می‌آید.':'خبر پیام‌ها خاموش است.'}</p><button type="button" class="btn o" data-flip="tg">${S.tg?'خاموش کردن':'روشن کردن'}</button></div>`})[S.tab]()},
+add:{t:()=>'افزودن '+w()[0],d:'سه قدم کوتاه: عکس، مشخصات، راه تماس.',r:()=>`<b>قدم ${'۱۲۳'[S.step-1]} از ۳</b>`+[()=>`<h2>عکسش را انتخاب کن</h2><div class="cards">${Object.keys(art).map(k=>`<button type="button" data-pic="${k}" aria-label="عکس نمونه">${pic(k)}</button>`).join('')}</div>`,
+()=>`<label class="f" for="an">نام<input class="in" id="an" value="${esc(S.add.n||'')}" placeholder="مثلا کاسه‌ی آبی"></label><label class="f" for="ap">قیمت به تومان<input class="in" id="ap" value="${esc(S.add.p||'')}" placeholder="خالی یعنی قیمت با تماس"></label><label class="f" for="ac">دسته<select class="in" id="ac">${CATS.map((c,i)=>`<option value="${i}" ${(S.add.c??1)==i?'selected':''}>${c}</option>`).join('')}</select></label><button type="button" class="btn" data-next="1">ادامه</button><p id="er" role="alert"></p>`,
+()=>`<h2>خریدار چطور تماس بگیرد؟</h2><div class="box">پیام در بازارچه: همیشه روشن</div><label class="box"><input type="checkbox" id="k1" checked> تلفن</label><label class="box"><input type="checkbox" id="k2" checked> تلگرام</label><button type="button" class="btn" data-pub="1">گذاشتن در ویترین</button>`][S.step-1]()},
+done:{t:'در ویترین است',d:'سازنده فورا نتیجه‌ی کارش را می‌بیند.',r:()=>`${pic(it().k,'big')}<h2>«${esc(it().n)}» حالا در ویترین است.</h2>${go('list','دیدن در ویترین')}${go('my','برگشتن به حجره‌ی من','','btn o')}`},
+tg:{t:'تلگرام سازنده',d:'بیرون از بازارچه. متن کامل پیام می‌آید و پاسخ داخل بازارچه نوشته می‌شود.',r:()=>`<p class="sm">نمونه‌ی خبری که به تلگرام سازنده می‌رسد</p><div class="box"><b>بازارچه سنتی</b><p>سارا درباره‌ی «${esc(it().n)}» نوشت:</p><p style="margin:8px 0">${esc((th().filter(x=>x.by==='b').at(-1)||{t:'برای جمعه آماده می‌شود؟ دو تا می‌خواهم.'}).t)}</p><button type="button" class="btn" data-ok="reply">پاسخ در بازارچه</button></div>`},
+mchat:{t:'گفت‌وگو با سارا',d:'سازنده داخل حجره‌ی من پاسخ می‌دهد.',r:()=>`<div class="box row">${pic(it().k)}<div><b>${esc(it().n)}</b><br>${esc(it().p)}</div></div>${msgs('m')||'<p>هنوز پیامی نیست.</p>'}${send('m')}${th().some(x=>x.by==='m')?go('chat','دیدن پاسخ از چشم خریدار','','btn o'):''}`}};
+const res=()=>{const a=live().filter(x=>(S.cat===''||x.c===+S.cat)&&(!S.city||M[x.m][2]===S.city||x.s)&&(!S.q||(x.n+CATS[x.c]+M[x.m][0]).includes(S.q.trim()))).reverse();return a.length?cards(a):`<p>چیزی با این نام پیدا نشد. واژه‌ی کوتاه‌تری بنویس یا دسته را عوض کن.</p>`};
+const T=v=>{const t=V[v].t;return typeof t==='function'?t():t};
+const R=[['مسیر خریدار',['home','item','contact','chat','inbox']],['مسیر سازنده',['login','my','add','done','list']],['مسیر یک پیام',['chat','tg','mchat']]];
+const tabOf={home:'home',list:'list',item:'list',shop:'list',contact:'list',saved:'saved',inbox:'inbox',chat:'inbox',phone:'inbox'};
+const node=(v,kids='')=>`<li><button type="button" data-jump="${v}" class="${S.v===v?'on':''}">${T(v)}</button>${kids?`<ul>${kids}</ul>`:''}</li>`;
+const draw=(keep)=>{const y=$('scr').scrollTop;
+ $('top').innerHTML=(S.h.length?`<button type="button" data-back="1">برگشت</button>`:'')+`<span>${S.v==='home'?'بازارچه سنتی':T(S.v)}</span>`;
+ $('scr').innerHTML=V[S.v].r();$('scr').scrollTop=keep?y:0;
+ const tb=tabOf[S.v]||'my';$('tabs').innerHTML=[['home','خانه'],['list','ویترین'],['saved','گنجه‌ی من'],['inbox','پیام‌ها'],['my','حجره‌ی من']].map(t=>`<button type="button" data-tabgo="${t[0]}" ${tb===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('');
+ $('nt').textContent=T(S.v);$('nd').textContent=V[S.v].d;
+ $('routes').innerHTML=R.map(r=>`<div><h2>${r[0]}</h2><div class="route">${r[1].map(v=>`<button type="button" data-jump="${v}" class="${S.v===v?'on':''}">${T(v)}</button>`).join('<span aria-hidden="true">←</span>')}</div></div>`).join('');
+ $('words').innerHTML=Object.entries(W).map(([k,a])=>`<button type="button" data-word="${k}" aria-pressed="${S.w===k}">${a[0]}</button>`).join('');
+ $('map').innerHTML=`<div><h3>همه، بدون ورود</h3><ul>${node('home',node('list',node('item',node('contact')+node('shop'))))}</ul></div><div><h3>خریدار</h3><ul>${node('saved')+node('inbox',node('chat',node('phone')))}</ul></div><div><h3>سازنده، بعد از ورود</h3><ul>${node('login',node('my',node('add',node('done'))+node('mchat')))}</ul></div><div><h3>بیرون از بازارچه</h3><ul>${node('tg')}</ul></div>`};
+const to=(v,push=1)=>{if(v==='my'&&!S.maker)v='login';if(['add','mchat'].includes(v))S.maker=1;if(v==='mchat')S.me=it().m;if(v==='add'&&S.v!=='add'){S.step=1;S.add={}}if(push&&v!==S.v)S.h.push(S.v);S.v=v;draw()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.go)to(d.go);else if(d.jump){S.h=[];S.tab='items';if(d.jump==='shop')S.mk='';to(d.jump,0)}else if(d.tabgo){S.h=[];S.tab='items';to(d.tabgo,0)}
+ else if(d.back){S.v=S.h.pop()||'home';draw()}
+ else if(d.th){S.id=+d.th;S.draft='';to(d.to)}
+ else if(d.item){const n=+d.item;if(n!==S.id){S.id=n;S.draft=''}to('item')}
+ else if(d.maker){S.mk=d.maker;to('shop')}
+ else if(d.save){const n=+d.save;S.saved=S.saved.includes(n)?S.saved.filter(x=>x!==n):[...S.saved,n];draw(1)}
+ else if(d.cat!==undefined){S.cat=d.cat;draw(1)}else if(d.tab){S.tab=d.tab;draw()}else if(d.flip){S[d.flip]=S[d.flip]?0:1;draw(1)}
+ else if(d.word){S.w=d.word;draw(1)}
+ else if(d.ok==='buyer'){S.phone=1;if(S.draft)say('b',S.draft);S.draft='';S.v='chat';S.h=S.h.filter(x=>x!=='chat'&&x!=='phone');draw()}
+ else if(d.ok==='maker'){S.maker=1;S.me='n';S.tab='items';S.h=[];to('my',0)}else if(d.ok==='reply'){S.maker=1;S.me=it().m;S.tab='msgs';S.h=['my'];to('mchat',0)}
+ else if(d.fix){const x=S.items.find(x=>x.id===+d.fix);to('add');S.add={...x};S.step=2;draw()}
+ else if(d.pic){S.add.k=d.pic;S.step=2;draw()}
+ else if(d.next){const n=$('an').value.trim();S.add.n=n;S.add.p=$('ap').value.trim();S.add.c=+$('ac').value;if(!n){$('er').textContent='یک نام کوتاه بنویس تا خریدار پیدایش کند.';$('an').focus();return}S.step=3;draw()}
+ else if(d.pub){const a=S.add,p=a.p?(/[^0-9۰-۹,٬]/.test(a.p)?a.p:a.p+' تومان'):'قیمت با تماس';const id=a.id||Math.max(...S.items.map(x=>x.id))+1;S.items=[...S.items.filter(x=>x.id!==id),{id,n:a.n,p,k:a.k||'jug',c:a.c,m:S.me,t:'آماده',s:1}];S.id=id;S.cat='';S.q='';S.city='';S.h=[];to('done',0)}});
+document.addEventListener('submit',e=>{e.preventDefault();const me=e.target.dataset.send,t=$('txt').value.trim();if(!t)return;
+ if(me==='b'&&!S.phone){S.draft=t;to('phone');return}say(me,t);S.draft='';draw();$('scr').scrollTop=1e5});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='q'){S.q=e.target.value;$('res').innerHTML=res()}if(i==='city'){S.city=e.target.value;$('res').innerHTML=res()}if(i==='txt')S.draft=e.target.value;if(i==='an')S.add.n=e.target.value;if(i==='ap')S.add.p=e.target.value;if(i==='ac')S.add.c=+e.target.value});
+const boot=d=>{if(d&&d.items&&V[d.v])S=d;draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>انتخاب رنگ بازارچه</title>
+<meta name="claude:search" content="A Persian, right-to-left colour picker for a handicraft marketplace design. Choose one of six ready palettes or change three colours by hand, switch between two photo frame shapes, and watch a home screen, product screen and maker page update live. A button copies the choice as text. Also: palette tester, theme panel, style tile.">
+<style>
+@font-face{font-family:Vazirmatn;font-weight:400;src:url(fonts/Vazirmatn-Regular.ttf)}
+@font-face{font-family:Vazirmatn;font-weight:700;src:url(fonts/Vazirmatn-Bold.ttf)}
+*{box-sizing:border-box;min-width:0}
+body{--bg:#f4f7f4;--ink:#0b2a2e;--m:#0d4e56;--s:#b4283f;--a:#e4a733;--w:#fdfbf5;--on:#fff;--ona:#1d1408;
+margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.4vw,38px);line-height:1.4;text-wrap:balance}h2{font-size:26px;line-height:1.4}h3{font-size:19px;line-height:1.5}
+svg{display:block}
+.page{max-width:1320px;margin:auto;padding:28px max(16px,3vw) 60px;display:grid;grid-template-columns:290px minmax(0,1fr);gap:32px;align-items:start}
+aside{position:sticky;top:20px;background:#fff;color:#17191d;border-radius:14px;padding:18px;display:grid;gap:16px;border:1px solid #17191d22}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:700;padding:0;margin-bottom:8px}
+.pals{display:grid;gap:6px}
+.pals label,.frs label{display:flex;align-items:center;gap:10px;min-height:46px;padding:5px 10px;border:2px solid transparent;border-radius:9px;cursor:pointer;font-size:15px}
+.pals label:has(:checked),.frs label:has(:checked){border-color:#17191d}
+label:has(:focus-visible),button:focus-visible,summary:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+aside input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.pals i{display:flex;flex:none;width:76px;height:28px;border-radius:6px;overflow:hidden}.pals i u{flex:1}.pals i u:first-child{flex:2}
+.frs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.frs label{flex-direction:column;justify-content:center;gap:6px;font-size:14px;text-align:center;line-height:1.5}
+.frs b{width:56px;height:66px;background:var(--m)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700}summary::after{content:"+";margin-inline-start:auto;font-size:22px}details[open] summary::after{content:"−"}
+.fine label{display:flex;justify-content:space-between;align-items:center;min-height:46px;font-size:15px}
+.fine input{width:64px;height:36px;padding:2px;border:1px solid #17191d55;border-radius:7px;background:#fff;cursor:pointer}
+button{font:700 16px Vazirmatn,Tahoma,sans-serif;min-height:46px;border:0;border-radius:9px;background:#17191d;color:#fff;cursor:pointer;width:100%}
+.show{display:grid;gap:30px}
+.hero{position:relative;height:330px;overflow:hidden}.hero>svg,.band{position:absolute;inset:0;width:100%;height:100%}
+.hero div{position:absolute;inset-inline-start:0;bottom:0;background:var(--bg);padding:20px 0 4px 34px;max-width:520px}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:28px;justify-items:center;align-items:start}
+.phone{width:min(340px,100%);background:var(--w);border:9px solid #17191d;border-radius:34px;overflow:hidden;font-size:14px;line-height:1.7}
+.bar{display:flex;gap:9px;align-items:center;padding:14px 16px;font-size:19px;font-weight:700}.bar svg{width:30px;height:30px}
+.find{margin:0 16px 14px;padding:9px 14px;border:1.5px solid var(--ink);border-radius:9px}
+.strip{width:100%;height:26px}.pad{padding:14px 16px 20px}.pad h3{margin-bottom:10px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}.cards b{display:block;margin-top:8px}
+.pic{aspect-ratio:1/1.12;width:100%}.pic svg{width:100%;height:100%}
+.big{padding:4px 16px 0}.big .pic{aspect-ratio:1/1}
+.tag{display:inline-block;background:var(--a);color:var(--ona);font-weight:700;padding:3px 12px;border-radius:7px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row .pic{width:54px;flex:none}
+.wide{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center}.wide b{display:block}
+.price{font-size:20px;font-weight:700;margin:4px 0 12px}
+.btn{display:block;text-align:center;background:var(--m);color:var(--on);padding:11px 22px;border-radius:9px;font-weight:700;margin-top:14px;font-size:16px}
+.star{color:var(--s);letter-spacing:0}.ok{display:inline-flex;gap:6px;align-items:center;font-weight:700}.ok svg{width:26px;height:26px}
+.maker{background:var(--w)}.maker .top{position:relative;height:210px;overflow:hidden}
+.who{display:grid;grid-template-columns:168px 1fr;gap:24px;padding:0 28px 28px}.who .pic{margin-top:-84px;background:var(--w);padding:7px;position:relative}
+.who .btn{display:inline-block}.who h2{margin-top:14px}
+.note{font-size:14px}
+@media(max-width:900px){.page{grid-template-columns:minmax(0,1fr);padding-bottom:220px}
+aside{position:fixed;z-index:9;inset-inline:0;bottom:0;top:auto;border-radius:14px 14px 0 0;padding:12px 16px max(12px,env(safe-area-inset-bottom));gap:8px;max-height:74vh;overflow-y:auto}
+.pals{display:flex;overflow-x:auto;gap:4px;padding-bottom:4px}.pals label{flex:none;flex-direction:column;gap:3px;padding:6px;font-size:13px}legend{margin-bottom:4px}
+.hero{height:270px}}
+@media(max-width:560px){.who{grid-template-columns:112px 1fr;gap:14px;padding:0 16px 20px}.who .pic{margin-top:-52px}.who h2{font-size:21px}.hero div{padding-inline-end:16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="defs"></defs></svg>
+<div class="page">
+<aside aria-label="پنل رنگ">
+<fieldset><legend>پالت</legend><div class="pals" id="pals"></div></fieldset>
+<details id="more"><summary>قاب عکس و تنظیم رنگ</summary>
+<fieldset><legend>قاب عکس</legend><div class="frs" id="frs"></div></fieldset>
+<div class="fine" style="margin-top:12px">
+<label for="cm">رنگ اصلی<input type="color" id="cm"></label>
+<label for="cs">رنگ دوم<input type="color" id="cs"></label>
+<label for="ca">رنگ تأکید<input type="color" id="ca"></label></div></details>
+<button id="copy" type="button">کپی انتخاب من</button>
+</aside>
+<main class="show" id="show"></main>
+</div>
+<script>
+{
+const {PI,sin,cos,tan,abs,sqrt}=Math, f=n=>+n.toFixed(2);
+const poly=(pts,at)=>`<polygon points="${pts.map(p=>p.map(f).join()).join(' ')}" ${at}/>`;
+const pol=(cx,cy,r,a)=>[cx+r*cos(a),cy+r*sin(a)];
+const star=(cx,cy,n,R,r,rot=-PI/2)=>Array.from({length:2*n},(_,i)=>pol(cx,cy,i%2?r:R,rot+i*PI/n));
+
+/* boteh: drawn in a 100 x 150 box, centred on 50,80 */
+const BP='M50 148C18 148 3 122 6 92C10 60 42 50 52 30C57 18 53 8 42 3C66-3 84 14 80 40C77 58 95 72 95 102C95 130 80 148 50 148Z';
+const flower=(x,y,r,p,c,n=8)=>`<g transform="translate(${f(x)} ${f(y)})">${Array.from({length:n},(_,i)=>`<ellipse cx="0" cy="${f(-r*.62)}" rx="${f(r*.24)}" ry="${f(r*.38)}" fill="${p}" transform="rotate(${360/n*i})"/>`).join('')}<circle r="${f(r*.26)}" fill="${c}"/></g>`;
+const boteh=(x,y,s,rot=0,flip=1,c=['var(--w)','var(--m)','var(--a)','var(--s)'],rich=1)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(s*flip*100)/100} ${s}) translate(-50 -80)">
+<path d="${BP}" fill="${c[0]}"/>${rich?`<path d="${BP}" fill="none" stroke="${c[3]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 9.6" transform="translate(5.5 9) scale(.9)"/>`:''}
+<path d="${BP}" fill="${c[1]}" transform="translate(13 23) scale(.75)"/>
+${rich?`<path d="M52 128C50 104 60 84 64 52" stroke="${c[2]}" stroke-width="2.4" fill="none"/>${[[58,82,-50],[62,70,40],[55,96,45],[53,104,-48]].map(l=>`<ellipse cx="0" cy="-8" rx="3.6" ry="8.5" fill="${c[2]}" transform="translate(${l[0]} ${l[1]}) rotate(${l[2]})"/>`).join('')}${flower(51,114,21,c[0],c[2])}`:`<path d="${BP}" fill="${c[2]}" transform="translate(27 48) scale(.46)"/>`}</g>`;
+
+/* girih: Hankin construction on the 4.6.12 tiling */
+const E=24,L=E*(1/tan(PI/12)+1),H=L*sqrt(3);
+const girihTile=(cx,cy,n,rot,at)=>{const th=PI/3,a=E/2/tan(PI/n),t=a*tan(PI/n)/(cos(th)+sin(th)*tan(PI/n)),r=(a-t*sin(th))/cos(PI/n);return poly(star(cx,cy,n,a,r,rot),at)};
+const girih=mix=>{const st='stroke="var(--w)" stroke-width="2.6" stroke-linejoin="round"';let o=`<rect width="${f(L)}" height="${f(H)}" fill="var(--m)"/>`;
+ const C=[[0,0],[L,0],[0,H],[L,H],[L/2,H/2]];
+ for(const [x,y] of C)for(let i=0;i<6;i++){const q=i*PI/3;o+=girihTile(...pol(x,y,L/2,q),4,q,`fill="var(--a)" ${st}`)+girihTile(...pol(x,y,L/sqrt(3),q+PI/6),6,q+PI/6,`fill="var(--s)" ${st}`)}
+ for(const [x,y] of C){o+=girihTile(x,y,12,0,`fill="${mix?'var(--w)':'var(--s)'}" ${st}`);
+  if(mix){for(let i=0;i<6;i++){const q=i*60;const [bx,by]=pol(x,y,19.5,(q-90)*PI/180);o+=boteh(bx,by,.145,q,1,i%2?['var(--m)','var(--w)','var(--a)']:['var(--s)','var(--w)','var(--a)'],0)}o+=flower(x,y,9,'var(--a)','var(--s)',6)}
+  else o+=poly(star(x,y,12,29,21,0),`fill="var(--w)"`)+poly(star(x,y,12,24,14,PI/12),`fill="var(--m)"`)+poly(star(x,y,6,14,8,0),`fill="var(--a)"`)+`<circle cx="${f(x)}" cy="${f(y)}" r="4" fill="var(--w)"/>`}
+ return [L,H,o]};
+
+/* kilim: stepped medallions on a square weave */
+const kilim=()=>{const u=6,W=24,HH=32;let o=`<rect width="${W*u}" height="${HH*u}" fill="var(--m)"/>`;
+ const med=(cx,cy,ls)=>{for(const [R,c] of ls)for(let y=-R;y<R;y++){const h=R-abs(y+.5)+.5;const hw=Math.ceil(h/2)*2*.8|0;if(hw>0)o+=`<rect x="${(cx-hw)*u}" y="${(cy+y)*u}" width="${hw*2*u}" height="${u}" fill="${c}"/>`}};
+ const big=[[14,'var(--w)'],[12,'var(--s)'],[9,'var(--a)'],[7,'var(--m)'],[4,'var(--w)'],[2,'var(--s)']],sm=[[7,'var(--a)'],[5,'var(--w)'],[3,'var(--s)']];
+ med(12,16,big);for(const x of[0,24])for(const y of[0,32])med(x,y,sm);
+ for(const y of[8,24])for(const x of[0,24])for(let k=0;k<2;k++)o+=`<rect x="${(x-1-k)*u}" y="${(y-2+k)*u}" width="${(2+2*k)*u}" height="${u}" fill="var(--w)"/><rect x="${(x-2+k)*u}" y="${(y+k)*u}" width="${(4-2*k)*u}" height="${u}" fill="var(--w)"/>`;
+ return [W*u,HH*u,o]};
+
+/* termeh: half-drop botehs with sprigs */
+const termeh=()=>{const W=172,HH=220;let o=`<rect width="${W}" height="${HH}" fill="var(--m)"/>`;
+ const alt=['var(--a)','var(--s)','var(--w)','var(--m)'];
+ for(const dy of[-HH,0,HH]){
+  o+=`<path d="M86 ${dy}C104 ${dy+36} 68 ${dy+74} 86 ${dy+110}S68 ${dy+184} 86 ${dy+220}M0 ${dy}C18 ${dy+36}-18 ${dy+74} 0 ${dy+110}S-18 ${dy+184} 0 ${dy+220}M172 ${dy}C190 ${dy+36} 154 ${dy+74} 172 ${dy+110}S154 ${dy+184} 172 ${dy+220}" stroke="var(--a)" stroke-width="1.6" fill="none"/>`;
+  o+=boteh(43,62+dy,.82)+boteh(129,172+dy,.82,0,-1,alt);
+  for(const[x,y]of[[43,172],[129,62]]){o+=flower(x,y+dy,19,'var(--w)','var(--a)');for(const s of[-1,1])o+=`<path d="M${x} ${y+dy+s*18}q${s*10} ${s*9} 0 ${s*24}" stroke="var(--a)" stroke-width="1.6" fill="none"/>`+flower(x,y+dy+s*42,8,'var(--a)','var(--w)',5)}}
+ return [W,HH,o]};
+
+/* mixes */
+const cv=document.createElement('canvas').getContext('2d'),B2=new Path2D(BP);
+const inB=(x,y,k)=>{const q=k||1;return cv.isPointInPath(B2,50+(x-50)/q,92+(y-92)/q)};
+const pix=(cx,cy,u,c,flip=1)=>{let o='';const s=u*100/14/u;for(let j=0;j<21;j++)for(let i=0;i<14;i++){const x=(i+.5)*s,y=(j+.5)*s+1;const k=inB(x,y,.36)?c[3]:inB(x,y,.54)?c[2]:inB(x,y,.74)?c[1]:inB(x,y)?c[0]:0;if(k)o+=`<rect x="${f(cx+(flip>0?i-7:6-i)*u)}" y="${f(cy+(j-10.5)*u)}" width="${f(u+.7)}" height="${f(u+.7)}" fill="${k}"/>`}return o};
+const med=(cx,cy,u,ls)=>ls.map(([R,c])=>{let o='';for(let y=-R;y<R;y++){const h=R-abs(y+.5)+.5;o+=`<rect x="${f(cx-h*u)}" y="${f(cy+y*u)}" width="${f(2*h*u)}" height="${f(u+.7)}" fill="${c}"/>`}return o}).join('');
+const st8=(x,y,R,c)=>poly(star(x,y,8,R,R*.765),`fill="${c}"`);
+const kilimGirih=()=>{const S=168,u=7;let o=`<rect width="${S}" height="${S}" fill="var(--m)"/>`;
+ const big=(x,y)=>med(x,y,u,[[12,'var(--w)'],[11,'var(--s)'],[9,'var(--a)'],[8,'var(--m)']])+st8(x,y,40,'var(--w)')+st8(x,y,34,'var(--s)')+poly(star(x,y,8,27,13),'fill="var(--a)"')+st8(x,y,10,'var(--w)');
+ o+=big(84,84);for(const x of[0,S])for(const y of[0,S])o+=med(x,y,u,[[11,'var(--a)'],[10,'var(--m)']])+st8(x,y,46,'var(--w)')+st8(x,y,40,'var(--m)')+poly(star(x,y,8,33,15),'fill="var(--w)"')+st8(x,y,12,'var(--s)');
+ return [S,S,o]};
+const kilimBoteh=()=>{const u=6,W=192,HH=216;let o=`<rect width="${W}" height="${HH}" fill="var(--m)"/>`;
+ const A=['var(--w)','var(--s)','var(--a)','var(--w)'],C=['var(--a)','var(--w)','var(--s)','var(--a)'];
+ for(const d of[-HH,0,HH]){o+=pix(48,66+d,u,A)+pix(144,174+d,u,C,-1);for(const[x,y]of[[48,174],[144,66]])o+=med(x,y+d,u,[[6,'var(--w)'],[5,'var(--s)'],[3,'var(--a)'],[1,'var(--w)']])}
+ return [W,HH,o]};
+const three=()=>{const[w,h,g]=girih(1),b=44,u=w/16;let o=`<svg width="${f(w)}" height="${f(h)}">${g}</svg><g transform="translate(0 ${f(h)})"><rect width="${f(w)}" height="${b}" fill="var(--s)"/><rect width="${f(w)}" height="4" fill="var(--a)"/><rect y="${b-4}" width="${f(w)}" height="4" fill="var(--a)"/>`;
+ for(let i=0;i<4;i++){const x=(i+.5)*w/4;o+=med(x,b/2,3,i%2?[[5,'var(--a)'],[3,'var(--m)'],[1,'var(--w)']]:[[5,'var(--w)'],[3,'var(--m)'],[1,'var(--a)']])}
+ return [w,h+b,o+'</g>']};
+
+/* small icons, 100 x 100 */
+const step=(R,c)=>{let o='';for(let y=-R;y<R;y++){const h=R-abs(y+.5)+.5;o+=`<rect x="${50-h*8}" y="${50+y*8}" width="${h*16}" height="8.3" fill="${c}"/>`}return o};
+const khatam=(R,c)=>poly(star(50,50,8,R,R*.765),`fill="${c}"`);
+const icon={
+ a:step(6,'var(--m)')+step(4,'var(--a)')+step(2,'var(--s)'),
+ b:khatam(49,'var(--m)')+khatam(38,'var(--w)')+khatam(32,'var(--s)')+poly(star(50,50,8,17,8),'fill="var(--a)"'),
+ c:boteh(48,52,.64,0,1,['var(--m)','var(--w)','var(--s)','var(--a)']),
+ e:step(6,'var(--m)')+st8(50,50,30,'var(--w)')+st8(50,50,25,'var(--s)')+poly(star(50,50,8,19,9),'fill="var(--a)"'),
+ k:pix(50,50,4.7,['var(--m)','var(--w)','var(--s)','var(--a)']),
+ t:khatam(49,'var(--m)')+khatam(41,'var(--w)')+khatam(38,'var(--m)')+med(50,50,5,[[6,'var(--a)'],[5,'var(--s)']])+boteh(50,51,.24,0,1,['var(--w)','var(--s)','var(--w)'],0),
+ x:khatam(49,'var(--m)')+khatam(41,'var(--w)')+khatam(38,'var(--m)')+boteh(50,51,.36,0,1,['var(--w)','var(--s)','var(--a)'],0)};
+const strip={
+ a:[52,`<rect width="52" height="26" fill="var(--s)"/>`+[0,1,2,3].map(i=>`<rect x="${i*6.5}" y="${19.5-i*6.5}" width="${52-i*13}" height="6.6" fill="${i%2?'var(--w)':'var(--a)'}"/>`).join('')],
+ b:[34,`<rect width="34" height="26" fill="var(--m)"/><path d="M0 13L5 8M0 13L5 18M34 13L29 8M34 13L29 18" stroke="var(--a)" stroke-width="2"/>`+poly(star(17,13,8,12,9.2),'fill="var(--w)"')+poly(star(17,13,8,7,4),'fill="var(--s)"')],
+ c:[44,`<rect width="44" height="26" fill="var(--s)"/>`+boteh(11,13,.148,0,1,['var(--w)','var(--m)','var(--a)'],0)+boteh(33,13,.148,180,1,['var(--a)','var(--m)','var(--w)'],0)],
+ e:[60,`<rect width="60" height="26" fill="var(--m)"/>`+med(15,13,2.6,[[4.99|0,'var(--a)'],[3,'var(--s)'],[1,'var(--w)']])+poly(star(45,13,8,11.5,8.8),'fill="var(--w)"')+poly(star(45,13,8,6.5,3.5),'fill="var(--s)"')],
+ k:[56,`<rect width="56" height="26" fill="var(--s)"/>`+pix(14,13,1.05,['var(--w)','var(--m)','var(--a)','var(--w)'])+med(42,13,2.4,[[4,'var(--a)'],[2,'var(--m)']])],
+ t:[90,`<rect width="90" height="26" fill="var(--m)"/>`+med(15,13,2.6,[[4,'var(--a)'],[2,'var(--s)']])+poly(star(45,13,8,11.5,8.8),'fill="var(--w)"')+poly(star(45,13,8,6.5,3.5),'fill="var(--s)"')+boteh(75,13,.145,0,1,['var(--a)','var(--m)','var(--w)'],0)],
+ x:[60,`<rect width="60" height="26" fill="var(--m)"/><path d="M26 13H34M56 13H60M0 13H4" stroke="var(--a)" stroke-width="1.6"/>`+poly(star(15,13,8,11.5,8.8),'fill="var(--w)"')+poly(star(15,13,8,6.5,3.5),'fill="var(--s)"')+boteh(45,13,.145,0,1,['var(--a)','var(--m)','var(--w)'],0)]};
+
+const art={
+ beads:`<rect width="200" height="224" fill="var(--a)"/><path d="M34 0C30 110 60 168 100 172S170 110 166 0" fill="none" stroke="var(--ink)" stroke-width="2"/>${Array.from({length:17},(_,i)=>{const t=i/16,q=PI*(1-t);const x=100+68*cos(q),y=46+126*sin(q)**.8;return `<circle cx="${f(x)}" cy="${f(y)}" r="${i%2?9:12}" fill="${i%2?'var(--w)':'var(--s)'}"/><circle cx="${f(x-3)}" cy="${f(y-3)}" r="2.6" fill="#fff" opacity=".65"/>`}).join('')}<path d="M100 178l17 20-17 24-17-24z" fill="var(--m)"/><path d="M100 178l17 20-17 4z" fill="#fff" opacity=".25"/>`,
+ jar:`<rect width="200" height="224" fill="var(--s)"/><rect y="176" width="200" height="48" fill="var(--ink)" opacity=".28"/><path d="M58 66h84c14 12 16 24 16 38v72c0 12-8 18-18 18H60c-10 0-18-6-18-18v-72c0-14 2-26 16-38z" fill="#e9efe6"/><path d="M48 100h104v74c0 8-6 13-13 13H61c-7 0-13-5-13-13z" fill="#b9c36a"/>${[[66,118,'#e06a3a'],[92,112,'#f2ead2'],[120,120,'#7f9a3c'],[138,142,'#e06a3a'],[74,146,'#7f9a3c'],[104,144,'#e06a3a'],[126,168,'#f2ead2'],[66,170,'#e06a3a'],[96,172,'#7f9a3c']].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="12" fill="${c[2]}"/>`).join('')}<path d="M54 40h92l10 32H44z" fill="var(--m)"/><rect x="52" y="60" width="96" height="6" fill="var(--a)"/><path d="M142 84c8 10 9 60 4 92" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>`,
+ jug:`<rect width="200" height="224" fill="var(--m)"/><rect y="182" width="200" height="42" fill="#000" opacity=".2"/><path d="M130 66c44-4 44 62 8 72" fill="none" stroke="var(--w)" stroke-width="11"/><path d="M76 34h50l-6 40c30 14 38 46 32 74-4 22-14 40-22 46H72c-8-6-18-24-22-46-6-28 2-60 32-74z" fill="var(--w)"/><path d="M50 128h103c1 8 0 16-2 24H52c-2-8-3-16-2-24z" fill="var(--a)"/><path d="M112 74c30 14 34 50 28 76-4 20-10 36-18 44h8c8-6 18-24 22-46 6-28-2-60-32-74z" fill="#000" opacity=".13"/>`};
+const frames={k:['برگ پله‌دار','M0 .36C0 .12 .14 0 .38 0H.82V.06H.91V.12H1V.64C1 .88 .86 1 .62 1H.18V.94H.09V.88H0Z'],c:['برگ ساده','M0 .36C0 .12 .14 0 .38 0H1V.64C1 .88 .86 1 .62 1H0Z']};
+const P=[['کاشی و انار','#0d4e56','#b4283f','#e4a733','#f4f7f4','#0b2a2e','#fdfbf5'],
+['لاجورد و زعفران','#173f7a','#c2452d','#e9b23a','#f2f6fb','#0e1f3a','#fcfcf8'],
+['شرابی و یشم','#6f1a35','#1f6a5c','#dda04a','#fbf4f4','#2c0f19','#fffaf3'],
+['فیروزه و مس','#0f6f7b','#a8481f','#f0b94d','#eff8f8','#0a2b30','#fdfcf7'],
+['زیتون و گل سرخ','#47522a','#a63a34','#dda63a','#f6f7ee','#23260f','#fdfcf3'],
+['بنفشه و زرشک','#3d3170','#b02e4a','#e3a64a','#f6f4fb','#1d1638','#fdfbf7']];
+const $=i=>document.getElementById(i),B=document.body.style;
+const three0=three();
+$('defs').innerHTML=`<pattern id="pt" width="${f(three0[0])}" height="${f(three0[1])}" patternUnits="userSpaceOnUse" patternTransform="translate(0 -130) scale(1.1)">${three0[2]}</pattern><pattern id="st" width="90" height="26" patternUnits="userSpaceOnUse">${strip.t[1]}</pattern><clipPath id="fr" clipPathUnits="objectBoundingBox"><path id="frp"/></clipPath>`
++Object.entries(frames).map(([k,v])=>`<clipPath id="fr-${k}" clipPathUnits="objectBoundingBox"><path d="${v[1]}"/></clipPath>`).join('');
+const fill='<svg class="band" aria-hidden="true"><rect width="100%" height="100%" fill="url(#pt)"/></svg>',st='<svg class="strip" aria-hidden="true"><rect width="100%" height="26" fill="url(#st)"/></svg>';
+const logo=`<svg viewBox="0 0 100 100" aria-hidden="true">${icon.t}</svg>`;
+const seal=`<svg viewBox="0 0 100 100" aria-hidden="true">${khatam(49,'var(--s)')}<path d="M30 52l14 14 27-30" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const pic=k=>`<div class="pic" style="clip-path:url(#fr)"><svg viewBox="0 0 200 224" preserveAspectRatio="xMidYMid slice" style="clip-path:url(#fr)" aria-hidden="true">${art[k]}</svg></div>`;
+const card=(k,n,p)=>`<div>${pic(k)}<b>${n}</b>${p} هزار تومان</div>`;
+const rate='<span class="star" aria-hidden="true">★★★★★</span> ۴٫۸';
+$('show').innerHTML=`<div class="hero">${fill}<div><h1>اول سازنده را ببین، بعد محصول را</h1></div></div>
+<div class="phones">
+<div class="phone" role="group" aria-label="نمونه‌ی خانه"><div class="bar">${logo}بازارچه سنتی</div><div class="find">دنبال چه می‌گردی؟</div>${st}
+<div class="pad"><h3>سرِ گنجه</h3><div class="cards">${card('beads','گردنبند مهره‌ای','۴۸۰')}${card('jug','تنگ سفالی','۳۵۰')}</div></div>
+<div class="pad" style="padding-top:0"><h3>سفره‌ی خانگی</h3><div class="wide">${pic('jar')}<div><b>ترشی مخلوط</b>۱۹۰ هزار تومان<br>فقط همدان</div></div></div></div>
+<div class="phone" role="group" aria-label="نمونه‌ی صفحه‌ی محصول"><div class="bar">${logo}بازارچه سنتی</div><div class="big">${pic('beads')}</div>
+<div class="pad"><span class="tag">سفارشی</span><h3 style="margin:8px 0 0">گردنبند مهره‌ای دست‌ساز</h3><p class="price">۴۸۰ هزار تومان</p>
+<div class="row">${pic('jug')}<div><b>حجره‌ی نرگس</b><br>${rate}</div><span class="ok">${seal}مُهر بازارچه</span></div><span class="btn">تماس با سازنده</span></div>${st}</div></div>
+<div class="maker"><div class="top">${fill}</div><div class="who">${pic('jug')}<div><h2>حجره‌ی نرگس</h2><div class="row"><span>${rate}</span><span class="ok">${seal}مُهر بازارچه</span></div><p>سفالگر در همدان. هر ظرف را با دست می‌سازد و رنگ می‌کند.</p><span class="btn">تماس با سازنده</span></div></div></div>
+<p class="note">نام‌ها، قیمت‌ها و امتیازها نمونه‌اند.</p>`;
+$('pals').innerHTML=P.map((p,i)=>`<label for="p${i}"><input type="radio" name="pal" id="p${i}" value="${i}"><i>${[1,2,3].map(j=>`<u style="background:${p[j]}"></u>`).join('')}</i>${p[0]}</label>`).join('');
+$('frs').innerHTML=Object.entries(frames).map(([k,v])=>`<label for="f-${k}"><input type="radio" name="fr" id="f-${k}" value="${k}"><b style="clip-path:url(#fr-${k})"></b>${v[0]}</label>`).join('');
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const on=h=>1.05/(lum(h)+.05)>=4.5?'#ffffff':'#111111';
+const KEY='bazaarche-palette';let S={p:0,m:P[0][1],s:P[0][2],a:P[0][3],f:'k'};
+try{const o=JSON.parse(localStorage.getItem(KEY));if(o&&P[o.p]&&frames[o.f]&&[o.m,o.s,o.a].every(c=>/^#[0-9a-f]{6}$/i.test(c)))S=o}catch(e){}
+const draw=()=>{const p=P[S.p];for(const[k,v]of Object.entries({m:S.m,s:S.s,a:S.a,bg:p[4],ink:p[5],w:p[6],on:on(S.m),ona:on(S.a)}))B.setProperty('--'+k,v);
+ $('frp').setAttribute('d',frames[S.f][1]);$('p'+S.p).checked=true;$('f-'+S.f).checked=true;$('cm').value=S.m;$('cs').value=S.s;$('ca').value=S.a;
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+$('pals').addEventListener('change',e=>{const i=+e.target.value;Object.assign(S,{p:i,m:P[i][1],s:P[i][2],a:P[i][3]});draw()});
+$('frs').addEventListener('change',e=>{S.f=e.target.value;draw()});
+for(const k of['m','s','a'])$('c'+k).addEventListener('input',e=>{S[k]=e.target.value;draw()});
+$('copy').addEventListener('click',async()=>{const p=P[S.p],own=S.m!==p[1]||S.s!==p[2]||S.a!==p[3];
+ const t=`پالت: ${p[0]}${own?' (تغییر داده‌شده)':''}\nرنگ اصلی: ${S.m}\nرنگ دوم: ${S.s}\nرنگ تأکید: ${S.a}\nقاب عکس: ${frames[S.f][0]}`;
+ let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){const x=document.createElement('textarea');x.value=t;document.body.append(x);x.select();ok=document.execCommand('copy');x.remove()}
+ $('copy').textContent=ok?'کپی شد. در گفت‌وگو بچسبان':'کپی نشد. نام پالت را بنویس';setTimeout(()=>$('copy').textContent='کپی انتخاب من',2500)});
+if(matchMedia('(min-width:901px)').matches)$('more').open=true;
+draw();
+}
+</script>
+</body>
+</html>

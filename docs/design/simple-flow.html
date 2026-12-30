@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نسخه‌ی ساده‌ی بازارچه</title>
+<meta name="claude:search" content="A Persian, right-to-left clickable prototype of a handicraft marketplace whose screens change one area to suit the moment. A phone screen sits beside a list of moments, such as looking for a gift or an unanswered message; choosing one shows the matching component and why it appears. Also: adaptive UI demo, contextual interface wireframe.">
+<style>
+@font-face{font-family:Vazirmatn;font-weight:400;src:url(fonts/Vazirmatn-Regular.ttf)}
+@font-face{font-family:Vazirmatn;font-weight:700;src:url(fonts/Vazirmatn-Bold.ttf)}
+*{box-sizing:border-box;min-width:0}
+body{--bg:#eff8f8;--ink:#0a2b30;--m:#0f6f7b;--s:#bc293f;--a:#f0b94d;--w:#fdfcf7;--l:#0a2b3033;margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}h1{font-size:clamp(26px,3.6vw,38px);line-height:1.4}h2{font-size:19px;line-height:1.5}h3{font-size:16px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:start}
+:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+.page{max-width:1160px;margin:auto;padding:28px max(16px,4vw) 48px;display:grid;grid-template-columns:372px minmax(0,1fr);gap:14px 52px;align-items:start}
+.page>header{grid-column:1/-1;margin-bottom:10px}
+.phone{position:sticky;top:16px;height:min(760px,calc(100vh - 32px));min-height:560px;background:var(--w);border:9px solid #14181a;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;font-size:14.5px;line-height:1.7}
+.top{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--l);font-weight:700;font-size:17px;min-height:54px}
+.top button{min-width:44px;min-height:32px;font-size:14px;color:var(--m);font-weight:700}
+#scr{flex:1;overflow-y:auto;padding:14px 16px 22px;display:flex;flex-direction:column;gap:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--l)}
+.tabs button{min-height:54px;text-align:center;font-size:14px;line-height:1.4}.tabs [aria-current]{color:var(--m);font-weight:700;box-shadow:inset 0 3px var(--m)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}.cards button{display:block;width:100%}.cards b{display:block;margin-top:6px;line-height:1.5}
+.pic{aspect-ratio:1/1.05;background:var(--m);clip-path:url(#fr)}.pic svg{display:block;width:100%;height:100%}.big{aspect-ratio:1/.85}
+.row{display:flex;gap:12px;align-items:center;width:100%}.row .pic{width:62px;flex:none}.row>div:last-child{flex:1}
+.box{border:1px solid var(--l);border-radius:10px;padding:12px}
+.btn{display:block;width:100%;min-height:46px;background:var(--m);color:#fff;border-radius:9px;font-weight:700;text-align:center;padding:8px 14px}
+.btn.o{background:none;color:var(--m);border:1.5px solid var(--m)}
+.in{width:100%;min-height:46px;border:1.5px solid #0a2b3080;border-radius:9px;padding:8px 12px;background:#fff;font-size:16px}
+label.f{display:grid;gap:3px;font-weight:700}
+.chips{display:flex;gap:7px;overflow-x:auto;flex:none;padding:3px}.chips button{flex:none;min-height:40px;padding:4px 13px;border:1.5px solid var(--l);border-radius:8px}.chips [aria-pressed=true]{background:var(--m);color:#fff;border-color:var(--m)}
+.tag{display:inline-block;background:var(--a);color:#1d1408;border-radius:6px;padding:1px 10px;font-weight:700;font-size:13px}.tag.r{background:var(--s);color:#fff}
+.msg{max-width:84%;padding:9px 13px;border-radius:12px;background:#0a2b3012;align-self:flex-end;overflow-wrap:anywhere}.msg.me{background:var(--m);color:#fff;align-self:flex-start}
+.pic{overflow:hidden;flex:none}.big{aspect-ratio:1/.62!important}h1{text-wrap:balance}
+.slot{background:#0f6f7b14;border-radius:14px;padding:14px;display:grid;gap:11px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{min-height:44px;padding:6px 14px;border:1.5px solid var(--m);border-radius:9px;background:#fff}.pills [aria-pressed=true]{background:var(--m);color:#fff}
+.two{display:grid;grid-template-columns:1fr 1fr}.two button{text-align:center;padding:10px 6px;min-height:58px}
+.lnk{min-height:44px;color:var(--m);font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.mid{width:110px}.prog{display:flex;gap:5px}.prog i{height:5px;flex:1;background:var(--l);border-radius:3px}.prog .f{background:var(--m)}
+blockquote{margin:8px -16px -22px;padding:22px 16px;background:var(--m);color:#fff;text-align:center;font-weight:700;line-height:2.1}
+.mo{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.mo button{min-height:46px;padding:6px 15px;border:1.5px solid var(--l);border-radius:9px;background:#fff}.mo [aria-pressed=true]{background:var(--a);border-color:var(--a);font-weight:700}
+.sm{font-size:13px}.hint{background:#f0b94d40;border-radius:9px;padding:9px 12px}
+.side{display:grid;gap:24px}
+.routes{display:grid;gap:14px}.route{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.route button{min-height:44px;padding:5px 13px;border-radius:8px;background:#fff;border:1.5px solid var(--l)}.route .on{background:var(--m);color:#fff;border-color:var(--m)}
+.now{background:var(--m);color:#fff;border-radius:12px;padding:16px 20px}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.map button{min-height:44px;padding:4px 10px;border-radius:8px;width:100%}.map button:hover{background:#0f6f7b1a}.map .on{background:var(--a)!important;font-weight:700}
+.map ul ul{border-inline-start:2px solid var(--m);margin-inline-start:16px;padding-inline-start:6px}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.words button{min-height:46px;padding:5px 18px;border:1.5px solid var(--ink);border-radius:9px;background:#fff}.words [aria-pressed=true]{background:var(--ink);color:#fff}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.phone{position:relative;top:0;width:min(372px,100%);margin:auto;height:680px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="fr" clipPathUnits="objectBoundingBox"><path d="M0 .36C0 .12 .14 0 .38 0H1V.64C1 .88 .86 1 .62 1H0Z"/></clipPath></defs></svg>
+<div class="page">
+<header><h1>در هر لحظه، فقط همان که لازم است</h1><p>منو و جای دکمه‌ها ثابت است. فقط بخش رنگی داخل موبایل عوض می‌شود.</p></header>
+<div class="phone"><div class="top" id="top"></div><div id="scr" tabindex="-1"></div><nav class="tabs" id="tabs" aria-label="منوی پایین"></nav></div>
+<div class="side">
+<div class="now" aria-live="polite"><h2 id="nt"></h2><p id="nd"></p></div>
+<section><h2>یک لحظه را برگزین</h2><div class="mo" id="mo"></div></section>
+<p class="sm">آدم‌ها، قیمت‌ها و شماره‌ها نمونه‌اند. پیامی به تلگرام واقعی فرستاده نمی‌شود.</p>
+</div></div>
+<script>
+{
+const f=n=>+n.toFixed(2),{PI,sin,cos}=Math;
+const art={
+ beads:`<rect width="200" height="224" fill="var(--a)"/><path d="M34 0C30 110 60 168 100 172S170 110 166 0" fill="none" stroke="var(--ink)" stroke-width="2"/>${Array.from({length:17},(_,i)=>{const t=i/16,q=PI*(1-t);const x=100+68*cos(q),y=46+126*sin(q)**.8;return `<circle cx="${f(x)}" cy="${f(y)}" r="${i%2?9:12}" fill="${i%2?'var(--w)':'var(--s)'}"/><circle cx="${f(x-3)}" cy="${f(y-3)}" r="2.6" fill="#fff" opacity=".65"/>`}).join('')}<path d="M100 178l17 20-17 24-17-24z" fill="var(--m)"/><path d="M100 178l17 20-17 4z" fill="#fff" opacity=".25"/>`,
+ jar:`<rect width="200" height="224" fill="var(--s)"/><rect y="176" width="200" height="48" fill="var(--ink)" opacity=".28"/><path d="M58 66h84c14 12 16 24 16 38v72c0 12-8 18-18 18H60c-10 0-18-6-18-18v-72c0-14 2-26 16-38z" fill="#e9efe6"/><path d="M48 100h104v74c0 8-6 13-13 13H61c-7 0-13-5-13-13z" fill="#b9c36a"/>${[[66,118,'#e06a3a'],[92,112,'#f2ead2'],[120,120,'#7f9a3c'],[138,142,'#e06a3a'],[74,146,'#7f9a3c'],[104,144,'#e06a3a'],[126,168,'#f2ead2'],[66,170,'#e06a3a'],[96,172,'#7f9a3c']].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="12" fill="${c[2]}"/>`).join('')}<path d="M54 40h92l10 32H44z" fill="var(--m)"/><rect x="52" y="60" width="96" height="6" fill="var(--a)"/><path d="M142 84c8 10 9 60 4 92" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>`,
+ jug:`<rect width="200" height="224" fill="var(--m)"/><rect y="182" width="200" height="42" fill="#000" opacity=".2"/><path d="M130 66c44-4 44 62 8 72" fill="none" stroke="var(--w)" stroke-width="11"/><path d="M76 34h50l-6 40c30 14 38 46 32 74-4 22-14 40-22 46H72c-8-6-18-24-22-46-6-28 2-60 32-74z" fill="var(--w)"/><path d="M50 128h103c1 8 0 16-2 24H52c-2-8-3-16-2-24z" fill="var(--a)"/><path d="M112 74c30 14 34 50 28 76-4 20-10 36-18 44h8c8-6 18-24 22-46 6-28-2-60-32-74z" fill="#000" opacity=".13"/>`};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]),en=s=>String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+const CATS=['زیورآلات','سفال و سرامیک','بافتنی و پارچه','چوب و چرم','خانه و دکور','خوراک خانگی'];
+const M={n:['نرگس','سفالگر، همدان','همدان','jug','از دوازده‌سالگی پای چرخ سفال نشسته است و هنوز لعاب‌ها را خودش می‌سازد.'],l:['لیلا','زیورساز، اصفهان','اصفهان','beads','سنگ‌ها را یکی‌یکی برمی‌گزیند و هر گردنبند را تنها یک بار می‌سازد.'],r:['ریحانه','ترشی و مربای خانگی، رشت','رشت','jar','دستور ترشی‌هایش از مادربزرگ به او رسیده است.']};
+const fresh=()=>({v:'home',h:[],slot:'start',who:'',max:0,cat:'',q:'',id:2,mk:'n',me:'n',saved:[],phone:0,ask:'',pn:0,draft:'',th:{},maker:0,step:0,add:{},ig:1,tg:1,items:[
+{id:1,n:'گردنبند مهره‌ای',p:480,k:'beads',c:0,m:'l',o:1,s:1,g:['مادر','همسر','دوست']},{id:2,n:'تنگ سفالی',p:350,k:'jug',c:1,m:'n',o:0,s:1,g:['مادر','پدر','همکار']},
+{id:3,n:'ترشی مخلوط',p:190,k:'jar',c:5,m:'r',o:0,s:0,g:[],f:'ترش'},{id:4,n:'دستبند سنگی',p:260,k:'beads',c:0,m:'l',o:0,s:1,g:['همسر','دوست','مادر']},
+{id:5,n:'کوزه‌ی لعابی',p:620,k:'jug',c:1,m:'n',o:1,s:1,g:['مادر','پدر','همسر']},{id:6,n:'مربای بهارنارنج',p:210,k:'jar',c:5,m:'r',o:0,s:1,g:['پدر','همکار','دوست'],f:'شیرین'},
+{id:7,n:'گلدان سفالی',p:0,k:'jug',c:1,m:'n',o:0,s:1,g:[],need:1}]});
+let S=fresh();
+const it=()=>S.items.find(x=>x.id===S.id)||S.items[0],live=()=>S.items.filter(x=>!x.need),th=()=>S.th[S.id]||[],say=(by,t)=>{S.th[S.id]=[...th(),{by,t}]};
+const bah=x=>x.p?fa(x.p)+' هزار تومان':'بها با گفت‌وگو';
+const pic=(k,c='')=>`<div class="pic ${c}"><svg viewBox="0 0 200 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[k]}</svg></div>`;
+const B=(d,t,c='btn')=>`<button type="button" class="${c}" ${d}>${t}</button>`;
+const cards=a=>`<div class="cards">${a.map(x=>B(`data-item="${x.id}"`,`${pic(x.k)}<b>${esc(x.n)}</b>${bah(x)}`,'')).join('')}</div>`;
+const line=(k,a,b,d)=>`<button type="button" class="box row" ${d}>${pic(k)}<div><b>${a}</b><br>${b}</div></button>`;
+const pills=(a,d,on)=>`<div class="pills">${a.map(t=>B(`${d}="${t}"`+(on!==undefined?` aria-pressed="${t===on}"`:''),t,'')).join('')}</div>`;
+const form=(id,ph,b,val='')=>`<form class="row" data-f="${id}"><input class="in" id="${id}" aria-label="${ph}" placeholder="${ph}" value="${esc(val)}" autocomplete="off">${`<button class="btn" style="width:auto;flex:none">${b}</button>`}</form>`;
+const again=B('data-slot="start"','از نو بپرسید','lnk');
+const slot={
+start:()=>`<h2>به دنبال چه هستید؟</h2><div class="pills two">${[['who','پیشکشی برای عزیزی'],['self','یادگاری برای خودم'],['food','خوراک خانگی'],['all','گشتی در بازارچه']].map(a=>B(`data-slot="${a[0]}"`,a[1],'')).join('')}</div><label for="free">یا به زبان خودتان بنویسید:</label>${form('free','پیشکشی برای مادرم','پیدا کن')}`,
+who:()=>`<h2>پیشکش برای کیست؟</h2>${pills(['مادر','پدر','همسر','دوست','همکار'],'data-who')}${again}`,
+max:()=>`<h2>برای ${S.who}، تا چه بهایی؟</h2>${pills(['تا ۳۰۰ هزار تومان','تا ۵۰۰ هزار تومان','هر بهایی'],'data-max')}${again}`,
+self:()=>`<h2>کدام هنر به دلتان نزدیک‌تر است؟</h2>${pills(CATS.slice(0,5),'data-cat')}${again}`,
+food:()=>`<h2>ترش می‌پسندید یا شیرین؟</h2>${pills(['ترش','شیرین','هر دو'],'data-food')}${again}`,
+res:()=>{const a=found();return `<h2>${esc(S.why)}</h2>${a.length?cards(a):`<p>هنوز چنین هنری به بازارچه نرسیده است. بهای بالاتری را بیازمایید یا گشتی در بازارچه بزنید.</p>`}${again}`},
+all:()=>`<h2>همه‌ی ساخته‌ها</h2>${form('free','نام ساخته یا هنرمند','پیدا کن')}<div class="pills">${['همه',...CATS].map(c=>B(`data-all="${c}" aria-pressed="${(S.cat||'همه')===c}"`,c,'')).join('')}</div>${cards(live().filter(x=>!S.cat||CATS[x.c]===S.cat).reverse())}${again}`};
+let found=()=>live().filter(x=>(!S.who||x.g.includes(S.who))&&(!S.max||(x.p&&x.p<=S.max))&&(!S.cat||CATS[x.c]===S.cat)&&(!S.f||x.f===S.f)&&(!S.q||(x.n+' '+M[x.m][0]+' '+CATS[x.c]).includes(S.q)));
+const clr=()=>{S.who='';S.max=0;S.cat='';S.f='';S.q=''};
+const read=t=>{clr();const e=en(t);S.who=(t.match(/مادر|پدر|همسر|دوست|همکار/)||[''])[0];const b=e.match(/تا\s*(\d+)/);if(b)S.max=+b[1]>=10000?+b[1]/1000:+b[1];
+ S.f=(t.match(/ترش|شیرین/)||[''])[0];if(/مربا/.test(t))S.f='شیرین';if(/گردنبند|دستبند|زیور/.test(t))S.cat=CATS[0];else if(/سفال|کوزه|تنگ|گلدان/.test(t))S.cat=CATS[1];else if(/خوراک|ترشی|مربا|خوردنی/.test(t))S.cat=CATS[5];
+ if(!S.who&&!S.max&&!S.cat&&!S.f)S.q=t.trim();
+ S.why=[S.cat||(S.who?'پیشکش':S.q?`آنچه برای «${S.q}» پیدا کردیم`:'ساخته‌ها'),S.who&&'برای '+S.who,S.max&&`تا ${fa(S.max)} هزار تومان`].filter(Boolean).join(' ');S.slot='res'};
+const qs=x=>x.c===5?['چه روزی آماده شده است؟','در آن چه به کار رفته است؟','تا کی می‌ماند؟']:x.o?['چند روزه آماده می‌شود؟','به رنگ دیگری هم می‌سازید؟','اندازه‌اش را تغییر می‌دهید؟']:['هنوز موجود است؟','به شهر ما هم می‌فرستید؟','از نزدیک می‌توان دید؟'];
+const askSlot=()=>{const x=it(),n=M[x.m][0];
+ if(S.ask&&!S.phone)return `<h2>پاسخ را به کدام شماره خبر دهیم؟</h2><p>«${esc(S.ask)}»</p>${form('ph','شماره‌ی همراه','بفرست','۰۹۱۲ ۰۰۰ ۰۰ ۰۰')}`;
+ if(th().length)return `<h2>پیام شما به ${n} رسید</h2><p>«${esc(th().at(-1).t)}»</p>${B('data-go="chat"','دنباله‌ی گفت‌وگو')}${B('data-go="tg"',`${n} این پیام را چگونه می‌بیند؟`,'lnk')}`;
+ return `<h2>از ${n} بپرسید</h2>${pills(qs(x),'data-ask')}${form('own','پرسش خودتان را بنویسید','بفرست')}${S.pn?`<p>شماره‌ی ${n}: <b>۰۹۱۲ ۰۰۰ ۰۰ ۰۰</b></p>`:B('data-pn="1"','می‌خواهم تلفنی گفت‌وگو کنم','lnk')}`};
+const msgs=me=>th().map(x=>`<div class="msg ${x.by===me?'me':''}">${esc(x.t)}</div>`).join('');
+const wait=()=>S.items.filter(x=>x.m===S.me&&S.th[x.id]&&S.th[x.id].at(-1).by==='b')[0],need=()=>S.items.find(x=>x.m===S.me&&x.need);
+const today=()=>{const a=wait(),b=need();
+ if(a)return `<h2>سارا چشم‌به‌راه پاسخ شماست</h2><div class="row">${pic(a.k)}<div>درباره‌ی <b>${esc(a.n)}</b><br>«${esc(S.th[a.id].at(-1).t)}»</div></div>${pills(a.o?['سه روزه آماده می‌شود.','بله، با کمال میل.']:['بله، موجود است.','بله، می‌فرستم.'],`data-re="${a.id}" data-t`)}${form('rep','پاسخ شما','بفرست')}`;
+ if(b)return `<h2>بهای «${esc(b.n)}» چند است؟</h2><div class="row">${pic(b.k)}<div>از اینستاگرام شما رسیده و تنها بهایش مانده است.</div></div>${form('fixp','بها به هزار تومان','ثبت')}${B('data-nop="1"','با خریدار گفت‌وگو می‌کنم','lnk')}`;
+ return `<h2>کار امروز حجره به سامان است</h2><p>اگر ساخته‌ی تازه‌ای دارید، جایش در ویترین خالی است.</p>`};
+const steps=[()=>`<h2>عکس ساخته‌ی تازه را برگزینید</h2><div class="cards">${Object.keys(art).map(k=>B(`data-pic="${k}" aria-label="عکس نمونه"`,pic(k),'')).join('')}</div>`,
+()=>`${pic(S.add.k,'mid')}<h2>نامش را چه می‌گذارید؟</h2>${form('an','نام ساخته','ادامه',S.add.n)}<p id="er" role="alert"></p>`,
+()=>`${pic(S.add.k,'mid')}<h2>بهای «${esc(S.add.n)}» چند است؟</h2>${form('ap','بها به هزار تومان','ادامه')}${B('data-skip="1"','با خریدار گفت‌وگو می‌کنم','lnk')}`,
+()=>`${pic(S.add.k,'mid')}<h2>آماده است یا به سفارش می‌سازید؟</h2>${pills(['آماده است','به سفارش می‌سازم'],'data-or')}`,
+()=>`<h2>در ویترین چنین دیده می‌شود</h2>${pic(S.add.k,'big')}<b>${esc(S.add.n)}</b><span>${bah(S.add)}، ${CATS[S.add.c]}، ${S.add.o?'سفارشی':'آماده'}</span>${B('data-pub="1"','در ویترین بگذار')}${B('data-restart="1"','از نو بچینم','lnk')}`];
+const slotBox=h=>`<div class="slot">${h}</div>`;
+const V={
+home:{t:'بازارچه',r:()=>slotBox(slot[S.slot]())+(S.slot==='start'?`<h2>سرِ گنجه</h2>${cards(live().slice(0,2))}<h2>استادکار هفته</h2>${line('jug','هنر نرگس',M.n[1],'data-maker="n"')}<h2>تازه از حجره‌ها</h2>${cards(live().slice(-2).reverse())}<h2>چشم‌روشنی</h2>${cards(live().filter(x=>[4,5].includes(x.id)))}<h2>سفره‌ی خانگی</h2>${cards(live().filter(x=>x.c===5).slice(0,2))}<blockquote>مرد خردمند هنرپیشه را<br>عمر دو بایست در این روزگار<br>تا به یکی تجربه اندوختن<br>با دگری تجربه بردن به کار</blockquote>`:'')},
+item:{t:()=>it().n,r:()=>{const x=it(),m=M[x.m];return `${pic(x.k,'big')}<div><h2>${esc(x.n)}</h2><b>${bah(x)}</b><br>${x.o?'به سفارش ساخته می‌شود':'آماده'}، ${x.s?'ارسال به همه‌ی ایران':'تنها در '+m[2]}</div>${slotBox(askSlot())}${line(m[3],'هنر '+m[0],m[1],`data-maker="${x.m}"`)}${B(`data-save="${x.id}"`,S.saved.includes(x.id)?'در گنجه‌ی شماست':'در گنجه‌ی من بگذار','btn o')}`}},
+shop:{t:()=>'حجره‌ی '+M[S.mk][0],r:()=>{const m=M[S.mk],a=live().filter(x=>x.m===S.mk);return `<div class="row">${pic(m[3])}<div><h2>هنر ${m[0]}</h2>${m[1]}<br><b>۴٫۸ از ۵</b>، با مُهر بازارچه</div></div><p>${m[4]}</p><h2>${fa(a.length)} ساخته</h2>${cards(a)}`}},
+saved:{t:'گنجه‌ی من',r:()=>S.saved.length?cards(S.items.filter(x=>S.saved.includes(x.id))):`<p>گنجه‌ی شما هنوز خالی است. هر ساخته‌ای را که پسندیدید، این‌جا نگه دارید.</p>${B('data-tabgo="home"','گشتی در بازارچه')}`},
+inbox:{t:'پیام‌ها',r:()=>S.items.filter(x=>S.th[x.id]).map(x=>line(x.k,M[x.m][0]+'، '+esc(x.n),esc(S.th[x.id].at(-1).t),`data-th="${x.id}"`)).join('')||`<p>هنوز با هنرمندی گفت‌وگو نکرده‌اید.</p>${B('data-tabgo="home"','گشتی در بازارچه')}`},
+chat:{t:()=>'گفت‌وگو با '+M[it().m][0],r:()=>`${line(it().k,esc(it().n),bah(it()),`data-item="${it().id}"`)}${msgs('b')}${form('cb','پیام شما','بفرست')}`},
+login:{t:'حجره‌ی من',r:()=>slotBox(`<h2>هنرتان را به بازارچه بیاورید</h2><p>حجره‌ی شما با نخستین ساخته‌ای که می‌گذارید برپا می‌شود.</p>${form('lg','شماره‌ی همراه','ادامه')}`)+B('data-try="1"','ورود آزمایشی به حجره‌ی نرگس','btn o')},
+my:{t:'حجره‌ی من',r:()=>{const a=S.items.filter(x=>x.m===S.me);return slotBox(today())+B('data-new="1"','ساخته‌ی تازه')+`<h2>هنر ${M[S.me][0]}، ${fa(a.length)} ساخته</h2>${a.map(x=>line(x.k,esc(x.n),x.need?'چشم‌به‌راه بها':bah(x),x.need?'disabled':`data-item="${x.id}"`)).join('')}<h2>پیوندها</h2>${[['ig','اینستاگرام','پست‌های فروش خودشان می‌رسند'],['tg','تلگرام','متن پیام‌ها به شما می‌رسد']].map(q=>`<div class="box row"><div style="flex:1"><b>${q[1]}</b><br>${S[q[0]]?q[2]:'پیوندی ندارد'}</div>${B(`data-flip="${q[0]}"`,S[q[0]]?'گسستن':'پیوند دادن','lnk')}</div>`).join('')}`}},
+add:{t:'ساخته‌ی تازه',r:()=>`<div class="prog" role="img" aria-label="گام ${fa(S.step+1)} از ۵">${steps.map((_,i)=>`<i class="${i<=S.step?'f':''}"></i>`).join('')}</div>${slotBox(steps[S.step]())}`},
+done:{t:'در ویترین است',r:()=>`${pic(it().k,'big')}<h2>«${esc(it().n)}» به ویترین رسید. دست‌مریزاد!</h2>${B('data-seeall="1"','دیدن در بازارچه')}${B('data-tabgo="my"','بازگشت به حجره','btn o')}`},
+tg:{t:'تلگرام سازنده',r:()=>`<div class="box"><b>بازارچه سنتی</b><p>سارا درباره‌ی «${esc(it().n)}» نوشته است:</p><p style="margin:8px 0">${esc((th().filter(x=>x.by==='b').at(-1)||{t:''}).t)}</p>${B('data-tgre="1"','پاسخ در بازارچه')}</div>`}};
+const why=()=>{const v=S.v;if(v==='home')return({start:['پرسش آغازین','کاربر تازه رسیده است. به‌جای فهرست بلند، یک پرسش می‌بیند. بقیه پایین‌تر هست.'],who:['پرسش کوتاه','پیشکش خواسته است، پس می‌پرسیم برای کیست.'],max:['پرسش کوتاه','دومین و آخرین پرسش. بعد از آن پیشنهاد می‌آید.'],self:['پرسش کوتاه','برای خودش می‌خواهد، پس فقط دسته را می‌پرسیم.'],food:['پرسش کوتاه','خوراک خواسته است، پس مزه را می‌پرسیم، نه رنگ و اندازه را.'],res:['پیشنهادها','پاسخ‌ها جای فیلتر را گرفته‌اند.'],all:['ویترین کامل','می‌خواهد خودش بگردد، پس جست‌وجو و دسته‌ها می‌آیند.']})[S.slot];
+ if(v==='item'){if(S.ask&&!S.phone)return['گرفتن شماره','در همان جای پرسش می‌آید و صفحه عوض نمی‌شود. فقط یک بار پرسیده می‌شود.'];if(th().length)return['رسید پیام','پرسش فرستاده شده، پس همان جا راه ادامه را نشان می‌دهد.'];const x=it();return['پرسش‌های آماده',x.c===5?'خوراک است، پس از تاریخ و مواد می‌پرسد.':x.o?'سفارشی است، پس از زمان و رنگ می‌پرسد.':'آماده است، پس از موجودی و ارسال می‌پرسد.']}
+ if(v==='my')return wait()?['کار امروز: پاسخ','یک خریدار منتظر است و این از همه مهم‌تر است.']:need()?['کار امروز: بها','پیامی نمانده، پس ساخته‌ی بی‌بها جلو می‌آید.']:['کار امروز: آسوده','کاری نمانده و صفحه خلوت می‌ماند.'];
+ if(v==='add')return['یک پرسش در هر گام','فرم بلند نداریم. دسته هم از روی عکس حدس زده می‌شود (در این نمونه شبیه‌سازی است).'];if(v==='tg')return['خبر پیام','متن کامل می‌آید و پاسخ داخل بازارچه نوشته می‌شود.'];return['بدون بخش متغیر','این صفحه همیشه یک شکل دارد.']};
+const MO=[['تازه از راه رسیده',()=>{}],['در پی پیشکش است',()=>{S.slot='who'}],['خوراک می‌خواهد',()=>{S.slot='food'}],['ساخته‌ی سفارشی را باز کرده',()=>{S.id=1;S.v='item'}],['ساخته‌ی آماده را باز کرده',()=>{S.id=2;S.v='item'}],['ترشی را باز کرده',()=>{S.id=3;S.v='item'}],['سازنده پیام تازه دارد',()=>{S.maker=1;S.id=2;S.phone=1;say('b','هنوز موجود است؟ دو تا می‌خواهم.');S.v='my'}],['یک ساخته بها ندارد',()=>{S.maker=1;S.v='my'}],['کار حجره تمام است',()=>{S.maker=1;S.items=S.items.filter(x=>!x.need);S.v='my'}],['ساخته‌ی تازه می‌گذارد',()=>{S.maker=1;S.v='add'}]];
+let mo=0;
+const draw=keep=>{const y=$('scr').scrollTop,t=V[S.v].t;$('top').innerHTML=(S.h.length||(S.v==='home'&&S.slot!=='start')?B('data-back="1"','بازگشت',''):'')+`<span>${S.v==='home'?'بازارچه سنتی':esc(typeof t==='function'?t():t)}</span>`+(S.v==='home'?B('data-go="saved" style="margin-inline-start:auto"','گنجه‌ی من',''):'');
+ $('scr').innerHTML=V[S.v].r();$('scr').scrollTop=keep?y:0;
+ const tb=['inbox','chat'].includes(S.v)?'inbox':['my','login','add','done','tg'].includes(S.v)?'my':'home';
+ $('tabs').innerHTML=[['home','بازارچه'],['inbox','پیام‌ها'],['my','حجره‌ی من']].map(a=>B(`data-tabgo="${a[0]}" ${tb===a[0]?'aria-current="page"':''}`,a[1],'')).join('');
+ const w=why();$('nt').textContent=w[0];$('nd').textContent=w[1];$('mo').innerHTML=MO.map((m,i)=>B(`data-mo="${i}" aria-pressed="${mo===i}"`,m[0],'')).join('')};
+const to=(v,push=1)=>{if(v==='my'&&!S.maker)v='login';if(push&&v!==S.v)S.h.push(S.v);S.v=v;draw()};
+const pub=()=>{const a=S.add,id=Math.max(...S.items.map(x=>x.id))+1;S.items=[...S.items,{id,n:a.n,p:a.p||0,k:a.k,c:a.c,m:S.me,o:a.o,s:1,g:[],f:''}];S.id=id;S.h=[];to('done',0)};
+const num=t=>+en(t).replace(/[^\d]/g,'')||0;
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.type==='submit')return;const d=b.dataset;if(d.mo===undefined)mo=-1;
+ if(d.mo!==undefined){mo=+d.mo;S=fresh();MO[mo][1]();draw()}
+ else if(d.slot){if(d.slot==='start'||d.slot==='all')clr();S.slot=d.slot;draw()}
+ else if(d.who){S.who=d.who;S.slot='max';draw()}
+ else if(d.max){S.max=num(d.max);S.why=`پیشکش برای ${S.who}${S.max?' تا '+fa(S.max)+' هزار تومان':''}`;S.slot='res';draw()}
+ else if(d.cat){clr();S.cat=d.cat;S.why=d.cat;S.slot='res';draw()}
+ else if(d.food){clr();S.cat=CATS[5];S.f=d.food==='هر دو'?'':d.food;S.why='خوراک خانگی'+(S.f?'، '+S.f:'');S.slot='res';draw()}
+ else if(d.all){S.cat=d.all==='همه'?'':d.all;draw(1)}
+ else if(d.go)to(d.go);else if(d.tabgo){S.h=[];if(d.tabgo==='home'){S.slot='start';clr()}to(d.tabgo,0)}
+ else if(d.back){if(S.v==='add'&&S.step>0){S.step--;draw()}else if(S.h.length){S.v=S.h.pop();draw()}else{S.slot='start';clr();draw()}}
+ else if(d.item){if(+d.item!==S.id){S.id=+d.item;S.ask='';S.pn=0}to('item')}
+ else if(d.th){S.id=+d.th;to('chat')}else if(d.maker){S.mk=d.maker;to('shop')}
+ else if(d.save){const n=+d.save;S.saved=S.saved.includes(n)?S.saved.filter(x=>x!==n):[...S.saved,n];draw(1)}
+ else if(d.ask){S.ask=d.ask;if(S.phone){say('b',d.ask);S.ask=''}draw(1)}
+ else if(d.pn){S.pn=1;draw(1)}else if(d.re){S.th[d.re].push({by:'m',t:d.t});draw()}
+ else if(d.nop){const x=need();delete x.need;draw()}else if(d.flip){S[d.flip]=S[d.flip]?0:1;draw(1)}
+ else if(d.try){S.maker=1;S.me='n';S.h=[];to('my',0)}else if(d.new){S.step=0;S.add={};to('add')}else if(d.restart){S.step=0;S.add={};draw()}
+ else if(d.pic){S.add={k:d.pic,n:{beads:'گردنبند تازه',jar:'ترشی تازه',jug:'کوزه‌ی تازه'}[d.pic],c:{beads:0,jar:5,jug:1}[d.pic]};S.step=1;draw()}
+ else if(d.skip){S.add.p=0;S.step=3;draw()}else if(d.or){S.add.o=d.or==='آماده است'?0:1;S.step=4;draw()}
+ else if(d.pub)pub();else if(d.seeall){S.h=[];S.slot='all';clr();to('home',0)}
+ else if(d.tgre){S.maker=1;S.me=it().m;S.h=[];to('my',0)}});
+document.addEventListener('submit',e=>{e.preventDefault();mo=-1;const k=e.target.dataset.f,t=$(k).value.trim();if(!t){if(k==='an')$('er').textContent='نامی کوتاه بنویسید تا خریدار آن را پیدا کند.';$(k).focus();return}
+ if(k==='free'){read(t);draw()}else if(k==='own'){S.ask=t;if(S.phone){say('b',t);S.ask=''}draw(1)}
+ else if(k==='ph'){S.phone=1;say('b',S.ask);S.ask='';draw(1)}
+ else if(k==='cb'){say('b',t);draw();$('scr').scrollTop=1e5}
+ else if(k==='rep'){S.th[wait().id].push({by:'m',t});draw()}
+ else if(k==='fixp'){const n=num(t);if(!n){$(k).focus();return}const x=need();x.p=n;delete x.need;draw()}
+ else if(k==='lg'){S.maker=1;S.me='n';S.h=[];to('my',0)}
+ else if(k==='an'){S.add.n=t;S.step=2;draw()}else if(k==='ap'){S.add.p=num(t);S.step=3;draw()}});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>S);const boot=d=>{if(d&&d.items&&V[d.v])S=d;draw()};
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+}
+</script>
+</body>
+</html>

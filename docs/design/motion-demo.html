@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حرکت‌های بازارچه</title>
+<meta name="claude:search" content="A Persian, right-to-left motion demo for a handicraft marketplace. Inside a phone, Iranian motif tiles shake, leave and settle again when the page changes, headings are woven in word by word, a saved item flies to a chest, and a frame of motifs opens around a new item. Controls slow the motion down or imitate a slow connection. Also: animation prototype, page transition sample.">
+<style>
+@font-face{font-family:Vazirmatn;font-weight:400;src:url(fonts/Vazirmatn-Regular.ttf)}
+@font-face{font-family:Vazirmatn;font-weight:700;src:url(fonts/Vazirmatn-Bold.ttf)}
+*{box-sizing:border-box;min-width:0}
+body{--bg:#eff8f8;--ink:#0a2b30;--m:#0f6f7b;--s:#bc293f;--a:#f0b94d;--w:#fdfcf7;--l:#0a2b3033;--out:cubic-bezier(.23,1,.32,1);margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3.6vw,38px);line-height:1.4;text-wrap:balance}h2{font-size:21px;line-height:1.5}h3{font-size:17px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0;text-align:start;transition:transform 140ms var(--out)}button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid var(--s);outline-offset:2px}
+.page{max-width:1120px;margin:auto;padding:28px max(16px,4vw) 48px;display:grid;grid-template-columns:372px minmax(0,1fr);gap:16px 52px;align-items:start}
+.page>header{grid-column:1/-1}
+.phone{height:720px;background:var(--w);border:9px solid #14181a;border-radius:36px;overflow:hidden;display:flex;flex-direction:column;font-size:14.5px;line-height:1.7;position:relative}
+.top{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;font-weight:700;font-size:17px;min-height:52px}
+.chest{font-size:14px;color:var(--m);min-height:40px;display:inline-flex;align-items:center;gap:6px}.chest b{background:var(--s);color:#fff;border-radius:7px;min-width:24px;text-align:center;font-size:13px}
+.band{display:grid;grid-template-columns:repeat(7,1fr);background:var(--w);position:relative;aspect-ratio:7/2;flex:none}
+.tile svg{display:block;width:100%;height:100%}
+.wait{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transition:opacity 160ms ease}.wait.on{opacity:1}
+.wait svg{width:38px;height:38px}.wait.on svg{animation:sway 900ms cubic-bezier(.77,0,.175,1) infinite alternate}.wait svg:nth-child(2){animation-delay:-300ms!important}.wait svg:nth-child(3){animation-delay:-600ms!important}
+@keyframes sway{from{transform:translateY(-7px) rotate(-10deg)}to{transform:translateY(7px) rotate(10deg)}}
+#scr{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.w{display:inline-block}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}.cards b{display:block;margin-top:6px}
+.pic{aspect-ratio:1/1.05;clip-path:url(#fr);width:100%;overflow:hidden;flex:none}.pic svg{display:block;width:100%;height:100%}
+.lnk{color:var(--m);font-weight:700;min-height:44px;text-decoration:underline;text-underline-offset:5px}
+.btn{display:block;width:100%;min-height:46px;background:var(--m);color:#fff;border-radius:9px;font-weight:700;text-align:center;padding:8px 14px}
+.box{border:1px solid var(--l);border-radius:10px;padding:12px}
+.stage{position:relative;width:230px;margin:34px auto 30px;flex:none}.ring{position:absolute;inset:0;pointer-events:none}.ring svg{position:absolute;width:34px;height:34px;margin:-17px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--l)}.tabs button{min-height:54px;text-align:center}.tabs [aria-current]{color:var(--m);font-weight:700;box-shadow:inset 0 3px var(--m)}
+.fly{position:fixed;z-index:20;pointer-events:none;margin:0}
+.side{display:grid;gap:20px}.ctl{display:flex;flex-wrap:wrap;gap:10px}
+.ctl label{display:flex;gap:10px;align-items:center;min-height:46px;padding:4px 16px;border-radius:9px;background:var(--ink);color:#fff;cursor:pointer}.ctl input{width:20px;height:20px;accent-color:var(--a)}
+.list{display:grid;gap:0}.list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:14px 0;border-top:1px solid var(--l)}
+.list .play{background:var(--a);color:#1d1408;font-weight:700;border-radius:9px;min-height:44px;padding:4px 20px}
+@media(max-width:860px){.page{grid-template-columns:minmax(0,1fr)}.phone{width:min(372px,100%);margin:auto;height:640px}}
+@media(prefers-reduced-motion:reduce){.wait.on svg{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="fr" clipPathUnits="objectBoundingBox"><path d="M0 .36C0 .12 .14 0 .38 0H1V.64C1 .88 .86 1 .62 1H0Z"/></clipPath></defs></svg>
+<div class="page">
+<header><h1>کاشی‌ها راه باز می‌کنند و برمی‌گردند</h1><p>در منوی پایین موبایل بین سه بخش جابه‌جا شو، یا هر حرکت را از فهرست پخش کن.</p></header>
+<div class="phone" id="phone"><div class="top"><span>بازارچه سنتی</span><span class="chest" id="chest">گنجه‌ی من <b id="cnt">۰</b></span></div>
+<div class="band" id="band" aria-hidden="true"></div><div id="scr"></div><nav class="tabs" id="tabs" aria-label="منوی پایین"></nav></div>
+<div class="side"><div class="ctl"><label for="slow"><input type="checkbox" id="slow">چهار برابر آهسته‌تر</label><label for="net"><input type="checkbox" id="net">اینترنت کند</label></div>
+<div class="list" id="list"></div></div></div>
+<script>
+{
+const {PI,sin,cos,tan,abs,sqrt}=Math, f=n=>+n.toFixed(2);
+const poly=(pts,at)=>`<polygon points="${pts.map(p=>p.map(f).join()).join(' ')}" ${at}/>`;
+const pol=(cx,cy,r,a)=>[cx+r*cos(a),cy+r*sin(a)];
+const star=(cx,cy,n,R,r,rot=-PI/2)=>Array.from({length:2*n},(_,i)=>pol(cx,cy,i%2?r:R,rot+i*PI/n));
+
+/* boteh: drawn in a 100 x 150 box, centred on 50,80 */
+const BP='M50 148C18 148 3 122 6 92C10 60 42 50 52 30C57 18 53 8 42 3C66-3 84 14 80 40C77 58 95 72 95 102C95 130 80 148 50 148Z';
+const flower=(x,y,r,p,c,n=8)=>`<g transform="translate(${f(x)} ${f(y)})">${Array.from({length:n},(_,i)=>`<ellipse cx="0" cy="${f(-r*.62)}" rx="${f(r*.24)}" ry="${f(r*.38)}" fill="${p}" transform="rotate(${360/n*i})"/>`).join('')}<circle r="${f(r*.26)}" fill="${c}"/></g>`;
+const boteh=(x,y,s,rot=0,flip=1,c=['var(--w)','var(--m)','var(--a)','var(--s)'],rich=1)=>`<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${f(s*flip*100)/100} ${s}) translate(-50 -80)">
+<path d="${BP}" fill="${c[0]}"/>${rich?`<path d="${BP}" fill="none" stroke="${c[3]}" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 9.6" transform="translate(5.5 9) scale(.9)"/>`:''}
+<path d="${BP}" fill="${c[1]}" transform="translate(13 23) scale(.75)"/>
+${rich?`<path d="M52 128C50 104 60 84 64 52" stroke="${c[2]}" stroke-width="2.4" fill="none"/>${[[58,82,-50],[62,70,40],[55,96,45],[53,104,-48]].map(l=>`<ellipse cx="0" cy="-8" rx="3.6" ry="8.5" fill="${c[2]}" transform="translate(${l[0]} ${l[1]}) rotate(${l[2]})"/>`).join('')}${flower(51,114,21,c[0],c[2])}`:`<path d="${BP}" fill="${c[2]}" transform="translate(27 48) scale(.46)"/>`}</g>`;
+
+/* girih: Hankin construction on the 4.6.12 tiling */
+const E=24,L=E*(1/tan(PI/12)+1),H=L*sqrt(3);
+const girihTile=(cx,cy,n,rot,at)=>{const th=PI/3,a=E/2/tan(PI/n),t=a*tan(PI/n)/(cos(th)+sin(th)*tan(PI/n)),r=(a-t*sin(th))/cos(PI/n);return poly(star(cx,cy,n,a,r,rot),at)};
+const girih=mix=>{const st='stroke="var(--w)" stroke-width="2.6" stroke-linejoin="round"';let o=`<rect width="${f(L)}" height="${f(H)}" fill="var(--m)"/>`;
+ const C=[[0,0],[L,0],[0,H],[L,H],[L/2,H/2]];
+ for(const [x,y] of C)for(let i=0;i<6;i++){const q=i*PI/3;o+=girihTile(...pol(x,y,L/2,q),4,q,`fill="var(--a)" ${st}`)+girihTile(...pol(x,y,L/sqrt(3),q+PI/6),6,q+PI/6,`fill="var(--s)" ${st}`)}
+ for(const [x,y] of C){o+=girihTile(x,y,12,0,`fill="${mix?'var(--w)':'var(--s)'}" ${st}`);
+  if(mix){for(let i=0;i<6;i++){const q=i*60;const [bx,by]=pol(x,y,19.5,(q-90)*PI/180);o+=boteh(bx,by,.145,q,1,i%2?['var(--m)','var(--w)','var(--a)']:['var(--s)','var(--w)','var(--a)'],0)}o+=flower(x,y,9,'var(--a)','var(--s)',6)}
+  else o+=poly(star(x,y,12,29,21,0),`fill="var(--w)"`)+poly(star(x,y,12,24,14,PI/12),`fill="var(--m)"`)+poly(star(x,y,6,14,8,0),`fill="var(--a)"`)+`<circle cx="${f(x)}" cy="${f(y)}" r="4" fill="var(--w)"/>`}
+ return [L,H,o]};
+
+/* kilim: stepped medallions on a square weave */
+const kilim=()=>{const u=6,W=24,HH=32;let o=`<rect width="${W*u}" height="${HH*u}" fill="var(--m)"/>`;
+ const med=(cx,cy,ls)=>{for(const [R,c] of ls)for(let y=-R;y<R;y++){const h=R-abs(y+.5)+.5;const hw=Math.ceil(h/2)*2*.8|0;if(hw>0)o+=`<rect x="${(cx-hw)*u}" y="${(cy+y)*u}" width="${hw*2*u}" height="${u}" fill="${c}"/>`}};
+ const big=[[14,'var(--w)'],[12,'var(--s)'],[9,'var(--a)'],[7,'var(--m)'],[4,'var(--w)'],[2,'var(--s)']],sm=[[7,'var(--a)'],[5,'var(--w)'],[3,'var(--s)']];
+ med(12,16,big);for(const x of[0,24])for(const y of[0,32])med(x,y,sm);
+ for(const y of[8,24])for(const x of[0,24])for(let k=0;k<2;k++)o+=`<rect x="${(x-1-k)*u}" y="${(y-2+k)*u}" width="${(2+2*k)*u}" height="${u}" fill="var(--w)"/><rect x="${(x-2+k)*u}" y="${(y+k)*u}" width="${(4-2*k)*u}" height="${u}" fill="var(--w)"/>`;
+ return [W*u,HH*u,o]};
+
+/* termeh: half-drop botehs with sprigs */
+const termeh=()=>{const W=172,HH=220;let o=`<rect width="${W}" height="${HH}" fill="var(--m)"/>`;
+ const alt=['var(--a)','var(--s)','var(--w)','var(--m)'];
+ for(const dy of[-HH,0,HH]){
+  o+=`<path d="M86 ${dy}C104 ${dy+36} 68 ${dy+74} 86 ${dy+110}S68 ${dy+184} 86 ${dy+220}M0 ${dy}C18 ${dy+36}-18 ${dy+74} 0 ${dy+110}S-18 ${dy+184} 0 ${dy+220}M172 ${dy}C190 ${dy+36} 154 ${dy+74} 172 ${dy+110}S154 ${dy+184} 172 ${dy+220}" stroke="var(--a)" stroke-width="1.6" fill="none"/>`;
+  o+=boteh(43,62+dy,.82)+boteh(129,172+dy,.82,0,-1,alt);
+  for(const[x,y]of[[43,172],[129,62]]){o+=flower(x,y+dy,19,'var(--w)','var(--a)');for(const s of[-1,1])o+=`<path d="M${x} ${y+dy+s*18}q${s*10} ${s*9} 0 ${s*24}" stroke="var(--a)" stroke-width="1.6" fill="none"/>`+flower(x,y+dy+s*42,8,'var(--a)','var(--w)',5)}}
+ return [W,HH,o]};
+
+/* mixes */
+const cv=document.createElement('canvas').getContext('2d'),B2=new Path2D(BP);
+const inB=(x,y,k)=>{const q=k||1;return cv.isPointInPath(B2,50+(x-50)/q,92+(y-92)/q)};
+const pix=(cx,cy,u,c,flip=1)=>{let o='';const s=u*100/14/u;for(let j=0;j<21;j++)for(let i=0;i<14;i++){const x=(i+.5)*s,y=(j+.5)*s+1;const k=inB(x,y,.36)?c[3]:inB(x,y,.54)?c[2]:inB(x,y,.74)?c[1]:inB(x,y)?c[0]:0;if(k)o+=`<rect x="${f(cx+(flip>0?i-7:6-i)*u)}" y="${f(cy+(j-10.5)*u)}" width="${f(u+.7)}" height="${f(u+.7)}" fill="${k}"/>`}return o};
+const med=(cx,cy,u,ls)=>ls.map(([R,c])=>{let o='';for(let y=-R;y<R;y++){const h=R-abs(y+.5)+.5;o+=`<rect x="${f(cx-h*u)}" y="${f(cy+y*u)}" width="${f(2*h*u)}" height="${f(u+.7)}" fill="${c}"/>`}return o}).join('');
+const st8=(x,y,R,c)=>poly(star(x,y,8,R,R*.765),`fill="${c}"`);
+const kilimGirih=()=>{const S=168,u=7;let o=`<rect width="${S}" height="${S}" fill="var(--m)"/>`;
+ const big=(x,y)=>med(x,y,u,[[12,'var(--w)'],[11,'var(--s)'],[9,'var(--a)'],[8,'var(--m)']])+st8(x,y,40,'var(--w)')+st8(x,y,34,'var(--s)')+poly(star(x,y,8,27,13),'fill="var(--a)"')+st8(x,y,10,'var(--w)');
+ o+=big(84,84);for(const x of[0,S])for(const y of[0,S])o+=med(x,y,u,[[11,'var(--a)'],[10,'var(--m)']])+st8(x,y,46,'var(--w)')+st8(x,y,40,'var(--m)')+poly(star(x,y,8,33,15),'fill="var(--w)"')+st8(x,y,12,'var(--s)');
+ return [S,S,o]};
+const kilimBoteh=()=>{const u=6,W=192,HH=216;let o=`<rect width="${W}" height="${HH}" fill="var(--m)"/>`;
+ const A=['var(--w)','var(--s)','var(--a)','var(--w)'],C=['var(--a)','var(--w)','var(--s)','var(--a)'];
+ for(const d of[-HH,0,HH]){o+=pix(48,66+d,u,A)+pix(144,174+d,u,C,-1);for(const[x,y]of[[48,174],[144,66]])o+=med(x,y+d,u,[[6,'var(--w)'],[5,'var(--s)'],[3,'var(--a)'],[1,'var(--w)']])}
+ return [W,HH,o]};
+const three=()=>{const[w,h,g]=girih(1),b=44,u=w/16;let o=`<svg width="${f(w)}" height="${f(h)}">${g}</svg><g transform="translate(0 ${f(h)})"><rect width="${f(w)}" height="${b}" fill="var(--s)"/><rect width="${f(w)}" height="4" fill="var(--a)"/><rect y="${b-4}" width="${f(w)}" height="4" fill="var(--a)"/>`;
+ for(let i=0;i<4;i++){const x=(i+.5)*w/4;o+=med(x,b/2,3,i%2?[[5,'var(--a)'],[3,'var(--m)'],[1,'var(--w)']]:[[5,'var(--w)'],[3,'var(--m)'],[1,'var(--a)']])}
+ return [w,h+b,o+'</g>']};
+
+const step=(R,c)=>{let o='';for(let y=-R;y<R;y++){const h=R-abs(y+.5)+.5;o+=`<rect x="${50-h*8}" y="${50+y*8}" width="${h*16}" height="8.3" fill="${c}"/>`}return o};
+const khatam=(R,c)=>poly(star(50,50,8,R,R*.765),`fill="${c}"`);
+const art={
+ beads:`<rect width="200" height="224" fill="var(--a)"/><path d="M34 0C30 110 60 168 100 172S170 110 166 0" fill="none" stroke="var(--ink)" stroke-width="2"/>${Array.from({length:17},(_,i)=>{const t=i/16,q=PI*(1-t);const x=100+68*cos(q),y=46+126*sin(q)**.8;return `<circle cx="${f(x)}" cy="${f(y)}" r="${i%2?9:12}" fill="${i%2?'var(--w)':'var(--s)'}"/><circle cx="${f(x-3)}" cy="${f(y-3)}" r="2.6" fill="#fff" opacity=".65"/>`}).join('')}<path d="M100 178l17 20-17 24-17-24z" fill="var(--m)"/><path d="M100 178l17 20-17 4z" fill="#fff" opacity=".25"/>`,
+ jar:`<rect width="200" height="224" fill="var(--s)"/><rect y="176" width="200" height="48" fill="var(--ink)" opacity=".28"/><path d="M58 66h84c14 12 16 24 16 38v72c0 12-8 18-18 18H60c-10 0-18-6-18-18v-72c0-14 2-26 16-38z" fill="#e9efe6"/><path d="M48 100h104v74c0 8-6 13-13 13H61c-7 0-13-5-13-13z" fill="#b9c36a"/>${[[66,118,'#e06a3a'],[92,112,'#f2ead2'],[120,120,'#7f9a3c'],[138,142,'#e06a3a'],[74,146,'#7f9a3c'],[104,144,'#e06a3a'],[126,168,'#f2ead2'],[66,170,'#e06a3a'],[96,172,'#7f9a3c']].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="12" fill="${c[2]}"/>`).join('')}<path d="M54 40h92l10 32H44z" fill="var(--m)"/><rect x="52" y="60" width="96" height="6" fill="var(--a)"/><path d="M142 84c8 10 9 60 4 92" stroke="#fff" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>`,
+ jug:`<rect width="200" height="224" fill="var(--m)"/><rect y="182" width="200" height="42" fill="#000" opacity=".2"/><path d="M130 66c44-4 44 62 8 72" fill="none" stroke="var(--w)" stroke-width="11"/><path d="M76 34h50l-6 40c30 14 38 46 32 74-4 22-14 40-22 46H72c-8-6-18-24-22-46-6-28 2-60 32-74z" fill="var(--w)"/><path d="M50 128h103c1 8 0 16-2 24H52c-2-8-3-16-2-24z" fill="var(--a)"/><path d="M112 74c30 14 34 50 28 76-4 20-10 36-18 44h8c8-6 18-24 22-46 6-28-2-60-32-74z" fill="#000" opacity=".13"/>`};
+const $=i=>document.getElementById(i),fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const OUT='cubic-bezier(.23,1,.32,1)',INOUT='cubic-bezier(.77,0,.175,1)';
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const play=(el,k,o)=>{const a=el.animate(k,{fill:'both',...o});if($('slow').checked)a.playbackRate=.25;return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,$('slow').checked?ms*4:ms));
+/* tiles: the three motifs as separate pieces */
+const face={k:(a,b,c)=>khatam(47,a)+khatam(36,b)+poly(star(50,50,8,26,12),`fill="${c}"`),g:(a,b,c)=>step(5,a)+step(3,b)+step(1,c),b:(a,b,c)=>boteh(50,52,.58,0,1,[a,b,c,b])};
+const C={m:'var(--m)',s:'var(--s)',a:'var(--a)',w:'var(--w)'};
+const PIECES=['k m w s a','g a s w m','b s w m a','k w m a s','g m a w s','b a m s w','k s w m a','b m w s a','k a m w s','g s w m a','b w s a m','g w m a s','k m a s w','b s a m w'];
+const mini=t=>{const[k,g,a,b,c]=t.split(' ');return `<svg viewBox="0 0 100 100"><rect width="101" height="101" fill="${C[g]}"/>${face[k](C[a],C[b],C[c])}</svg>`};
+const bare=(k,a,b,c)=>`<svg viewBox="0 0 100 100">${face[k](C[a],C[b],C[c])}</svg>`;
+const ORDER={home:[0,1,2,3,4,5,6,7,8,9,10,11,12,13],inbox:[8,4,10,0,7,13,1,3,11,5,12,2,9,6],my:[5,12,3,9,2,6,11,13,0,10,4,8,1,7]};
+$('band').innerHTML=PIECES.map(t=>`<div class="tile">${mini(t)}</div>`).join('')+`<div class="wait" id="wait">${bare('k','m','w','s')+bare('g','s','a','w')+bare('b','m','w','a')}</div>`;
+const tiles=[...document.querySelectorAll('.tile')];
+/* words move whole, so Persian letters stay joined */
+const weave=h=>{h.innerHTML=h.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');if(calm.matches)return;
+ [...h.children].forEach((w,i)=>play(w,[{transform:`translateY(${i%2?-70:70}%)`,opacity:0},{transform:'none',opacity:1}],{duration:340,delay:i*55,easing:OUT}))};
+const pic=k=>`<div class="pic"><svg viewBox="0 0 200 224" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${art[k]}</svg></div>`;
+const card=(k,n,p)=>`<div>${pic(k)}<b>${n}</b>${p} هزار تومان<br><button type="button" class="lnk" data-save>در گنجه‌ی من بگذار</button></div>`;
+const P={home:()=>`<h2>هنر دست، از دل خانه‌های ایران</h2><div class="cards">${card('beads','گردنبند مهره‌ای','۴۸۰')}${card('jug','تنگ سفالی','۳۵۰')}</div>`,
+inbox:()=>`<h2>گفت‌وگوهای شما با هنرمندان</h2><div class="box"><b>نرگس، تنگ سفالی</b><br>بله، موجود است.</div><div class="box"><b>لیلا، گردنبند مهره‌ای</b><br>سه روزه آماده می‌شود.</div>`,
+my:()=>`<h2 id="mt">کوزه‌ی تازه آماده‌ی ویترین است</h2><div class="stage"><div class="ring" id="ring"></div><div id="hero">${pic('jug')}</div></div><button type="button" class="btn" data-pub>در ویترین بگذار</button>`};
+let page='home',run=0,cnt=0;
+const tabs=()=>$('tabs').innerHTML=[['home','بازارچه'],['inbox','پیام‌ها'],['my','حجره‌ی من']].map(t=>`<button type="button" data-tab="${t[0]}" ${page===t[0]?'aria-current="page"':''}>${t[1]}</button>`).join('');
+const fill=()=>{$('scr').innerHTML=P[page]();$('scr').scrollTop=0;weave($('scr').querySelector('h2'))};
+const order=()=>ORDER[page].forEach((n,i)=>{tiles[n].style.order=i;tiles[n].slot_=i});
+/* where a piece goes: sides leave sideways, the middle column leaves upward */
+const away=i=>{const c=i%7-3,r=i<7?-1:1;return c?`translate(${-Math.sign(c)*(260+Math.abs(c)*14)}px,${r*16}px) rotate(${-c*16}deg)`:`translate(0,-230px) rotate(${r*24}deg)`};
+const go=async(p)=>{const me=++run;page=p;tabs();
+ if(calm.matches){order();fill();return}
+ tiles.forEach(t=>{const cur=getComputedStyle(t).transform,i=t.slot_;t.getAnimations().forEach(a=>a.cancel());
+  play(t,[{transform:cur,easing:OUT},{transform:`rotate(${i%2?-7:7}deg) scale(.95)`,offset:.32,easing:INOUT},{transform:away(i)}],{duration:260,delay:(i%7)*8})});
+ await sleep(110);if(me!==run)return;
+ if($('net').checked){$('scr').innerHTML='';await sleep(210);if(me!==run)return;$('wait').classList.add('on');await sleep(1500);if(me!==run)return;$('wait').classList.remove('on');fill()}
+ else{fill();await sleep(190);if(me!==run)return}
+ order();
+ tiles.forEach(t=>{const i=t.slot_;t.getAnimations().forEach(a=>a.cancel());play(t,[{transform:away(i),easing:OUT},{transform:`rotate(${i%2?3:-3}deg)`,offset:.75,easing:'ease-out'},{transform:'none'}],{duration:400,delay:Math.abs(i%7-3)*14+(i<7?0:30)})})};
+const save=b=>{const src=b.closest('div').querySelector('.pic'),r=src.getBoundingClientRect(),c=$('cnt').getBoundingClientRect();if(b.dataset.on)return;b.dataset.on=1;b.textContent='در گنجه‌ی شماست';
+ const land=()=>{$('cnt').textContent=fa(++cnt);if(!calm.matches)play($('cnt'),[{transform:'scale(1.35)'},{transform:'none'}],{duration:260,easing:OUT})};
+ if(calm.matches)return land();
+ const f=src.cloneNode(true);f.classList.add('fly');Object.assign(f.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});document.body.append(f);
+ const dx=c.left+c.width/2-r.left-r.width/2,dy=c.top+c.height/2-r.top-r.height/2;
+ play(f,[{transform:'none',opacity:1},{transform:`translate(${dx*.45}px,${dy*.75}px) scale(.55) rotate(-8deg)`,opacity:1,offset:.55},{transform:`translate(${dx}px,${dy}px) scale(.12) rotate(-14deg)`,opacity:.3}],{duration:480,easing:INOUT}).finished.then(()=>{f.remove();land()}).catch(()=>f.remove())};
+const pub=b=>{$('mt').textContent='به ویترین رسید. دست‌مریزاد!';weave($('mt'));b.textContent='دوباره ببین';
+ const R=$('ring'),n=16;R.innerHTML=Array.from({length:n},(_,i)=>{const q=i/n*2*PI-PI/2,e=(Math.cos(q)**4+Math.sin(q)**4)**-.25,x=50+61*e*Math.cos(q),y=50+61*e*Math.sin(q);const s=[bare('k','m','w','s'),bare('b','s','w','a'),bare('g','a','s','w'),bare('b','m','w','a')][i%4];return s.replace('<svg',`<svg style="left:${f(x)}%;top:${f(y)}%"`)}).join('');
+ if(calm.matches)return;
+ play($('hero'),[{transform:'scale(.95)'},{transform:'none'}],{duration:420,easing:OUT});
+ [...R.children].forEach((s,i)=>{const q=i/n*2*PI-PI/2;play(s,[{transform:`translate(${f(-60*Math.cos(q))}px,${f(-60*Math.sin(q))}px) rotate(-60deg) scale(.6)`,opacity:0},{transform:'none',opacity:1}],{duration:520,delay:60+i*30,easing:OUT})})};
+const MOVES=[['جابه‌جایی کاشی‌ها','فقط هنگام رفتن بین سه بخش اصلی. متن زودتر از کاشی‌ها می‌رسد و کسی معطل نمی‌شود.',()=>go({home:'inbox',inbox:'my',my:'home'}[page])],
+['بافته شدن تیتر','واژه‌ها یکی از بالا و یکی از پایین می‌آیند، مثل تار و پود. فقط تیتر اصلی هر صفحه.',()=>weave($('scr').querySelector('h2')||document.createElement('h2'))],
+['انتظار برای صفحه','اگر اینترنت کند باشد، سه نقش آرام تاب می‌خورند تا صفحه برسد.',()=>{$('net').checked=true;go(page==='home'?'inbox':'home').then(()=>$('net').checked=false)}],
+['رفتن به گنجه','ساخته به سمت «گنجه‌ی من» پر می‌کشد تا معلوم شود کجا رفت.',async()=>{if(page!=='home'){await go('home');await sleep(450)}const b=$('scr').querySelector('[data-save]:not([data-on])')||(fill(),$('scr').querySelector('[data-save]'));save(b)}],
+['رسیدن به ویترین','نقش‌ها دور عکس باز می‌شوند. این لحظه برای سازنده کمیاب است، پس باشکوه‌تر است.',async()=>{if(page!=='my'){await go('my');await sleep(450)}pub($('scr').querySelector('[data-pub]'))}]];
+$('list').innerHTML=MOVES.map((l,i)=>`<div><div><h3>${l[0]}</h3><p>${l[1]}</p></div><button type="button" class="play" data-l="${i}">پخش</button></div>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.tab){if(d.tab!==page)go(d.tab)}else if(d.l)MOVES[d.l][2]();else if('save'in d)save(b);else if('pub'in d)pub(b)});
+order();tabs();fill();
+}
+</script>
+</body>
+</html>
