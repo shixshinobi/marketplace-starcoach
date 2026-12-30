@@ -1,0 +1,15 @@
+.wayOn {
+  display: inline-flex;
+  align-items: center;
+  justify-self: center;
+  min-block-size: var(--touch);
+  color: var(--main);
+  font-weight: 700;
+  text-underline-offset: 5px;
+}
+
+@media (min-width: 768px) {
+  .wayOn {
+    justify-self: start;
+  }
+}
