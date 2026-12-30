@@ -1,0 +1,48 @@
+{
+  "karim-hello": {
+    "full": {
+      "width": 426,
+      "height": 840
+    },
+    "bust": {
+      "width": 371,
+      "height": 415
+    }
+  },
+  "karim-joy": {
+    "full": {
+      "width": 531,
+      "height": 840
+    },
+    "bust": {
+      "width": 371,
+      "height": 415
+    }
+  },
+  "golab-ask": {
+    "full": {
+      "width": 365,
+      "height": 840
+    },
+    "bust": {
+      "width": 371,
+      "height": 415
+    }
+  },
+  "mahrokh-hello": {
+    "full": {
+      "width": 319,
+      "height": 840
+    },
+    "bust": {
+      "width": 371,
+      "height": 415
+    }
+  },
+  "mahrokh-chest": {
+    "full": {
+      "width": 800,
+      "height": 840
+    }
+  }
+}

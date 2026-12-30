@@ -1,4 +1,6 @@
-/* The only place where colours, spacing and motion times are defined. */
+/* The only place where colours, spacing and motion times are defined.
+   Two values cannot be read from CSS and are kept elsewhere: the tile times, which also run
+   timers (`src/motion/tileController.ts`), and the browser theme colour (`src/app/layout.tsx`). */
 :root {
   --main: #0f6f7b;
   --second: #bc293f;
@@ -7,6 +9,7 @@
   --surface: #fdfcf7;
   --ink: #0a2b30;
 
+  /* Pure white is only for text on the main colour. */
   --on-main: #ffffff;
   --on-accent: var(--ink);
   --line: color-mix(in srgb, var(--ink) 20%, transparent);
@@ -22,8 +25,14 @@
   --radius: 9px;
   --radius-large: 14px;
   --touch: 44px;
+  --menu-height: 58px;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --press: 140ms;
+  --fade: 160ms;
+  --weave: 340ms;
+  --weave-gap: 55ms;
+  --come-in: 420ms;
+  --sway: 900ms;
 }

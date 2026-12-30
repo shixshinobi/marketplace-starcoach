@@ -1,6 +1,6 @@
-.leaf,
+.bust,
 .full {
-  animation: come-in 420ms var(--ease-out) backwards;
+  animation: come-in var(--come-in) var(--ease-out) backwards;
 }
 
 @keyframes come-in {
@@ -10,21 +10,11 @@
   }
 }
 
-.leaf {
+.bust {
+  --leaf-ground: var(--accent);
   display: block;
   flex: none;
-  overflow: hidden;
   inline-size: 112px;
-  aspect-ratio: 1 / 1.12;
-  border-radius: 38% 0 38% 0 / 36% 0 36% 0;
-  background: var(--accent);
-}
-
-.leaf img {
-  display: block;
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
 }
 
 .full {
@@ -40,7 +30,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .leaf,
+  .bust,
   .full {
     animation: none;
   }

@@ -19,7 +19,11 @@ describe("formatBaha", () => {
     expect(formatBaha(1250)).toBe("۱ میلیون و ۲۵۰ هزار تومان");
     expect(formatBaha(12000)).toBe("۱۲ میلیون تومان");
   });
-  it.each([undefined, null, 0])("says بها با گفت‌وگو when there is none (%s)", (value) => {
+  it("rounds a بها that is not whole", () => {
+    expect(formatBaha(1000.1)).toBe("۱ میلیون تومان");
+    expect(formatBaha(479.6)).toBe("۴۸۰ هزار تومان");
+  });
+  it.each([undefined, null, 0, -5, Number.NaN])("says بها با گفت‌وگو when there is none (%s)", (value) => {
     expect(formatBaha(value)).toBe("بها با گفت‌وگو");
   });
 });

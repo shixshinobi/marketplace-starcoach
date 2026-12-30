@@ -26,7 +26,7 @@ npm run dev
 
 ## کجا چیست؟
 
-- **رنگ، فاصله و زمان حرکت:** `src/styles/tokens.css`
+- **رنگ، فاصله و زمان حرکت:** `src/styles/tokens.css`؛ فقط زمان کاشی‌ها در `src/motion/tileController.ts` است
 - **اجزای مشترک:** `src/components`
 - **واژه‌ها:** `GLOSSARY.md`
 - **نمونه‌های طراحی:** `docs/design`

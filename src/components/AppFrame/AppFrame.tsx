@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { type ReactNode, useEffect } from "react";
 import { BrandMark } from "@/components/BrandMark/BrandMark";
 import { TileBand } from "@/components/TileBand/TileBand";
 import { SECTIONS, sectionOf } from "@/lib/sections";
@@ -13,11 +13,20 @@ import styles from "./AppFrame.module.css";
 export function AppFrame({ children }: { children: ReactNode }) {
   const section = sectionOf(usePathname());
   const tiles = useTileMotion(section);
+  const { leave } = tiles;
+
+  // Links announce a move themselves; the browser's back and forward buttons do it here.
+  useEffect(() => {
+    const announce = () => leave(sectionOf(window.location.pathname));
+    window.addEventListener("popstate", announce);
+    return () => window.removeEventListener("popstate", announce);
+  }, [leave]);
+
   return (
     <>
       <header className={styles.header}>
         <div className={styles.bar}>
-          <Link href="/" className={styles.brand} onNavigate={() => tiles.leave("bazaar")}>
+          <Link href="/" className={styles.brand} onNavigate={() => leave("bazaar")}>
             <BrandMark />
             بازارچه سنتی
           </Link>
@@ -27,7 +36,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
                 key={id}
                 href={href}
                 aria-current={id === section ? "page" : undefined}
-                onNavigate={() => tiles.leave(id)}
+                onNavigate={() => leave(id)}
               >
                 {label}
               </Link>

@@ -1,7 +1,7 @@
 .word {
   --from: 70%;
   display: inline-block;
-  animation: weave 340ms var(--ease-out) calc(var(--i) * 55ms) backwards;
+  animation: weave var(--weave) var(--ease-out) calc(var(--i) * var(--weave-gap)) backwards;
 }
 
 .word:nth-child(even) {

@@ -5,7 +5,7 @@ const current = (page: Page) => menu(page).locator('[aria-current="page"]');
 
 const SECTIONS = [
   { path: "/", label: "بازارچه", title: "هنر دست، از دل خانه‌های ایران", who: "golab-ask" },
-  { path: "/messages", label: "پیام‌ها", title: "گفت‌وگوهای شما با هنرمندان", who: "mahrokh-hello" },
+  { path: "/messages", label: "پیام‌ها", title: "گفت‌وگوهای شما با سازندگان", who: "mahrokh-hello" },
   { path: "/my-hojreh", label: "حجره‌ی من", title: "هنرتان را به بازارچه بیاورید", who: "karim-hello" },
 ];
 
@@ -24,7 +24,18 @@ test("the menu moves between sections", async ({ page }) => {
   await menu(page).getByRole("link", { name: "پیام‌ها" }).click();
   await expect(page).toHaveURL(/\/messages$/);
   await expect(current(page)).toHaveText("پیام‌ها");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("گفت‌وگوهای شما با هنرمندان");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("گفت‌وگوهای شما با سازندگان");
+});
+
+test("an address that does not exist is answered in the bazaar's own voice", async ({ page }) => {
+  await page.goto("/design-system");
+  await page.getByRole("link", { name: /تنگ سفالی/ }).click();
+  await expect(page).toHaveURL(/\/items\/jug$/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("این صفحه را پیدا نکردیم");
+  await expect(menu(page)).toBeVisible();
+  await page.getByRole("main").getByRole("link", { name: "رفتن به بازارچه" }).click();
+  await expect(page).toHaveURL(/3210\/$/);
+  await expect(current(page)).toHaveText("بازارچه");
 });
 
 test("on a phone the menu stays at the bottom and hides nothing", async ({ page }) => {
@@ -45,7 +56,7 @@ test("on a wide screen the menu is at the top and stays while scrolling", async 
   await expect(menu(page)).toBeInViewport();
 });
 
-test("an answer changes only the moment area", async ({ page }) => {
+test("an answer moves nothing above the moment area", async ({ page }) => {
   await page.goto("/design-system");
   const title = page.getByRole("heading", { level: 1 });
   const before = await title.boundingBox();

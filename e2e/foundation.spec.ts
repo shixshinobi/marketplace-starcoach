@@ -7,6 +7,15 @@ test("the app announces Persian and right-to-left", async ({ page }) => {
   await expect(html).toHaveAttribute("dir", "rtl");
 });
 
+test("the browser's own bar has the main colour of the palette", async ({ page }) => {
+  await page.goto("/");
+  const theme = await page.locator('meta[name="theme-color"]').getAttribute("content");
+  const main = await page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue("--main").trim(),
+  );
+  expect(theme).toBe(main);
+});
+
 test("text uses Vazirmatn when every outside host is blocked", async ({ page }) => {
   const outside: string[] = [];
   await page.route("**/*", (route) => {

@@ -1,11 +1,11 @@
-import { ComingSoon } from "@/components/ComingSoon/ComingSoon";
+import { GuideMessage } from "@/components/GuideMessage/GuideMessage";
 
 export default function BazaarPage() {
   return (
-    <ComingSoon
+    <GuideMessage
       pose="golab-ask"
       title="هنر دست، از دل خانه‌های ایران"
-      text="به‌زودی ساخته‌های هنرمندان در همین ویترین چیده می‌شود."
+      text="به‌زودی ساخته‌های سازندگان در همین ویترین چیده می‌شود."
     />
   );
 }

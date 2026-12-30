@@ -1,21 +1,26 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, type Page, test } from "@playwright/test";
 
-const PAGES = ["/", "/messages", "/my-hojreh", "/design-system"];
+const PAGES = ["/", "/messages", "/my-hojreh", "/design-system", "/no-such-page"];
+
+/** Entrances fade in; colours and places are only right once they end. */
+const entrancesEnd = (page: Page) =>
+  page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
 
 for (const path of PAGES) {
   test(`${path} has no accessibility errors`, async ({ page }) => {
     await page.goto(path);
-    await page.waitForTimeout(800); // entrances fade in; contrast is only right once they end
+    await entrancesEnd(page);
     const { violations } = await new AxeBuilder({ page }).analyze();
     expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" | ")}`)).toEqual([]);
   });
 
   test(`${path} fits narrow, medium and wide screens`, async ({ page }, testInfo) => {
+    test.slow(); // three whole pages and pictures; a busy computer needs the time
     for (const width of [360, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       await page.goto(path);
-      await page.waitForTimeout(800);
+      await entrancesEnd(page);
       const problems = await page.evaluate(() => {
         const found: string[] = [];
         const root = document.documentElement;
@@ -39,38 +44,41 @@ for (const path of PAGES) {
   });
 }
 
-test("every control can be reached with Tab and shows its focus", async ({ page }) => {
-  await page.goto("/design-system");
-  const controls = await page.evaluate(() => {
-    const all = [
-      ...document.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input"),
-    ].filter((el) => !el.closest("nextjs-portal"));
-    all.forEach((el, i) => el.setAttribute("data-stop", String(i)));
-    return all.length;
-  });
-  const reached: string[] = [];
-  const unmarked: string[] = [];
-  for (let i = 0; i < controls; i++) {
-    await page.keyboard.press("Tab");
-    const stop = await page.evaluate(() => {
-      const el = document.activeElement as HTMLElement;
-      const style = getComputedStyle(el);
-      return {
-        id: el.dataset.stop ?? el.tagName,
-        name: el.textContent || el.tagName,
-        ring: style.outlineStyle !== "none" && Number.parseFloat(style.outlineWidth) >= 2,
-      };
+for (const path of ["/messages", "/design-system"]) {
+  test(`every control in ${path} can be reached with Tab and shows its focus`, async ({ page }) => {
+    await page.goto(path);
+    const controls = await page.evaluate(() => {
+      const all = [
+        ...document.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input"),
+      ].filter((el) => !el.closest("nextjs-portal"));
+      all.forEach((el, i) => el.setAttribute("data-stop", String(i)));
+      return all.length;
     });
-    reached.push(stop.id);
-    if (!stop.ring) unmarked.push(stop.name);
-  }
-  expect(reached).toEqual(Array.from({ length: controls }, (_, i) => String(i)));
-  expect(unmarked).toEqual([]);
-});
+    expect(controls).toBeGreaterThan(0);
+    const reached: string[] = [];
+    const unmarked: string[] = [];
+    for (let i = 0; i < controls; i++) {
+      await page.keyboard.press("Tab");
+      const stop = await page.evaluate(() => {
+        const el = document.activeElement as HTMLElement;
+        const style = getComputedStyle(el);
+        return {
+          id: el.dataset.stop ?? el.tagName,
+          name: el.textContent || el.tagName,
+          ring: style.outlineStyle !== "none" && Number.parseFloat(style.outlineWidth) >= 2,
+        };
+      });
+      reached.push(stop.id);
+      if (!stop.ring) unmarked.push(stop.name);
+    }
+    expect(reached).toEqual(Array.from({ length: controls }, (_, i) => String(i)));
+    expect(unmarked).toEqual([]);
+  });
+}
 
 test("every control is at least 44 by 44 pixels", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  for (const path of ["/", "/design-system"]) {
+  for (const path of ["/", "/design-system", "/no-such-page"]) {
     await page.goto(path);
     const small = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>("a, button, label:has(input), input:not([type=checkbox])")]

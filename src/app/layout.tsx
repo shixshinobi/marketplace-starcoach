@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   description: "ساخته‌های دستی و خوراک خانگی، مستقیم از دست سازنده.",
 };
 
+/* `themeColor` cannot read a CSS variable, so it repeats `--main` from tokens.css. */
 export const viewport: Viewport = { themeColor: "#0f6f7b", viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

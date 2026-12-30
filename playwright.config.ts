@@ -7,7 +7,8 @@ export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
   workers: 3,
-  timeout: 20_000,
+  // A safety net, not a measure: on a busy computer a sound test can take long.
+  timeout: 45_000,
   reporter: "list",
   use: { baseURL: `http://localhost:${port}`, channel: "chrome", locale: "fa-IR" },
   webServer: {

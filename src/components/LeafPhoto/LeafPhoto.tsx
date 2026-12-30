@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Leaf } from "@/components/Leaf/Leaf";
 import { boteh } from "@/motifs/geometry";
 import { Shapes } from "@/motifs/Shapes";
 import styles from "./LeafPhoto.module.css";
 
-type LeafPhotoProps = { src?: string; alt?: string; className?: string };
-
-/** A photo in the leaf frame. Without a working photo, the frame shows a boteh instead. */
-export function LeafPhoto({ src, alt = "", className }: LeafPhotoProps) {
+/** A photo in the leaf frame, beside a text that names it. Without a working photo, the frame shows a boteh instead. */
+export function LeafPhoto({ src }: { src?: string }) {
   const image = useRef<HTMLImageElement>(null);
   const [brokenSrc, setBrokenSrc] = useState<string>();
 
@@ -19,14 +18,14 @@ export function LeafPhoto({ src, alt = "", className }: LeafPhotoProps) {
   }, [src]);
 
   return (
-    <span data-leaf className={[styles.leaf, className].filter(Boolean).join(" ")}>
+    <Leaf>
       {src && src !== brokenSrc ? (
-        <img ref={image} src={src} alt={alt} loading="lazy" onError={() => setBrokenSrc(src)} />
+        <img ref={image} src={src} alt="" loading="lazy" onError={() => setBrokenSrc(src)} />
       ) : (
-        <svg data-fallback viewBox="0 0 100 100" aria-hidden="true">
+        <svg data-fallback className={styles.fallback} viewBox="0 0 100 100" aria-hidden="true">
           <Shapes shapes={boteh(["surface", "main", "accent"])} />
         </svg>
       )}
-    </span>
+    </Leaf>
   );
 }

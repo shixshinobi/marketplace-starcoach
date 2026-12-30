@@ -9,7 +9,7 @@ export type TileState = {
   section: SectionId;
 };
 
-/** In milliseconds. `stagger` is the most a tile starts after the first one. */
+/** In milliseconds; kept here and not in tokens.css because they also run timers. `stagger` is the most a tile starts after the first one. */
 export const TILE_TIMES = {
   leave: 260,
   return: 400,
@@ -74,7 +74,7 @@ export function createTileController(initial: SectionId, options: Options) {
     /** A section's page is on screen. */
     arrive(section: SectionId) {
       if (section !== target) {
-        // Either an outdated choice, or a move we were not told about (the back button).
+        // Either an outdated choice, or a move that nobody announced with `leave`.
         if (!arrived) return;
         this.leave(section);
       }

@@ -1,18 +1,18 @@
 import { type ComponentProps, useId } from "react";
 import styles from "./Field.module.css";
 
-type FieldProps = Omit<ComponentProps<"input">, "id"> & {
+type FieldProps = Omit<ComponentProps<"input">, "id" | "className"> & {
   label: string;
   hint?: string;
   /** What is wrong and how to fix it. */
   error?: string;
 };
 
-export function Field({ label, hint, error, className, ...input }: FieldProps) {
+export function Field({ label, hint, error, ...input }: FieldProps) {
   const id = useId();
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
   return (
-    <div className={[styles.field, className].filter(Boolean).join(" ")}>
+    <div className={styles.field}>
       <label htmlFor={id}>{label}</label>
       {hint && (
         <p id={`${id}-hint`} className={styles.hint}>

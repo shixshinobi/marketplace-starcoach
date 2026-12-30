@@ -1,33 +1,30 @@
+import { Leaf } from "@/components/Leaf/Leaf";
 import styles from "./Character.module.css";
+import sizes from "./sizes.json";
 
-/** Pixel sizes of the files made by `npm run characters`; they reserve the space before loading. */
-const POSES = {
-  "karim-hello": { width: 426, height: 840, bust: true },
-  "karim-joy": { width: 531, height: 840, bust: true },
-  "golab-ask": { width: 365, height: 840, bust: true },
-  "mahrokh-hello": { width: 319, height: 840, bust: true },
-  "mahrokh-chest": { width: 800, height: 840, bust: false },
-} as const;
-
-export type Pose = keyof typeof POSES;
+/** Every picture made by `npm run characters`; its size reserves the space before it loads. */
+export type Pose = keyof typeof sizes;
+type Picture = { full: Size; bust?: Size };
+type Size = { width: number; height: number };
 
 /** A guide next to a text that already says the message, so screen readers skip it. */
 export function Character({ pose, size = "full" }: { pose: Pose; size?: "full" | "small" }) {
-  const { width, height, bust } = POSES[pose];
+  const { full, bust }: Picture = sizes[pose];
   if (size === "small" && bust) {
     return (
-      <span data-leaf data-character className={styles.leaf}>
-        <img src={`/characters/${pose}-bust.webp`} width={371} height={415} alt="" />
+      <span data-character className={styles.bust}>
+        <Leaf>
+          <img src={`/characters/${pose}-bust.webp`} {...bust} alt="" />
+        </Leaf>
       </span>
     );
   }
   return (
     <img
       data-character
-      className={[styles.full, size === "small" && styles.compact].filter(Boolean).join(" ")}
+      className={size === "small" ? `${styles.full} ${styles.compact}` : styles.full}
       src={`/characters/${pose}.webp`}
-      width={width}
-      height={height}
+      {...full}
       alt=""
     />
   );

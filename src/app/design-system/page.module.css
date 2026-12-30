@@ -56,6 +56,16 @@
   align-content: end;
 }
 
+.form {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+}
+
+.form > div {
+  inline-size: 100%;
+}
+
 .withGuide {
   display: flex;
   gap: var(--space-4);

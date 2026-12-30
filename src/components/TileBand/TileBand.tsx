@@ -8,8 +8,9 @@ import { TILE_TIMES, type TilePhase } from "@/motion/tileController";
 import styles from "./TileBand.module.css";
 import { ARRANGEMENTS, TILES } from "./tiles";
 
-const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
-const EASE_IN_OUT = "cubic-bezier(0.77, 0, 0.175, 1)";
+/** A curve from tokens.css; the animation API cannot read CSS variables itself. */
+const curve = (band: HTMLElement, name: "--ease-out" | "--ease-in-out") =>
+  getComputedStyle(band).getPropertyValue(name).trim();
 
 const WAITING = [
   khatam(["main", "surface", "second"]),
@@ -41,6 +42,8 @@ function planFlights(band: HTMLElement): Flight[] {
 }
 
 function leave(band: HTMLElement) {
+  const easeOut = curve(band, "--ease-out");
+  const easeInOut = curve(band, "--ease-in-out");
   const flights = planFlights(band).map((flight) => ({
     ...flight,
     // A tile may still be on its way back; it turns around from where it is.
@@ -51,8 +54,8 @@ function leave(band: HTMLElement) {
     const shake = from === "none" ? `rotate(${tilt * 7}deg) scale(0.95)` : from;
     tile.animate(
       [
-        { transform: from, easing: EASE_OUT },
-        { transform: shake, offset: 0.32, easing: EASE_IN_OUT },
+        { transform: from, easing: easeOut },
+        { transform: shake, offset: 0.32, easing: easeInOut },
         { transform: away },
       ],
       { duration: TILE_TIMES.leave, delay, fill: "both" },
@@ -61,11 +64,12 @@ function leave(band: HTMLElement) {
 }
 
 function comeBack(band: HTMLElement) {
+  const easeOut = curve(band, "--ease-out");
   for (const { tile, away, tilt, delay } of planFlights(band)) {
     for (const running of tile.getAnimations()) running.cancel();
     tile.animate(
       [
-        { transform: away, easing: EASE_OUT },
+        { transform: away, easing: easeOut },
         { transform: `rotate(${tilt * -3}deg)`, offset: 0.75, easing: "ease-out" },
         { transform: "none" },
       ],

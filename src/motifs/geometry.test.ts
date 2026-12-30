@@ -21,13 +21,23 @@ describe("star", () => {
   });
 });
 
+it("weaves the heart of the kilim from two equal rows around the middle", () => {
+  expect(kilim(COLOURS)[2]).toEqual({
+    kind: "path",
+    d: "M42 42L58 42L58 50L42 50ZM42 50L58 50L58 58L42 58Z",
+    colour: "accent",
+  });
+});
+
 describe.each([
-  ["khatam", khatam],
-  ["kilim", kilim],
-  ["boteh", boteh],
-] as const)("%s", (_name, motif) => {
-  it("is drawn the same way every time", () => {
-    expect(motif(COLOURS)).toEqual(motif(COLOURS));
+  ["khatam", khatam, "M50 3L"],
+  ["kilim", kilim, "M42 10L58 10L"],
+  ["boteh", boteh, "M50 91.44C"],
+] as const)("%s", (_name, motif, start) => {
+  it("starts with its outline, in the outer colour", () => {
+    const [outline] = motif(COLOURS);
+    expect(outline.kind === "path" && outline.d.startsWith(start)).toBe(true);
+    expect(outline.colour).toBe("main");
   });
   it("stays inside its 100 by 100 frame", () => {
     const numbers = motif(COLOURS).flatMap(extent);

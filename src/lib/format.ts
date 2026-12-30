@@ -6,9 +6,10 @@ export function toPersianDigits(value: string | number): string {
 
 /** `baha` is in thousands of toman, the way makers write it. */
 export function formatBaha(baha?: number | null): string {
-  if (!baha) return "بها با گفت‌وگو";
-  const millions = Math.floor(baha / 1000);
-  const thousands = baha % 1000;
+  const whole = Math.round(baha ?? 0);
+  if (!(whole > 0)) return "بها با گفت‌وگو";
+  const millions = Math.floor(whole / 1000);
+  const thousands = whole % 1000;
   const parts = [
     millions > 0 && `${toPersianDigits(millions)} میلیون`,
     thousands > 0 && `${toPersianDigits(thousands)} هزار`,

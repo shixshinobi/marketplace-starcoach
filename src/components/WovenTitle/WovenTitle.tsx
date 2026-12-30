@@ -4,7 +4,7 @@ import styles from "./WovenTitle.module.css";
 /** The main title of a page. Its words come in like warp and weft: one from above, one from below. */
 export function WovenTitle({ children }: { children: string }) {
   return (
-    <h1 className={styles.title}>
+    <h1>
       {children.split(" ").map((word, i) => (
         <Fragment key={i}>
           {i > 0 && " "}

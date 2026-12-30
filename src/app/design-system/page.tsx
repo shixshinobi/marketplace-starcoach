@@ -9,6 +9,7 @@ import { ReadinessTag } from "@/components/ReadinessTag/ReadinessTag";
 import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { formatBaha } from "@/lib/format";
 import type { Item } from "@/lib/item";
+import { FormDemo } from "./FormDemo";
 import { MomentDemo } from "./MomentDemo";
 import { MotionDemo } from "./MotionDemo";
 import styles from "./page.module.css";
@@ -139,7 +140,7 @@ export default function DesignSystemPage() {
       <section className={styles.section}>
         <h2>فیلدها</h2>
         <div className={styles.columns}>
-          <Field label="نام ساخته" hint="مثلا کاسه‌ی آبی" />
+          <FormDemo />
           <Field
             label="بها به هزار تومان"
             defaultValue="چهارصد"
