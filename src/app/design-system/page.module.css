@@ -43,3 +43,21 @@
   grid-template-columns: repeat(auto-fill, minmax(min(150px, 45%), 1fr));
   gap: var(--space-5) var(--space-4);
 }
+
+.characters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(200px, 100%), 1fr));
+  gap: var(--space-5);
+}
+
+.characters figure {
+  display: grid;
+  gap: var(--space-3);
+  align-content: end;
+}
+
+.withGuide {
+  display: flex;
+  gap: var(--space-4);
+  align-items: center;
+}

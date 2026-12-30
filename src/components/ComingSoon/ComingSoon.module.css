@@ -1,0 +1,28 @@
+.wrap {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: center;
+}
+
+.text {
+  display: grid;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .wrap {
+    grid-template-columns: auto minmax(0, 420px);
+    gap: var(--space-6);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .text {
+    text-align: start;
+  }
+
+  .text h1 {
+    font-size: 32px;
+  }
+}

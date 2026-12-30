@@ -1,0 +1,28 @@
+.leaf {
+  display: block;
+  flex: none;
+  overflow: hidden;
+  inline-size: 112px;
+  aspect-ratio: 1 / 1.12;
+  border-radius: 38% 0 38% 0 / 36% 0 36% 0;
+  background: var(--accent);
+}
+
+.leaf img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.full {
+  display: block;
+  inline-size: auto;
+  max-inline-size: 100%;
+  block-size: auto;
+  max-block-size: 320px;
+}
+
+.compact {
+  max-block-size: 140px;
+}

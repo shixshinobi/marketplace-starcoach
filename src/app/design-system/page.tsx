@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { BrandMark } from "@/components/BrandMark/BrandMark";
 import { Button } from "@/components/Button/Button";
+import { Character, type Pose } from "@/components/Character/Character";
 import { Divider } from "@/components/Divider/Divider";
 import { Field } from "@/components/Field/Field";
 import { ItemCard } from "@/components/ItemCard/ItemCard";
@@ -9,6 +10,7 @@ import { TileBand } from "@/components/TileBand/TileBand";
 import { formatBaha } from "@/lib/format";
 import type { Item } from "@/lib/item";
 import { SECTIONS } from "@/lib/sections";
+import { MomentDemo } from "./MomentDemo";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -44,6 +46,14 @@ const ITEMS: Item[] = [
     readiness: "made-to-order",
   },
   { id: "broken", name: "کوزه‌ی لعابی", photo: "/samples/missing.svg", readiness: "ready" },
+];
+
+const POSES: [Pose, string][] = [
+  ["karim-hello", "اوستا کریم، خوشامد"],
+  ["karim-joy", "اوستا کریم، شادی"],
+  ["golab-ask", "بی‌بی گلاب، پرسیدن"],
+  ["mahrokh-hello", "ماهرخ، خوشامد"],
+  ["mahrokh-chest", "ماهرخ، کنار صندوق خالی"],
 ];
 
 export default function DesignSystemPage() {
@@ -94,6 +104,24 @@ export default function DesignSystemPage() {
           <ReadinessTag readiness="ready" />
           <ReadinessTag readiness="made-to-order" />
         </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>شخصیت‌ها</h2>
+        <div className={styles.characters}>
+          {POSES.map(([pose, name]) => (
+            <figure key={pose}>
+              <Character pose={pose} />
+              <Character pose={pose} size="small" />
+              <figcaption>{name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>بخش متغیر</h2>
+        <MomentDemo />
       </section>
 
       <section className={styles.section}>
