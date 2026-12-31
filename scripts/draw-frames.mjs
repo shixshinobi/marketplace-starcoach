@@ -33,15 +33,10 @@ const star = (centre, outer, inner) =>
     }),
   );
 
-/** The colours of the site, and a deep one between its main colour and its ink. */
+/** The colours of the site that the margin wears. */
 export function readColours(css) {
-  const read = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))[1];
-  const [main, ink] = [read("main"), read("ink")];
-  const part = (colour, at) => Number.parseInt(colour.slice(at, at + 2), 16);
-  const deep = [1, 3, 5].map((at) =>
-    Math.round(part(main, at) * 0.57 + part(ink, at) * 0.43).toString(16).padStart(2, "0"),
-  );
-  return { main, ink, deep: `#${deep.join("")}`, second: read("second"), accent: read("accent"), surface: read("surface") };
+  const read = (name) => [name, css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))[1]];
+  return Object.fromEntries(["main", "second", "accent", "surface", "ink", "deep"].map(read));
 }
 
 /**
@@ -98,6 +93,7 @@ function plaque(x, y, half, scale) {
 }
 
 function drawKatibe({ main, ink, deep, second, accent, surface }) {
+  // `depth` is the slice in `src/components/Frame/Frame.module.css`; here and in the small one.
   const [depth, length] = [46, 92];
   const [top, height] = [5.2, 22];
   const [middle, bottom] = [top + height / 2, top + height];
@@ -169,30 +165,30 @@ function drawKatibe({ main, ink, deep, second, accent, surface }) {
 
 /** For pictures of about 60 to 130 pixels. */
 function drawSmallKatibe({ main, ink, second, accent, surface }) {
-  const [depth, length, step] = [20, 48, 12];
-  const [top, height] = [3.6, 9];
+  const [depth, length, step] = [20, 68, 17];
+  const [top, height] = [2.8, 12];
   const middle = top + height / 2;
   const lines = (from, to) => {
     const line = (y, thick, colour) => rect(from, y, to - from, thick, colour);
     return [
       line(0, depth, surface),
       line(0, 1, ink),
-      line(1, 2, accent),
-      line(3, height + 1.2, ink),
+      line(1, 1.4, accent),
+      line(top - 0.6, height + 1.2, ink),
       line(top, height, second),
-      line(top + height + 0.6, 2, accent),
+      line(top + height + 0.6, 1.6, accent),
       line(depth - 1.2, 1.2, accent),
     ].join("");
   };
   const clover = (x, petal, heart) =>
-    [[2.1, 0], [-2.1, 0], [0, 2.1], [0, -2.1]].map(([dx, dy]) => dot(x + dx, middle + dy, 1.84, petal)).join("") +
-    dot(x, middle, 1.26, heart);
+    [[3, 0], [-3, 0], [0, 3], [0, -3]].map(([dx, dy]) => dot(x + dx, middle + dy, 2.6, petal)).join("") +
+    dot(x, middle, 1.9, heart);
   const flowers = Array.from({ length: length / step + 1 }, (_, i) => {
     const x = depth + i * step;
     return i % 2 ? clover(x, surface, second) : clover(x, accent, main);
   });
   const between = Array.from({ length: length / step }, (_, i) =>
-    path(diamond(depth + (i + 0.5) * step, middle, 1.7, 2.6), accent),
+    path(diamond(depth + (i + 0.5) * step, middle, 2, 3.2), accent),
   );
   const side = `${lines(0, depth + 2)}${clover(depth, accent, main)}`;
   return square({
@@ -204,9 +200,9 @@ function drawSmallKatibe({ main, ink, second, accent, surface }) {
       mitre(side),
       rect(top - 0.6, top - 0.6, height + 1.2, height + 1.2, ink),
       rect(top, top, height, height, main),
-      path(star(middle, 4.3, 3.2), accent),
-      path(star(middle, 2.7, 1.8), surface),
-      dot(middle, middle, 1, second),
+      path(star(middle, 5.7, 4.3), accent),
+      path(star(middle, 3.7, 2.5), surface),
+      dot(middle, middle, 1.5, second),
     ].join(""),
   });
 }
