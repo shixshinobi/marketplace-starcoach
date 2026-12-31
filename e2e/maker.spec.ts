@@ -357,6 +357,7 @@ test("two tabs edit two ساخته at once, and neither loses its changes", asyn
     await tab.getByRole("link", { name: "عوض کردن بها" }).click();
     await tab.getByLabel("بها به هزار تومان").fill(baha);
     await tab.keyboard.press("Enter");
+    await expect(question(tab, "در ویترین چنین دیده می‌شود")).toBeVisible();
     await expect(tab.getByText(`${baha} هزار تومان`)).toBeVisible();
   };
   await edit(page, "کاسه", "۵۰۰");
