@@ -1,54 +1,11 @@
 import { expect, type Page, test } from "@playwright/test";
+import { arrangement, band, isWhole, pieces, seen, watchPattern } from "./pattern";
 
 const go = (page: Page, name: string) =>
   page
     .getByRole("navigation", { name: "بخش‌های اصلی" })
     .getByRole("link", { name })
     .click({ noWaitAfter: true });
-const band = (page: Page) => page.locator("[data-phase]").first();
-
-/** Where every tile really is, and in which order the tiles stand. */
-const tiles = (page: Page) =>
-  band(page).evaluate((el) => {
-    const edge = el.getBoundingClientRect();
-    return [...el.querySelectorAll<HTMLElement>("[data-tile]")].map((tile) => {
-      const box = tile.getBoundingClientRect();
-      const { transform } = getComputedStyle(tile);
-      return {
-        id: tile.dataset.tile,
-        order: tile.style.order,
-        still: transform === "none" || transform === "matrix(1, 0, 0, 1, 0, 0)",
-        out: box.right <= edge.left || box.left >= edge.right,
-      };
-    });
-  });
-const allStill = async (page: Page) => (await tiles(page)).every((tile) => tile.still);
-const orders = async (page: Page) => (await tiles(page)).map((tile) => tile.order).join();
-
-/** Looks at the tiles in every frame from now on, whatever it is that moves them. */
-const watchTiles = (page: Page) =>
-  band(page).evaluate((el) => {
-    const w = window as unknown as { seen: { frames: number; moving: number } };
-    w.seen = { frames: 0, moving: 0 };
-    const look = () => {
-      w.seen.frames++;
-      const isMoving = [...el.querySelectorAll("[data-tile]")].some((tile) => {
-        const { transform, translate, rotate, scale } = getComputedStyle(tile);
-        return [transform, translate, rotate, scale].some((value) => value !== "none");
-      });
-      if (isMoving) w.seen.moving++;
-      requestAnimationFrame(look);
-    };
-    look();
-  });
-/** What `watchTiles` saw, once there was enough time for a whole motion. */
-const seen = async (page: Page) => {
-  await page.waitForTimeout(900);
-  return page.evaluate(
-    () => (window as unknown as { seen: { frames: number; moving: number } }).seen,
-  );
-};
-
 /** Holds back page data so that the next section is slow, as on a poor connection. */
 const slowDown = (page: Page, ms: number, pages = /_rsc=/) =>
   page.route(pages, async (route) => {
@@ -56,11 +13,11 @@ const slowDown = (page: Page, ms: number, pages = /_rsc=/) =>
     await route.continue().catch(() => {});
   });
 
-test("the tiles leave, and settle in a new arrangement within a second", async ({ page }) => {
+test("the pattern leaves, and settles in a new arrangement within a second", async ({ page }) => {
   await page.goto("/");
   await expect(band(page)).toHaveAttribute("data-phase", "settled");
   await page.waitForLoadState("networkidle");
-  const before = await orders(page);
+  const before = await arrangement(page);
 
   const time = await band(page).evaluate(
     (el) =>
@@ -74,11 +31,11 @@ test("the tiles leave, and settle in a new arrangement within a second", async (
       }),
   );
   expect(time).toBeLessThan(1000);
-  expect(await allStill(page)).toBe(true);
-  expect(await orders(page)).not.toBe(before);
+  expect(await isWhole(page)).toBe(true);
+  expect(await arrangement(page)).not.toBe(before);
 });
 
-test("the new page can be pressed before the tiles are back", async ({ page }) => {
+test("the new page can be pressed before the pattern is back", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   const found = await page.evaluate(
@@ -86,7 +43,7 @@ test("the new page can be pressed before the tiles are back", async ({ page }) =
       new Promise<{ phase?: string; reached: boolean }>((done) => {
         new MutationObserver((_, observer) => {
           const text = document.querySelector("main p");
-          if (!text?.textContent?.includes("پاسخش را همین‌جا")) return;
+          if (!text?.textContent?.includes("به‌زودی این‌جا می‌آید")) return;
           observer.disconnect();
           const box = text.getBoundingClientRect();
           // What a finger would touch there: nothing may lie over the page or make it inert.
@@ -106,7 +63,7 @@ test("the new page can be pressed before the tiles are back", async ({ page }) =
   expect(found.reached).toBe(true);
 });
 
-test("three quick choices end in the last one with all 14 tiles in place", async ({ page }) => {
+test("three quick choices end in the last one with the pattern whole", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
   await page.evaluate(async () => {
@@ -121,13 +78,10 @@ test("three quick choices end in the last one with all 14 tiles in place", async
   });
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("گفت‌وگوهای شما با سازندگان");
   await expect(band(page)).toHaveAttribute("data-phase", "settled");
-  const end = await tiles(page);
-  expect(end).toHaveLength(14);
-  expect(new Set(end.map((tile) => tile.order)).size).toBe(14);
-  expect(end.every((tile) => tile.still && !tile.out)).toBe(true);
+  expect(await isWhole(page)).toBe(true);
 });
 
-test("a slow page keeps the tiles out and shows swaying motifs until it arrives", async ({ page }) => {
+test("a slow page keeps the pattern out and shows swaying motifs until it arrives", async ({ page }) => {
   await slowDown(page, 1500);
   await page.goto("/");
   await expect(band(page)).toHaveAttribute("data-phase", "settled");
@@ -136,14 +90,15 @@ test("a slow page keeps the tiles out and shows swaying motifs until it arrives"
   await expect(page.locator("[data-waiting] svg")).toHaveCount(3);
   await expect(page.locator("[data-waiting]")).toBeVisible();
   await expect(page.getByRole("status").first()).toHaveText("در حال آوردن صفحه");
-  await expect.poll(async () => (await tiles(page)).every((tile) => tile.out)).toBe(true);
+  await expect.poll(async () => (await pieces(page)).inView).toBe(0);
+  expect((await pieces(page)).count).toBeGreaterThan(20);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("گفت‌وگوهای شما با سازندگان");
   await expect(band(page)).toHaveAttribute("data-phase", "settled");
   await expect(page.locator("[data-waiting]")).toBeHidden();
-  expect(await allStill(page)).toBe(true);
+  expect(await isWhole(page)).toBe(true);
 });
 
-test("going back to the current section while waiting brings the tiles home", async ({ page }) => {
+test("going back to the current section while waiting brings the pattern home", async ({ page }) => {
   await slowDown(page, 2500);
   await page.goto("/");
   await go(page, "پیام‌ها");
@@ -152,20 +107,45 @@ test("going back to the current section while waiting brings the tiles home", as
   await expect(band(page)).toHaveAttribute("data-phase", "settled", { timeout: 1800 });
 });
 
-test("the browser's back button moves the tiles too", async ({ page }) => {
+test("an answer given while a slow page is on its way brings the pattern home", async ({ page }) => {
+  await slowDown(page, 6000, /\/messages.*_rsc=/);
   await page.goto("/");
-  const home = await orders(page);
+  const home = await arrangement(page);
+  await go(page, "پیام‌ها");
+  await expect(band(page)).toHaveAttribute("data-phase", "waiting");
+  await page.getByRole("link", { name: "پیشکشی برای عزیزی" }).click();
+  await expect(page.getByRole("heading", { name: "پیشکش برای کیست؟" })).toBeVisible();
+  await expect(band(page)).toHaveAttribute("data-phase", "settled", { timeout: 2000 });
+  await expect(page.getByRole("status").first()).toBeEmpty();
+  expect(await arrangement(page)).toBe(home);
+});
+
+test("red and teal never touch in the pattern: they are its ground and its ribbon, in every section", async ({ page }) => {
+  const seenHere = new Set<string>();
+  for (const path of ["/", "/messages", "/my-hojreh"]) {
+    await page.goto(path);
+    const colours = await arrangement(page);
+    seenHere.add(colours);
+    const [ground, ribbon] = colours.split(" / ");
+    expect([ground, ribbon].sort(), path).toEqual(["rgb(15, 111, 123)", "rgb(188, 41, 63)"]);
+  }
+  expect(seenHere.size).toBe(3);
+});
+
+test("the browser's back button moves the pattern too", async ({ page }) => {
+  await page.goto("/");
+  const home = await arrangement(page);
   await go(page, "پیام‌ها");
   await expect(page).toHaveURL(/messages/);
   await expect(band(page)).toHaveAttribute("data-phase", "settled");
   await page.goBack();
-  await expect.poll(() => orders(page)).toBe(home);
+  await expect.poll(() => arrangement(page)).toBe(home);
 });
 
-test("pressing Back while a slow page is on its way brings the tiles home", async ({ page }) => {
+test("pressing Back while a slow page is on its way brings the pattern home", async ({ page }) => {
   await slowDown(page, 8000, /\/messages.*_rsc=/);
   await page.goto("/my-hojreh");
-  const home = await orders(page);
+  const home = await arrangement(page);
   await go(page, "بازارچه");
   await expect(page).toHaveURL(/3210\/$/);
   await expect(band(page)).toHaveAttribute("data-phase", "settled");
@@ -175,8 +155,8 @@ test("pressing Back while a slow page is on its way brings the tiles home", asyn
   await expect(page).toHaveURL(/my-hojreh/);
   await expect(band(page)).toHaveAttribute("data-phase", "settled", { timeout: 2000 });
   await expect(page.getByRole("status").first()).toBeEmpty();
-  expect(await orders(page)).toBe(home);
-  expect((await tiles(page)).every((tile) => tile.still && !tile.out)).toBe(true);
+  expect(await arrangement(page)).toBe(home);
+  expect(await isWhole(page)).toBe(true);
 });
 
 test("a slow way Back shows the waiting motifs too", async ({ page }) => {
@@ -195,9 +175,9 @@ test("a slow way Back shows the waiting motifs too", async ({ page }) => {
   await expect(band(page)).toHaveAttribute("data-phase", "settled");
 });
 
-test("an answer in the moment area does not move the tiles", async ({ page }) => {
+test("an answer in the moment area does not move the pattern", async ({ page }) => {
   await page.goto("/design-system");
-  await watchTiles(page);
+  await watchPattern(page);
   await page.getByRole("button", { name: "پیشکشی برای عزیزی" }).click();
   await expect(page.getByRole("heading", { name: "پیشکش برای کیست؟" })).toBeVisible();
   const { frames, moving } = await seen(page);
@@ -242,11 +222,11 @@ test.describe("with reduced motion", () => {
 
   test("a new section comes without any movement", async ({ page }) => {
     await page.goto("/");
-    const before = await orders(page);
-    await watchTiles(page);
+    const before = await arrangement(page);
+    await watchPattern(page);
     await go(page, "حجره‌ی من");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("هنرتان را به بازارچه بیاورید");
-    expect(await orders(page)).not.toBe(before);
+    expect(await arrangement(page)).not.toBe(before);
     const { frames, moving } = await seen(page);
     expect(frames).toBeGreaterThan(10);
     expect(moving).toBe(0);

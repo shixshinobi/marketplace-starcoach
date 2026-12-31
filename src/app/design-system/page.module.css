@@ -85,3 +85,7 @@
   block-size: 20px;
   accent-color: var(--main);
 }
+
+.shamseh {
+  inline-size: 180px;
+}

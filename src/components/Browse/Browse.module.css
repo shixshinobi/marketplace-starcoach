@@ -1,0 +1,51 @@
+.browse,
+.filters {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.category {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: var(--touch);
+  min-block-size: var(--touch);
+  padding-inline: var(--space-3);
+  border: 1.5px solid var(--field-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.category[aria-current] {
+  border-color: var(--main);
+  background: var(--main);
+  color: var(--on-main);
+  font-weight: 700;
+}
+
+.city {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.city label {
+  font-weight: 700;
+}
+
+.city select {
+  min-block-size: 46px;
+  min-inline-size: 160px;
+  padding-inline: var(--space-3);
+  border: 1.5px solid var(--field-line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}

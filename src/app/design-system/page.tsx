@@ -2,13 +2,26 @@ import type { Metadata } from "next";
 import { BrandMark } from "@/components/BrandMark/BrandMark";
 import { Button } from "@/components/Button/Button";
 import { Character, type Pose } from "@/components/Character/Character";
+import { ContactMaker } from "@/components/ContactMaker/ContactMaker";
+import { CraftEdge } from "@/components/CraftEdge/CraftEdge";
 import { Divider } from "@/components/Divider/Divider";
+import { EmptyChest } from "@/components/EmptyChest/EmptyChest";
 import { Field } from "@/components/Field/Field";
 import { ItemCard } from "@/components/ItemCard/ItemCard";
+import { MakerEmblem } from "@/components/MakerEmblem/MakerEmblem";
+import { MakerIntro } from "@/components/MakerIntro/MakerIntro";
+import { MakerTrust } from "@/components/MakerTrust/MakerTrust";
 import { ReadinessTag } from "@/components/ReadinessTag/ReadinessTag";
+import { Rug } from "@/components/Rug/Rug";
+import { SaveButton } from "@/components/SaveButton/SaveButton";
+import { Shamseh } from "@/components/Shamseh/Shamseh";
+import { TextLink } from "@/components/TextLink/TextLink";
 import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
+import { MAKERS } from "@/data/makers";
 import { formatBaha } from "@/lib/format";
-import type { Item } from "@/lib/item";
+import type { CardItem } from "@/lib/item";
+import { CRAFTS as MAKER_CRAFTS } from "@/lib/maker";
+import { GHALAMKAR, KHATAM, KILIM, TERMEH, TILES } from "@/motifs/crafts";
 import { FormDemo } from "./FormDemo";
 import { MomentDemo } from "./MomentDemo";
 import { MotionDemo } from "./MotionDemo";
@@ -28,25 +41,38 @@ const COLOURS = [
   ["ink", "متن"],
 ] as const;
 
-const ITEMS: Item[] = [
-  { id: "jug", name: "تنگ سفالی", baha: 350, photo: "/samples/jug.svg", readiness: "ready" },
+const ITEMS: CardItem[] = [
+  { id: "jug", name: "تنگ سفالی", baha: 350, photo: "/samples/jug.svg" },
   {
     id: "necklace",
     name: "گردنبند مهره‌ای",
     baha: 480,
     photo: "/samples/necklace.svg",
-    readiness: "made-to-order",
   },
-  { id: "pickles", name: "ترشی مخلوط", baha: 190, photo: "/samples/pickles.svg", readiness: "ready" },
-  { id: "wide", name: "تنگ پهن", baha: 1250, photo: "/samples/jug-wide.svg", readiness: "ready" },
+  { id: "pickles", name: "ترشی مخلوط", baha: 190, photo: "/samples/pickles.svg" },
+  { id: "wide", name: "تنگ پهن", baha: 1250, photo: "/samples/jug-wide.svg" },
   {
     id: "long",
     name: "گلدان بزرگ سفالی با لعاب فیروزه‌ای و نقش بته‌جقه‌ی دست‌نگار برای کنار شومینه و ورودی خانه‌های قدیمی و حیاط‌های پر از شمعدانی",
     baha: 2400,
     photo: "/samples/jug.svg",
-    readiness: "made-to-order",
   },
-  { id: "broken", name: "کوزه‌ی لعابی", photo: "/samples/missing.svg", readiness: "ready" },
+  { id: "broken", name: "کوزه‌ی لعابی", photo: "/samples/missing.svg" },
+];
+
+const CRAFTS = [
+  ["خاتم", KHATAM],
+  ["گلیم", KILIM],
+  ["ترمه", TERMEH],
+  ["قلمکار", GHALAMKAR],
+  ["کاشی", TILES],
+] as const;
+
+/** With a score and the مُهر, with only a score, and a تازه‌وارد. */
+const TRUST = [
+  MAKERS.find(({ score, hasSeal }) => score && hasSeal)!,
+  MAKERS.find(({ score, hasSeal }) => score && !hasSeal)!,
+  MAKERS.find(({ score }) => score === undefined)!,
 ];
 
 const POSES: [Pose, string][] = [
@@ -89,7 +115,25 @@ export default function DesignSystemPage() {
       </section>
 
       <section className={styles.section}>
-        <h2>نوار کاشی و حرکت آن</h2>
+        <h2>نقش‌های دستی</h2>
+        {CRAFTS.map(([name, unit]) => (
+          <figure key={name}>
+            <CraftEdge unit={unit} height={unit.height} />
+            <figcaption>{name}</figcaption>
+          </figure>
+        ))}
+        <div className={styles.row}>
+          <div className={styles.shamseh}>
+            <Shamseh />
+          </div>
+          {MAKER_CRAFTS.map((craft) => (
+            <MakerEmblem key={craft} craft={craft} />
+          ))}
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>نقش بازارچه و حرکت آن</h2>
         <MotionDemo />
       </section>
 
@@ -103,6 +147,20 @@ export default function DesignSystemPage() {
         <div className={styles.row}>
           <ReadinessTag readiness="ready" />
           <ReadinessTag readiness="made-to-order" />
+        </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>سازنده و اعتماد به او</h2>
+        <Rug>
+          <MakerIntro maker={MAKERS[0]} heading="h3" />
+        </Rug>
+        {TRUST.map((maker) => (
+          <MakerTrust key={maker.id} maker={maker} />
+        ))}
+        <div className={styles.row}>
+          <ContactMaker name={MAKERS[0].name} phone={MAKERS[0].phone} />
+          <SaveButton itemId="showcase" />
         </div>
       </section>
 
@@ -122,6 +180,9 @@ export default function DesignSystemPage() {
       <section className={styles.section}>
         <h2>بخش متغیر</h2>
         <MomentDemo />
+        <EmptyChest text="چنین ساخته‌ای هنوز به بازارچه نرسیده است.">
+          <TextLink href="/items">همه‌ی ساخته‌ها</TextLink>
+        </EmptyChest>
       </section>
 
       <section className={styles.section}>

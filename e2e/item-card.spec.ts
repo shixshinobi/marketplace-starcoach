@@ -31,6 +31,7 @@ test("a very long name is cut to two lines and moves nothing", async ({ page }) 
 
 test("a photo that fails to load becomes a motif in the same frame", async ({ page }) => {
   const broken = page.getByRole("link", { name: /کوزه‌ی لعابی/ });
+  await broken.scrollIntoViewIfNeeded(); // photos load only when they come near the view
   await expect(broken.locator("[data-fallback]")).toBeVisible();
   const [a, b] = [
     await box(frame(broken)),

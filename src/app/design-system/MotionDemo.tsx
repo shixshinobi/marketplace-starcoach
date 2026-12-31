@@ -2,29 +2,29 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
-import { TileBand } from "@/components/TileBand/TileBand";
+import { PatternBand } from "@/components/PatternBand/PatternBand";
 import { SECTIONS, type SectionId } from "@/lib/sections";
-import { useTileMotion } from "@/motion/useTileMotion";
+import { usePatternMotion } from "@/motion/usePatternMotion";
 import styles from "./page.module.css";
 
-/** Plays the tile motion without real pages, so the slow case can be seen at any time. */
+/** Plays the motion of the pattern without real pages, so the slow case can be seen at any time. */
 export function MotionDemo() {
   const [current, setCurrent] = useState<SectionId>("bazaar");
   const [isSlow, setIsSlow] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const tiles = useTileMotion(current);
+  const pattern = usePatternMotion(current);
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
   function go(section: SectionId) {
-    tiles.leave(section);
+    pattern.leave(section);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCurrent(section), isSlow ? 1500 : 60);
   }
 
   return (
     <>
-      <TileBand section={tiles.section} phase={tiles.phase} />
+      <PatternBand section={pattern.section} phase={pattern.phase} />
       <div className={styles.row}>
         {SECTIONS.map(({ id, label }) => (
           <Button key={id} variant="quiet" onClick={() => go(id)}>

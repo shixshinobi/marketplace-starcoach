@@ -1,11 +1,21 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
 
-const PAGES = ["/", "/messages", "/my-hojreh", "/design-system", "/no-such-page"];
+const NEW_PAGES = [
+  "/?for=mother&max=700",
+  "/items?category=food",
+  "/items/filigree-pendant",
+  "/hojreh/narges",
+  "/ganjeh",
+  "/photo-credits",
+];
+const PAGES = ["/", "/messages", "/my-hojreh", "/design-system", "/no-such-page", ...NEW_PAGES];
 
 /** Entrances fade in; colours and places are only right once they end. */
-const entrancesEnd = (page: Page) =>
-  page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
+const entrancesEnd = async (page: Page) => {
+  await page.waitForLoadState("networkidle");
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
+};
 
 for (const path of PAGES) {
   test(`${path} has no accessibility errors`, async ({ page }) => {
@@ -44,12 +54,13 @@ for (const path of PAGES) {
   });
 }
 
-for (const path of ["/messages", "/design-system"]) {
+for (const path of ["/", "/messages", "/items/sohan", "/items", "/design-system"]) {
   test(`every control in ${path} can be reached with Tab and shows its focus`, async ({ page }) => {
     await page.goto(path);
+    await entrancesEnd(page); // the answers are drawn again once the address is read
     const controls = await page.evaluate(() => {
       const all = [
-        ...document.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input"),
+        ...document.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input, select"),
       ].filter((el) => !el.closest("nextjs-portal"));
       all.forEach((el, i) => el.setAttribute("data-stop", String(i)));
       return all.length;
@@ -78,10 +89,10 @@ for (const path of ["/messages", "/design-system"]) {
 
 test("every control is at least 44 by 44 pixels", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
-  for (const path of ["/", "/design-system", "/no-such-page"]) {
+  for (const path of ["/", "/design-system", "/no-such-page", ...NEW_PAGES]) {
     await page.goto(path);
     const small = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLElement>("a, button, label:has(input), input:not([type=checkbox])")]
+      [...document.querySelectorAll<HTMLElement>("a, button, label:has(input), input:not([type=checkbox]), select")]
         .filter((el) => !el.closest("nextjs-portal"))
         .map((el) => ({ name: el.textContent || el.tagName, box: el.getBoundingClientRect() }))
         .filter(({ box }) => box.width < 44 || box.height < 44)

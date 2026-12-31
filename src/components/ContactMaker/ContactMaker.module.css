@@ -1,0 +1,23 @@
+.box {
+  display: grid;
+  gap: var(--space-3);
+  inline-size: 100%;
+  padding: var(--space-4);
+  border-radius: var(--radius-large);
+  background: var(--tint);
+}
+
+.digits {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.note {
+  font-size: 14px;
+}

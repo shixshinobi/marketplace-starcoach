@@ -1,14 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { expect, it } from "vitest";
-import type { Item } from "@/lib/item";
+import type { CardItem } from "@/lib/item";
 import { ItemCard } from "./ItemCard";
 
-const jug: Item = {
+const jug: CardItem = {
   id: "jug",
   name: "تنگ سفالی",
   baha: 350,
   photo: "/samples/jug.svg",
-  readiness: "ready",
 };
 
 it("is one link to the ساخته, read once with its name and بها", () => {
@@ -35,4 +34,12 @@ it("swaps a broken photo for a motif and keeps the text", () => {
   fireEvent.error(container.querySelector("img")!);
   expect(container.querySelector("[data-fallback]")).toBeInTheDocument();
   expect(screen.getByRole("link")).toHaveAccessibleName("تنگ سفالی ۳۵۰ هزار تومان");
+});
+
+it("lets the browser pick a photo that fits the card", () => {
+  const photoSet = "/photos/jug-480.webp 480w, /photos/jug-800.webp 800w";
+  const { container } = render(<ItemCard item={{ ...jug, photo: "/photos/jug-480.webp", photoSet }} />);
+  const image = container.querySelector("img")!;
+  expect(image).toHaveAttribute("srcset", photoSet);
+  expect(image).toHaveAttribute("sizes");
 });

@@ -1,0 +1,39 @@
+.withGuide {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.waiting {
+  visibility: hidden;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.gifts {
+  display: grid;
+  gap: var(--space-5) var(--space-4);
+}
+
+.gifts > li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .gifts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .gifts > li {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-2);
+  }
+}

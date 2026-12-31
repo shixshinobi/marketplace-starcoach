@@ -1,0 +1,124 @@
+/* One unit of the pattern high, whatever its scale. */
+.band {
+  --scale: 0.56;
+  /* Kept under other names, so that a section can swap them. */
+  --first: var(--main);
+  --other: var(--second);
+  --third: var(--accent);
+  --fourth: var(--surface);
+  position: relative;
+  block-size: calc(152px * var(--scale));
+  overflow: clip;
+  background: var(--surface);
+}
+
+.stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  inline-size: calc(100% / var(--scale));
+  block-size: 152px;
+  transform: scale(var(--scale));
+  transform-origin: left top;
+}
+
+/* Each section has its own arrangement: the same drawing in other colours. Red and teal are equally
+   dark, so they only stand for the ground and the ribbon, which never touch; gold and cream lie between. */
+.band[data-section="messages"] .stage {
+  --accent: var(--fourth);
+  --surface: var(--third);
+}
+
+.band[data-section="hojreh"] .stage {
+  --main: var(--other);
+  --second: var(--first);
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.band:not([data-phase="settled"]) [data-still] {
+  visibility: hidden;
+}
+
+.piece {
+  position: absolute;
+  aspect-ratio: 1;
+}
+
+.ribbon {
+  position: absolute;
+  left: 0;
+  inline-size: 100%;
+}
+
+.piece svg,
+.ribbon svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+
+.waiting {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  visibility: hidden;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  opacity: 0;
+}
+
+.band[data-phase="waiting"] .waiting {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--fade) ease;
+}
+
+.waiting svg {
+  inline-size: 44px;
+}
+
+.band[data-phase="waiting"] .waiting svg {
+  animation: sway var(--sway) var(--ease-in-out) infinite alternate;
+}
+
+.band[data-phase="waiting"] .waiting svg:nth-child(2) {
+  animation-delay: calc(var(--sway) / -3);
+}
+
+.band[data-phase="waiting"] .waiting svg:nth-child(3) {
+  animation-delay: calc(var(--sway) / -1.5);
+}
+
+@keyframes sway {
+  from {
+    transform: translateY(-7px) rotate(-10deg);
+  }
+
+  to {
+    transform: translateY(7px) rotate(10deg);
+  }
+}
+
+@media (min-width: 768px) {
+  .band {
+    --scale: 0.74;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band[data-phase="waiting"] .stage {
+    visibility: hidden;
+  }
+
+  .band[data-phase="waiting"] .waiting svg {
+    animation: none;
+  }
+}

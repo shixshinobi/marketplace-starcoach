@@ -1,23 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { type ReactNode, Suspense, useEffect, useEffectEvent } from "react";
 import { BrandMark } from "@/components/BrandMark/BrandMark";
-import { TileBand } from "@/components/TileBand/TileBand";
-import { SECTIONS, sectionOf } from "@/lib/sections";
-import { useTileMotion } from "@/motion/useTileMotion";
+import { PatternBand } from "@/components/PatternBand/PatternBand";
+import { isMainPage, SECTIONS, sectionOf } from "@/lib/sections";
+import { usePatternMotion } from "@/motion/usePatternMotion";
 import styles from "./AppFrame.module.css";
 
-/** The fixed frame around every page: brand, menu and tile band. */
+/** The fixed frame around every page: brand, menu and pattern band. */
 export function AppFrame({ children }: { children: ReactNode }) {
-  const section = sectionOf(usePathname());
-  const tiles = useTileMotion(section);
-  const { leave } = tiles;
+  const pathname = usePathname();
+  const section = sectionOf(pathname);
+  const pattern = usePatternMotion(section, isMainPage(pathname));
+  const { leave } = pattern;
 
   // Links announce a move themselves; the browser's back and forward buttons do it here.
   useEffect(() => {
-    const announce = () => leave(sectionOf(window.location.pathname));
+    const announce = () => {
+      const { pathname } = window.location;
+      leave(sectionOf(pathname), isMainPage(pathname));
+    };
     window.addEventListener("popstate", announce);
     return () => window.removeEventListener("popstate", announce);
   }, [leave]);
@@ -44,11 +48,25 @@ export function AppFrame({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
-      <TileBand section={tiles.section} phase={tiles.phase} />
+      <Suspense>
+        <QueryWatcher onChange={() => leave(section)} />
+      </Suspense>
+      <PatternBand section={pattern.section} phase={pattern.phase} />
       <span role="status" className="visually-hidden">
-        {tiles.phase === "waiting" ? "در حال آوردن صفحه" : ""}
+        {pattern.phase === "waiting" ? "در حال آوردن صفحه" : ""}
       </span>
       <main className={styles.main}>{children}</main>
     </>
   );
+}
+
+/**
+ * A new query on this page, such as an answer, drops a page that was still on its way. We stay
+ * here, and nothing else would report it.
+ */
+function QueryWatcher({ onChange }: { onChange: () => void }) {
+  const query = useSearchParams().toString();
+  const report = useEffectEvent(onChange);
+  useEffect(() => report(), [query]);
+  return null;
 }

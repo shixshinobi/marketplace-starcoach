@@ -1,0 +1,46 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, it, vi } from "vitest";
+import { ContactMaker } from "./ContactMaker";
+
+const open = async () => {
+  const user = userEvent.setup();
+  render(<ContactMaker name="نرگس" phone="0900000001" />);
+  await user.click(screen.getByRole("button", { name: "تماس با سازنده" }));
+  return user;
+};
+
+it("shows the number only after it is asked for, in Persian digits", async () => {
+  const user = userEvent.setup();
+  render(<ContactMaker name="نرگس" phone="0900000001" />);
+  expect(screen.queryByText("۰۹۰۰ ۰۰۰ ۰۰۱")).not.toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "تماس با سازنده" }));
+  expect(screen.getByText("۰۹۰۰ ۰۰۰ ۰۰۱")).toBeVisible();
+  expect(screen.getByText(/این شماره نمونه است/)).toBeVisible();
+});
+
+it("moves focus to the number, so that it is read out", async () => {
+  await open();
+  expect(document.activeElement).toHaveTextContent("شماره‌ی نرگس");
+  expect(document.activeElement).toHaveTextContent("۰۹۰۰ ۰۰۰ ۰۰۱");
+});
+
+it("calls the number", async () => {
+  await open();
+  expect(screen.getByRole("link", { name: "زنگ بزنید" })).toHaveAttribute("href", "tel:0900000001");
+});
+
+it("copies the number and says so", async () => {
+  const user = await open();
+  await user.click(screen.getByRole("button", { name: "رونوشت شماره" }));
+  expect(await navigator.clipboard.readText()).toBe("0900000001");
+  expect(await screen.findByText(/رونوشت شد/)).toHaveAttribute("role", "status");
+});
+
+it("says when the browser does not allow copying, and keeps the number", async () => {
+  const user = await open();
+  vi.spyOn(navigator.clipboard, "writeText").mockRejectedValueOnce(new DOMException("denied"));
+  await user.click(screen.getByRole("button", { name: "رونوشت شماره" }));
+  expect(await screen.findByText(/رونوشت نشد/)).toHaveAttribute("role", "status");
+  expect(screen.getByText("۰۹۰۰ ۰۰۰ ۰۰۱")).toBeVisible();
+});

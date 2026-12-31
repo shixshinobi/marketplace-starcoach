@@ -1,6 +1,4 @@
 .fallback {
   display: block;
-  inline-size: 56%;
   block-size: 100%;
-  margin-inline: auto;
 }
