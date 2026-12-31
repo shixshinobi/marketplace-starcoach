@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { GuideMessage } from "@/components/GuideMessage/GuideMessage";
 import { Icon } from "@/components/Icon/Icon";
 import { ItemGrid } from "@/components/ItemGrid/ItemGrid";
-import { LeafPhoto } from "@/components/LeafPhoto/LeafPhoto";
+import { FramedPhoto } from "@/components/FramedPhoto/FramedPhoto";
 import { Opening } from "@/components/Opening/Opening";
 import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { newestFirst } from "@/lib/item";
@@ -126,7 +126,7 @@ function HalfDone({ draft: { photo, photoSet, name } }: { draft: Answers }) {
   return (
     <div className={styles.halfDone}>
       <span className={styles.thumb}>
-        <LeafPhoto src={photo} srcSet={photoSet} sizes="64px" />
+        <FramedPhoto src={photo} srcSet={photoSet} sizes="64px" />
       </span>
       {name && <strong>{name}</strong>}
       <div className={styles.row}>

@@ -10,18 +10,18 @@ it("is skipped by screen readers", () => {
   expect(picture(container)).toHaveAttribute("alt", "");
 });
 
-it("shows the bust in a leaf when small, and the whole figure otherwise", () => {
+it("frames the bust when small, and the whole figure otherwise", () => {
   const small = render(<Character pose="golab-ask" size="small" />).container;
-  expect(small.querySelector("[data-leaf]")).toBeInTheDocument();
+  expect(small.querySelector("[data-frame]")).toBeInTheDocument();
   expect(picture(small).getAttribute("src")).toMatch(/golab-ask-bust\.webp$/);
 
   const full = render(<Character pose="golab-ask" />).container;
-  expect(full.querySelector("[data-leaf]")).toBeNull();
+  expect(full.querySelector("[data-frame]")).toBeNull();
   expect(picture(full).getAttribute("src")).toMatch(/golab-ask\.webp$/);
 });
 
 it("never crops ماهرخ and her empty chest", () => {
   const { container } = render(<Character pose="mahrokh-chest" size="small" />);
-  expect(container.querySelector("[data-leaf]")).toBeNull();
+  expect(container.querySelector("[data-frame]")).toBeNull();
   expect(picture(container).getAttribute("src")).toMatch(/mahrokh-chest\.webp$/);
 });

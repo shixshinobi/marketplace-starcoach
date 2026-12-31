@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Leaf } from "@/components/Leaf/Leaf";
+import { Jadval } from "@/components/Jadval/Jadval";
 import { Pattern } from "@/components/Pattern/Pattern";
 import { TERMEH } from "@/motifs/crafts";
-import styles from "./LeafPhoto.module.css";
+import styles from "./FramedPhoto.module.css";
 
-type LeafPhotoProps = { src?: string; srcSet?: string; sizes?: string };
+type FramedPhotoProps = { src?: string; srcSet?: string; sizes?: string };
 
-/** A photo in the leaf frame, beside a text that names it. Without a working photo, the frame shows the pattern instead. */
-export function LeafPhoto({ src, srcSet, sizes }: LeafPhotoProps) {
+/** A photo in its ruled frame, beside a text that names it. Without a working photo, the frame shows the pattern instead. */
+export function FramedPhoto({ src, srcSet, sizes }: FramedPhotoProps) {
   const image = useRef<HTMLImageElement>(null);
   const [brokenSrc, setBrokenSrc] = useState<string>();
 
@@ -20,7 +20,7 @@ export function LeafPhoto({ src, srcSet, sizes }: LeafPhotoProps) {
   }, [src]);
 
   return (
-    <Leaf>
+    <Jadval>
       {src && src !== brokenSrc ? (
         <img
           ref={image}
@@ -36,6 +36,6 @@ export function LeafPhoto({ src, srcSet, sizes }: LeafPhotoProps) {
           <Pattern unit={TERMEH} />
         </span>
       )}
-    </Leaf>
+    </Jadval>
   );
 }

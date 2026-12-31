@@ -1,4 +1,4 @@
-import { Leaf } from "@/components/Leaf/Leaf";
+import { Jadval } from "@/components/Jadval/Jadval";
 import { Pattern } from "@/components/Pattern/Pattern";
 import type { Craft } from "@/lib/maker";
 import { GHALAMKAR, KHATAM, KILIM, TERMEH, TILES, type Unit } from "@/motifs/crafts";
@@ -14,13 +14,13 @@ const CLOTH: Record<Craft, { unit: Unit; scale: number }> = {
   ghalamkar: { unit: GHALAMKAR, scale: 1 },
 };
 
-/** Stands where a picture of the سازنده would be: a leaf cut from the cloth of their craft. */
+/** Stands where a picture of the سازنده would be: a framed piece of the cloth of their craft. */
 export function MakerEmblem({ craft }: { craft: Craft }) {
   return (
     <span className={styles.emblem} data-craft={craft} aria-hidden="true">
-      <Leaf>
+      <Jadval>
         <Pattern {...CLOTH[craft]} />
-      </Leaf>
+      </Jadval>
     </span>
   );
 }

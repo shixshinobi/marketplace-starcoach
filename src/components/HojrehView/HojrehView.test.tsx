@@ -43,7 +43,7 @@ it.each([
   ["elaheh", "khatam"],
   ["golnar", "kilim"],
   ["yousef", "tiles"],
-])("gives %s a leaf of their own craft, %s", (id, craft) => {
+])("gives %s a piece of their own craft, %s", (id, craft) => {
   const { container } = show(id);
   expect(container.querySelector("[data-craft]")).toHaveAttribute("data-craft", craft);
 });

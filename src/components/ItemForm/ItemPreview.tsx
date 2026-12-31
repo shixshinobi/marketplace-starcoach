@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/Button/Button";
 import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { TextArea } from "@/components/Field/TextArea";
-import { LeafPhoto } from "@/components/LeafPhoto/LeafPhoto";
+import { FramedPhoto } from "@/components/FramedPhoto/FramedPhoto";
 import { CATEGORIES } from "@/lib/categories";
 import { cityName } from "@/lib/cities";
 import { formatBaha, formatPhone, toPersianDigits } from "@/lib/format";
@@ -60,7 +60,7 @@ export function ItemPreview({ answers, maker, urlOf, onDescribe, finish }: ItemP
   return (
     <div className={styles.preview}>
       <div className={styles.previewPhoto}>
-        <LeafPhoto src={photo} srcSet={photoSet} sizes="(min-width: 768px) 320px, 80vw" />
+        <FramedPhoto src={photo} srcSet={photoSet} sizes="(min-width: 768px) 320px, 80vw" />
         <Change url={urlOf("photo")} what="عکس" />
       </div>
       <div className={styles.form}>

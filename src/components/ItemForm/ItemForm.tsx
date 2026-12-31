@@ -2,7 +2,7 @@
 
 import type { ReactNode } from "react";
 import { Choices } from "@/components/Choices/Choices";
-import { LeafPhoto } from "@/components/LeafPhoto/LeafPhoto";
+import { FramedPhoto } from "@/components/FramedPhoto/FramedPhoto";
 import { MomentArea } from "@/components/MomentArea/MomentArea";
 import { StepCount } from "@/components/StepCount/StepCount";
 import { CATEGORIES } from "@/lib/categories";
@@ -134,7 +134,7 @@ function SoFar({ answers: { photo, photoSet, name, baha } }: { answers: Answers 
   return (
     <div className={styles.soFar}>
       <span className={styles.thumb}>
-        <LeafPhoto src={photo} srcSet={photoSet} sizes="64px" />
+        <FramedPhoto src={photo} srcSet={photoSet} sizes="64px" />
       </span>
       {name && (
         <p>

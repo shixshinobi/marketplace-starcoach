@@ -1,4 +1,4 @@
-/* Cuts the sample photos to the leaf's ratio and makes them small, in two sizes.
+/* Cuts the sample photos to the ratio of the frame and makes them small, in two sizes.
    Put the full-size files, named by photo id, in `photos-original` (it is not in git; the sources
    are in `src/data/photoCredits.ts`), then run `npm run photos`. */
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
@@ -6,8 +6,8 @@ import sharp from "sharp";
 
 const FROM = "photos-original";
 const TO = "public/photos";
-/** The ratio of the leaf frame, as in `src/components/Leaf/Leaf.module.css`. */
-const LEAF_RATIO = 1.12;
+/** The ratio of the frame, as in `src/components/Jadval/Jadval.module.css`. */
+const FRAME_RATIO = 1.12;
 const SIZES = [
   { width: 480, limit: 60 * 1024 },
   { width: 800, limit: 200 * 1024 },
@@ -32,7 +32,7 @@ async function cut(id, path) {
   const photo = sharp(await sharp(path).rotate().toBuffer());
   const { width, height } = await photo.metadata();
   if (WHOLE.has(id)) {
-    const room = Math.round((width * LEAF_RATIO - height) / 2);
+    const room = Math.round((width * FRAME_RATIO - height) / 2);
     const more = { top: room, bottom: room, extendWith: "copy" };
     // The copied edge would run on as stripes.
     const ground = await photo.clone().extend(more).toBuffer();
@@ -41,8 +41,8 @@ async function cut(id, path) {
     return sharp(await sharp(smooth).composite(whole).toBuffer());
   }
   const { x = 0.5, y = 0.5, zoom = 1 } = CUTS[id] ?? {};
-  const cutWidth = Math.floor(Math.min(width, height / LEAF_RATIO) / zoom);
-  const cutHeight = Math.floor(cutWidth * LEAF_RATIO);
+  const cutWidth = Math.floor(Math.min(width, height / FRAME_RATIO) / zoom);
+  const cutHeight = Math.floor(cutWidth * FRAME_RATIO);
   const left = Math.round(between(0, width * x - cutWidth / 2, width - cutWidth));
   const top = Math.round(between(0, height * y - cutHeight / 2, height - cutHeight));
   return photo.extract({ left, top, width: cutWidth, height: cutHeight });
@@ -61,7 +61,7 @@ async function optimize(file) {
   const id = file.replace(/\.\w+$/, "");
   const picture = sharp(await (await cut(id, `${FROM}/${file}`)).toBuffer());
   for (const { width, limit } of SIZES) {
-    const size = { width, height: Math.round(width * LEAF_RATIO), fit: "fill" };
+    const size = { width, height: Math.round(width * FRAME_RATIO), fit: "fill" };
     await save(picture.clone().resize(size), `${TO}/${id}-${width}.webp`, limit);
   }
 }

@@ -1,6 +1,6 @@
 import { ContactMaker } from "@/components/ContactMaker/ContactMaker";
 import { ItemGrid } from "@/components/ItemGrid/ItemGrid";
-import { LeafPhoto } from "@/components/LeafPhoto/LeafPhoto";
+import { FramedPhoto } from "@/components/FramedPhoto/FramedPhoto";
 import { MakerIntro } from "@/components/MakerIntro/MakerIntro";
 import { ReadinessTag } from "@/components/ReadinessTag/ReadinessTag";
 import { SaveButton } from "@/components/SaveButton/SaveButton";
@@ -23,7 +23,7 @@ export function ItemView({ item, maker, items }: ItemViewProps) {
   return (
     <div className={styles.page}>
       <article className={styles.item}>
-        <LeafPhoto
+        <FramedPhoto
           src={item.photo}
           srcSet={item.photoSet}
           sizes="(min-width: 768px) 420px, 92vw"

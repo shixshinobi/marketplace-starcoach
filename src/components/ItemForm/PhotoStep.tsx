@@ -3,7 +3,7 @@
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { Icon } from "@/components/Icon/Icon";
-import { LeafPhoto } from "@/components/LeafPhoto/LeafPhoto";
+import { FramedPhoto } from "@/components/FramedPhoto/FramedPhoto";
 import { SAMPLE_PHOTOS } from "@/data/samplePhotos";
 import type { Answers } from "@/lib/itemForm";
 import { shrinkPhoto } from "@/lib/shrinkPhoto";
@@ -41,7 +41,7 @@ export function PhotoStep({ answers: { photo, photoSet }, onAnswer }: PhotoStepP
       {photo && (
         <div className={styles.withPhoto}>
           <span className={styles.photo}>
-            <LeafPhoto src={photo} srcSet={photoSet} sizes="140px" />
+            <FramedPhoto src={photo} srcSet={photoSet} sizes="140px" />
           </span>
           <Button onClick={() => onAnswer({ photo, photoSet })}>همین عکس خوب است</Button>
         </div>
@@ -71,7 +71,7 @@ export function PhotoStep({ answers: { photo, photoSet }, onAnswer }: PhotoStepP
                 aria-label={`عکس نمونه، ${sample.name}`}
                 onClick={() => onAnswer({ photo: sample.photo, photoSet: sample.photoSet })}
               >
-                <LeafPhoto src={sample.photo} srcSet={sample.photoSet} sizes="140px" />
+                <FramedPhoto src={sample.photo} srcSet={sample.photoSet} sizes="140px" />
               </button>
             </li>
           ))}
