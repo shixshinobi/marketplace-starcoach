@@ -161,7 +161,7 @@ export const PHOTO_CREDITS = {
     licenceUrl: "https://creativecommons.org/licenses/by/4.0",
     source: "https://commons.wikimedia.org/wiki/File:Persian_Backgammon_board_made_in_Khatam_technique.jpg",
   },
-  "enamel-vase": {
+  "khatam-sugar-bowl": {
     title: "Khatam Kari",
     author: "MRG90",
     licence: "CC BY-SA 4.0",

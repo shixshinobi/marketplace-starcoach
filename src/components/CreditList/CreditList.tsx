@@ -1,3 +1,4 @@
+import { TextLink } from "@/components/TextLink/TextLink";
 import { PHOTO_CREDITS, type PhotoCredit, type PhotoId } from "@/data/photoCredits";
 import type { Item } from "@/lib/item";
 import styles from "./CreditList.module.css";
@@ -19,18 +20,18 @@ export function CreditList({ items }: { items: readonly Item[] }) {
               <p>
                 مجوز:{" "}
                 {credit.licenceUrl ? (
-                  <a href={credit.licenceUrl} lang="en" dir="ltr">
+                  <TextLink href={credit.licenceUrl} lang="en" dir="ltr">
                     {credit.licence}
-                  </a>
+                  </TextLink>
                 ) : (
                   <bdi lang="en">{credit.licence}</bdi>
                 )}
               </p>
               <p>
                 منبع:{" "}
-                <a href={credit.source} lang="en" dir="ltr">
+                <TextLink href={credit.source} lang="en" dir="ltr">
                   {credit.title}
-                </a>
+                </TextLink>
               </p>
             </div>
           </li>

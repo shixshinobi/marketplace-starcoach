@@ -6,6 +6,12 @@
   background: var(--tint);
 }
 
+/* Clear of the menu, which stays at the top or the bottom of the screen. */
+.area,
+.area h2 {
+  scroll-margin-block: calc(var(--menu-height) + var(--space-4));
+}
+
 .ornament {
   display: none;
 }

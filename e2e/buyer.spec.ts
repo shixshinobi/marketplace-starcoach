@@ -153,3 +153,56 @@ test("the pattern keeps still on the way into a ساخته, back, and on to anot
   expect(moving).toBe(0);
   await expect(band(page)).toHaveAttribute("data-phase", "settled");
 });
+
+test("a ساخته saved in another tab is not lost", async ({ page, context }) => {
+  await page.goto("/");
+  await expect(page.getByRole("link", { name: "گنجه‌ی من" })).toBeVisible();
+  await page.getByRole("link", { name: "گشتی در بازارچه" }).click();
+  await expect(cards(page)).toHaveCount(24);
+  const other = await context.newPage();
+  await other.goto("/items/gaz");
+  await other.getByRole("button", { name: "در گنجه‌ی من بگذار" }).click();
+  await expect(other.getByRole("button", { name: "در گنجه‌ی شماست" })).toBeVisible();
+
+  await page.locator('main a[href="/items/sohan"]').click();
+  await page.getByRole("button", { name: "در گنجه‌ی من بگذار" }).click();
+  await page.goto("/ganjeh");
+  await expect(cards(page)).toHaveCount(2);
+  expect(await names(page)).toEqual(["/items/sohan", "/items/gaz"]);
+});
+
+for (const already of [false, true]) {
+  test(`the way to a پیشکش from below brings focus to the question${already ? " that is already open" : ""}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 640 });
+    await page.goto(already ? "/?gift=who" : "/");
+    await page.waitForLoadState("networkidle");
+    await page.getByRole("link", { name: "پیشکش مناسب را پیدا کن" }).focus();
+    await page.keyboard.press("Enter");
+    const question = page.getByRole("heading", { name: "پیشکش برای کیست؟" });
+    await expect(question).toBeInViewport({ ratio: 1 });
+    await expect(page.getByRole("region", { name: "پیشکش برای کیست؟" })).toContainText("مادر");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "مادر" })).toBeFocused();
+  });
+}
+
+test("on a phone, three more gifts start where the خریدار is looking", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto("/?for=friend&max=any");
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("link", { name: "سه‌تای دیگر" }).click();
+  await expect(page).toHaveURL(/page=2/);
+  const title = page.getByRole("heading", { name: "پیشکش برای دوست، با هر بهایی" });
+  await expect(title).toBeFocused();
+  await expect(title).toBeInViewport({ ratio: 1 });
+});
+
+test("pressing the filter that is already on does not add a step to Back", async ({ page }) => {
+  await page.goto("/items");
+  const pottery = page.getByRole("link", { name: "سفال", exact: true });
+  await pottery.click();
+  await expect(page).toHaveURL(/category=pottery/);
+  await pottery.click();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/items$/);
+});

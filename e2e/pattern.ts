@@ -24,12 +24,12 @@ export const pieces = (page: Page) =>
     };
   });
 
-/** What the pattern looks like here: the colours of its ground and its ribbon. */
+/** What the pattern looks like here: the colours of its ground, its ribbon and its brightest shapes. */
 export const arrangement = (page: Page) =>
   band(page).evaluate((el) => {
     const fill = (colour: string) =>
       getComputedStyle(el.querySelector(`[data-still] pattern path[fill="var(--${colour})"]`)!).fill;
-    return `${fill("main")} ${fill("second")}`;
+    return ["main", "second", "accent"].map(fill).join(" / ");
   });
 
 /** Looks at the band in every frame from now on, whatever it is that moves it. */

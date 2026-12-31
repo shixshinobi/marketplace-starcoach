@@ -107,6 +107,31 @@ test("going back to the current section while waiting brings the pattern home", 
   await expect(band(page)).toHaveAttribute("data-phase", "settled", { timeout: 1800 });
 });
 
+test("an answer given while a slow page is on its way brings the pattern home", async ({ page }) => {
+  await slowDown(page, 6000, /\/messages.*_rsc=/);
+  await page.goto("/");
+  const home = await arrangement(page);
+  await go(page, "پیام‌ها");
+  await expect(band(page)).toHaveAttribute("data-phase", "waiting");
+  await page.getByRole("link", { name: "پیشکشی برای عزیزی" }).click();
+  await expect(page.getByRole("heading", { name: "پیشکش برای کیست؟" })).toBeVisible();
+  await expect(band(page)).toHaveAttribute("data-phase", "settled", { timeout: 2000 });
+  await expect(page.getByRole("status").first()).toBeEmpty();
+  expect(await arrangement(page)).toBe(home);
+});
+
+test("red and teal never touch in the pattern: they are its ground and its ribbon, in every section", async ({ page }) => {
+  const seenHere = new Set<string>();
+  for (const path of ["/", "/messages", "/my-hojreh"]) {
+    await page.goto(path);
+    const colours = await arrangement(page);
+    seenHere.add(colours);
+    const [ground, ribbon] = colours.split(" / ");
+    expect([ground, ribbon].sort(), path).toEqual(["rgb(15, 111, 123)", "rgb(188, 41, 63)"]);
+  }
+  expect(seenHere.size).toBe(3);
+});
+
 test("the browser's back button moves the pattern too", async ({ page }) => {
   await page.goto("/");
   const home = await arrangement(page);

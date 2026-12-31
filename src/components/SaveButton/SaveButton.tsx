@@ -7,7 +7,7 @@ import { useGanjeh } from "@/lib/useGanjeh";
 
 /** Puts a ساخته in گنجه‌ی من, or takes it out. */
 export function SaveButton({ itemId }: { itemId: string }) {
-  const isSaved = useGanjeh().includes(itemId);
+  const isSaved = useGanjeh()?.includes(itemId) ?? false;
   const [news, setNews] = useState("");
   return (
     <>

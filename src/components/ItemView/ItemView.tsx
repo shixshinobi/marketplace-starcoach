@@ -1,17 +1,16 @@
-import Link from "next/link";
-import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { ContactMaker } from "@/components/ContactMaker/ContactMaker";
 import { ItemGrid } from "@/components/ItemGrid/ItemGrid";
 import { LeafPhoto } from "@/components/LeafPhoto/LeafPhoto";
-import { MakerEmblem } from "@/components/MakerEmblem/MakerEmblem";
+import { MakerIntro } from "@/components/MakerIntro/MakerIntro";
 import { ReadinessTag } from "@/components/ReadinessTag/ReadinessTag";
 import { SaveButton } from "@/components/SaveButton/SaveButton";
+import { TextLink } from "@/components/TextLink/TextLink";
 import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { listUrl } from "@/lib/browse";
 import { CATEGORIES } from "@/lib/categories";
 import { cityName } from "@/lib/cities";
 import { formatBaha, toPersianDigits } from "@/lib/format";
-import type { Item } from "@/lib/item";
+import { type Item, worksOf } from "@/lib/item";
 import type { Maker } from "@/lib/maker";
 import styles from "./ItemView.module.css";
 
@@ -19,7 +18,7 @@ type ItemViewProps = { item: Item; maker: Maker; items: readonly Item[] };
 
 /** Everything a خریدار needs before calling the سازنده. */
 export function ItemView({ item, maker, items }: ItemViewProps) {
-  const others = items.filter(({ id, makerId }) => makerId === maker.id && id !== item.id);
+  const others = worksOf(maker.id, items).filter(({ id }) => id !== item.id);
   const category = CATEGORIES.find(({ id }) => id === item.category)!;
   return (
     <div className={styles.page}>
@@ -56,9 +55,7 @@ export function ItemView({ item, maker, items }: ItemViewProps) {
             )}
             <dt>دسته</dt>
             <dd>
-              <Link href={listUrl({ category: category.id })} className={styles.category}>
-                {category.label}
-              </Link>
+              <TextLink href={listUrl({ category: category.id })}>{category.label}</TextLink>
             </dd>
           </dl>
           <div className={styles.actions}>
@@ -69,14 +66,7 @@ export function ItemView({ item, maker, items }: ItemViewProps) {
       </article>
 
       <section className={styles.maker} aria-labelledby="maker">
-        <MakerEmblem craft={item.category} />
-        <div className={styles.about}>
-          <h2 id="maker">
-            {maker.name}، {cityName(maker.city)}
-          </h2>
-          <p>{maker.tagline}</p>
-          <ButtonLink href={`/hojreh/${maker.id}`}>حجره‌ی {maker.name}</ButtonLink>
-        </div>
+        <MakerIntro maker={maker} heading="h2" headingId="maker" />
       </section>
 
       {others.length > 0 && (

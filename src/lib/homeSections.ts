@@ -1,4 +1,4 @@
-import { type Item, newestFirst } from "./item";
+import { type Item, newestFirst, worksOf } from "./item";
 
 type Picks = { makerOfTheWeek: string; chosen: readonly string[] };
 
@@ -7,7 +7,7 @@ export function homeSections(items: readonly Item[], { makerOfTheWeek, chosen }:
   const newest = newestFirst(items);
   const above = {
     chosen: chosen.flatMap((id) => items.find((item) => item.id === id) ?? []),
-    ofTheWeek: newest.filter(({ makerId }) => makerId === makerOfTheWeek).slice(0, 3),
+    ofTheWeek: worksOf(makerOfTheWeek, items).slice(0, 3),
     fresh: newest.slice(0, 4),
   };
   // The last two sections would mostly repeat the newest, so they pass over what was shown above.

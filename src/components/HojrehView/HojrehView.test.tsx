@@ -23,7 +23,7 @@ it("shows the score with what it means, and the seal apart from it", () => {
   expect(screen.getByText("۴٫۸ از ۵")).toBeVisible();
   expect(screen.getByText(/رضایت خریداران/)).toBeVisible();
   expect(screen.getByText("مُهر بازارچه")).toBeVisible();
-  expect(screen.getByText(/هویت و کارگاه/)).toBeVisible();
+  expect(screen.getByText(/هویت سازنده و کارگاه یا آشپزخانه/)).toBeVisible();
 });
 
 it("calls a maker without a score a newcomer, with no number", () => {
@@ -36,4 +36,14 @@ it("does not make a warning out of a missing seal", () => {
   show("golnar");
   expect(screen.getByText("۴٫۵ از ۵")).toBeVisible();
   expect(screen.queryByText(/مُهر/)).not.toBeInTheDocument();
+});
+
+it.each([
+  ["aida", "termeh"],
+  ["elaheh", "khatam"],
+  ["golnar", "kilim"],
+  ["yousef", "tiles"],
+])("gives %s a leaf of their own craft, %s", (id, craft) => {
+  const { container } = show(id);
+  expect(container.querySelector("[data-craft]")).toHaveAttribute("data-craft", craft);
 });

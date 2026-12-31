@@ -37,6 +37,13 @@ describe("findGifts", () => {
     expect(second.hasMore).toBe(false);
   });
 
+  it("starts from the beginning for a page past the end", () => {
+    const items = ["a", "b", "c", "d"].map((id) => gift(id, 100));
+    const found = findGifts(items, { who: "mother", max: "any", page: 9 });
+    expect(found).toMatchObject({ page: 1, hasMore: true });
+    expect(ids(found)).toEqual(["a", "b", "c"]);
+  });
+
   it("has nothing more after exactly three", () => {
     const items = ["a", "b", "c"].map((id) => gift(id, 100));
     expect(findGifts(items, { who: "mother", max: "any", page: 1 }).hasMore).toBe(false);

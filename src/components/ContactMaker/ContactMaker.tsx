@@ -29,7 +29,7 @@ export function ContactMaker({ name, phone }: { name: string; phone: string }) {
   if (!isOpen) return <Button onClick={() => setIsOpen(true)}>تماس با سازنده</Button>;
   return (
     <div className={styles.box}>
-      <div ref={box} tabIndex={-1} className={styles.number}>
+      <div ref={box} tabIndex={-1}>
         <p>شماره‌ی {name}</p>
         <p className={styles.digits}>
           <bdi dir="ltr">{formatPhone(phone)}</bdi>

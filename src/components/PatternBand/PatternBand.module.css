@@ -5,6 +5,7 @@
   --first: var(--main);
   --other: var(--second);
   --third: var(--accent);
+  --fourth: var(--surface);
   position: relative;
   block-size: calc(152px * var(--scale));
   overflow: clip;
@@ -21,10 +22,11 @@
   transform-origin: left top;
 }
 
-/* Each section has its own arrangement: the same drawing in other colours. */
+/* Each section has its own arrangement: the same drawing in other colours. Red and teal are equally
+   dark, so they only stand for the ground and the ribbon, which never touch; gold and cream lie between. */
 .band[data-section="messages"] .stage {
-  --second: var(--third);
-  --accent: var(--other);
+  --accent: var(--fourth);
+  --surface: var(--third);
 }
 
 .band[data-section="hojreh"] .stage {

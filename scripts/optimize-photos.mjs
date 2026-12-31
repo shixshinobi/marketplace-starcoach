@@ -21,7 +21,7 @@ const CUTS = {
   "walnut-spoon": { x: 0.62, y: 0.5, zoom: 1.2 },
   "wood-bowl": { x: 0.56 },
   "blue-mug": { x: 0.45 },
-  "enamel-vase": { x: 0.58, y: 0.55 },
+  "khatam-sugar-bowl": { x: 0.58, y: 0.55 },
 };
 /** Too wide to cut: these stand whole on their own background. */
 const WHOLE = new Set(["turquoise-dish"]);

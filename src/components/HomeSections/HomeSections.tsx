@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { CraftEdge } from "@/components/CraftEdge/CraftEdge";
 import { ItemGrid } from "@/components/ItemGrid/ItemGrid";
-import { MakerEmblem } from "@/components/MakerEmblem/MakerEmblem";
+import { MakerIntro } from "@/components/MakerIntro/MakerIntro";
 import { Pattern } from "@/components/Pattern/Pattern";
+import { QUESTION } from "@/components/Question/Question";
 import { Rug } from "@/components/Rug/Rug";
 import { listUrl } from "@/lib/browse";
-import { cityName } from "@/lib/cities";
 import { giftUrl } from "@/lib/gifts";
 import type { homeSections } from "@/lib/homeSections";
 import type { Item } from "@/lib/item";
@@ -26,16 +26,7 @@ export function HomeSections({ sections, maker }: HomeSectionsProps) {
         <section className={styles.section} aria-labelledby="week">
           <h2 id="week">استادکار هفته</h2>
           <div className={styles.maker}>
-            <div className={styles.person}>
-              <MakerEmblem craft={sections.ofTheWeek[0].category} />
-              <div className={styles.about}>
-                <h3>
-                  {maker.name}، {cityName(maker.city)}
-                </h3>
-                <p>{maker.tagline}</p>
-                <ButtonLink href={`/hojreh/${maker.id}`}>حجره‌ی {maker.name}</ButtonLink>
-              </div>
-            </div>
+            <MakerIntro maker={maker} heading="h3" />
             <blockquote className={styles.verse}>
               <p>مرد خردمند هنرپیشه را</p>
               <p>عمر دو بایست در این روزگار</p>
@@ -55,7 +46,9 @@ export function HomeSections({ sections, maker }: HomeSectionsProps) {
           <Pattern unit={TERMEH} />
         </div>
         <Section id="gifts" title="چشم‌روشنی" note="برای وقتی که دست خالی نمی‌روید" items={sections.gifts}>
-          <ButtonLink href={giftUrl({ step: "who" })}>پیشکش مناسب را پیدا کن</ButtonLink>
+          <ButtonLink href={giftUrl({ step: "who" })} stays={QUESTION}>
+            پیشکش مناسب را پیدا کن
+          </ButtonLink>
         </Section>
       </div>
       <div className={styles.cloth}>

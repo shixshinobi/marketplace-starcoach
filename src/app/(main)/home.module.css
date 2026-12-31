@@ -24,14 +24,6 @@
   margin-block-end: var(--space-3);
 }
 
-.footer a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--touch);
-  color: var(--main);
-  text-underline-offset: 5px;
-}
-
 /* Only whole tiles. */
 .tiles > div {
   inline-size: round(down, 100%, 56px);

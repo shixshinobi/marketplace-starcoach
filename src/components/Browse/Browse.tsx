@@ -1,11 +1,11 @@
 import { useId } from "react";
 import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
-import { Character } from "@/components/Character/Character";
+import { EmptyChest } from "@/components/EmptyChest/EmptyChest";
 import { ItemGrid } from "@/components/ItemGrid/ItemGrid";
 import { QueryLink } from "@/components/QueryLink/QueryLink";
 import { type Filters, filterItems, listUrl } from "@/lib/browse";
 import { CATEGORY_CHOICES } from "@/lib/categories";
-import { CITIES, type CityId } from "@/lib/cities";
+import { CITIES, type CityId, cityName } from "@/lib/cities";
 import { toPersianDigits } from "@/lib/format";
 import { type Item, newestFirst } from "@/lib/item";
 import styles from "./Browse.module.css";
@@ -15,6 +15,12 @@ type BrowseProps = {
   filters: Filters;
   onCity: (city: CityId | undefined) => void;
 };
+
+/** Names the filters too: another category with as many would otherwise be no news. */
+function sayFound(count: number, { category, city }: Filters) {
+  const label = CATEGORY_CHOICES.find(({ id }) => id === category)?.label;
+  return `${label ? `${label}، ` : ""}${toPersianDigits(count)} ساخته${city ? ` که به ${cityName(city)} می‌رسد` : ""}`;
+}
 
 /** The list of ساخته‌ها with its two filters. */
 export function Browse({ items, filters, onCity }: BrowseProps) {
@@ -53,17 +59,15 @@ export function Browse({ items, filters, onCity }: BrowseProps) {
         </div>
       </div>
 
-      <p role="status">{toPersianDigits(found.length)} ساخته</p>
+      <p role="status">{sayFound(found.length, filters)}</p>
       {found.length > 0 ? (
         <ItemGrid items={found} />
       ) : (
-        <div className={styles.empty}>
-          <Character pose="mahrokh-chest" />
-          <p>چنین ساخته‌ای هنوز به بازارچه نرسیده است.</p>
+        <EmptyChest text="چنین ساخته‌ای هنوز به بازارچه نرسیده است.">
           <ButtonLink href="/items" stays>
             همه‌ی ساخته‌ها
           </ButtonLink>
-        </div>
+        </EmptyChest>
       )}
     </div>
   );

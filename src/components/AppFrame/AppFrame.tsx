@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { type ReactNode, Suspense, useEffect, useEffectEvent } from "react";
 import { BrandMark } from "@/components/BrandMark/BrandMark";
 import { PatternBand } from "@/components/PatternBand/PatternBand";
 import { isMainPage, SECTIONS, sectionOf } from "@/lib/sections";
@@ -48,6 +48,9 @@ export function AppFrame({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
+      <Suspense>
+        <QueryWatcher onChange={() => leave(section)} />
+      </Suspense>
       <PatternBand section={pattern.section} phase={pattern.phase} />
       <span role="status" className="visually-hidden">
         {pattern.phase === "waiting" ? "در حال آوردن صفحه" : ""}
@@ -55,4 +58,15 @@ export function AppFrame({ children }: { children: ReactNode }) {
       <main className={styles.main}>{children}</main>
     </>
   );
+}
+
+/**
+ * A new query on this page, such as an answer, drops a page that was still on its way. We stay
+ * here, and nothing else would report it.
+ */
+function QueryWatcher({ onChange }: { onChange: () => void }) {
+  const query = useSearchParams().toString();
+  const report = useEffectEvent(onChange);
+  useEffect(() => report(), [query]);
+  return null;
 }

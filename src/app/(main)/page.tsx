@@ -1,10 +1,10 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { CraftEdge } from "@/components/CraftEdge/CraftEdge";
 import { GanjehLink } from "@/components/GanjehLink/GanjehLink";
 import { HomeSections } from "@/components/HomeSections/HomeSections";
 import { Question } from "@/components/Question/Question";
 import { QuestionFromAddress } from "@/components/Question/QuestionFromAddress";
+import { TextLink } from "@/components/TextLink/TextLink";
 import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { HOME } from "@/data/home";
 import { ITEMS } from "@/data/items";
@@ -18,7 +18,7 @@ export default function BazaarPage() {
     <div className={styles.home}>
       <div className={styles.top}>
         <WovenTitle>هنر دست، از دل خانه‌های ایران</WovenTitle>
-        <GanjehLink />
+        <GanjehLink items={ITEMS} />
       </div>
       <Suspense fallback={<Question answers={{ step: "start" }} items={ITEMS} isWaiting />}>
         <QuestionFromAddress items={ITEMS} />
@@ -34,7 +34,7 @@ export default function BazaarPage() {
           </div>
         </div>
         <p>سازنده‌ها، بهاها و شماره‌ها نمونه‌اند.</p>
-        <Link href="/photo-credits">عکس‌ها از کیست؟</Link>
+        <TextLink href="/photo-credits">عکس‌ها از کیست؟</TextLink>
       </footer>
     </div>
   );

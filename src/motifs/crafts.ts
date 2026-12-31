@@ -1,15 +1,9 @@
-import { BOTEH, boteh, type Colour, flower, khatam, round, type Shape, star, steppedDiamond } from "./geometry";
+import { boteh, box, type Colour, flower, khatam, mapPoints, nestedBoteh, round, type Shape, star, steppedDiamond } from "./geometry";
 
 /* The edges and fields of the bazaar's crafts. Each is one unit that repeats without a seam, drawn
    so that a part of the site can wear the cloth, wood or clay it is about. */
 
 export type Unit = { width: number; height: number; shapes: Shape[] };
-
-const box = (x: number, y: number, width: number, height: number, colour: Colour): Shape => ({
-  kind: "path",
-  d: `M${round(x)} ${round(y)}L${round(x + width)} ${round(y)}L${round(x + width)} ${round(y + height)}L${round(x)} ${round(y + height)}Z`,
-  colour,
-});
 
 const polygon = (points: readonly (readonly [number, number])[], colour: Colour): Shape => ({
   kind: "path",
@@ -25,17 +19,7 @@ function botehAt(cx: number, cy: number, height: number, colours: readonly Colou
     { size: 0.72, x: 14, y: 26 },
     { size: 0.4, x: 30, y: 56 },
   ];
-  return colours.map((colour, i) => {
-    const { size, x, y } = layers[i];
-    return {
-      kind: "path",
-      colour,
-      d: BOTEH.replace(/(-?\d+) (-?\d+)/g, (_, a, b) => {
-        const px = (Number(a) * size + x - 50) * scale * (leansBack ? -1 : 1);
-        return `${round(cx + px)} ${round(cy + (Number(b) * size + y - 75) * scale)}`;
-      }),
-    };
-  });
+  return nestedBoteh(layers, colours, (x, y) => [cx + x * scale * (leansBack ? -1 : 1), cy + (y - 75) * scale]);
 }
 
 /** خاتم: six-pointed stars set in wood, between two brass lines. */
@@ -148,11 +132,7 @@ function shift(shape: Shape, x: number, y: number, scale: number): Shape {
       ry: round(shape.ry * scale),
     };
   }
-  let isX = false;
-  const d = shape.d.replace(/-?\d+(\.\d+)?/g, (n) => {
-    isX = !isX;
-    return String(round(Number(n) * scale + (isX ? x : y)));
-  });
+  const d = mapPoints(shape.d, (px, py) => [px * scale + x, py * scale + y]);
   if (shape.kind === "line") {
     return { ...shape, d, width: shape.width * scale, dash: shape.dash && shape.dash * scale };
   }

@@ -15,7 +15,7 @@ it("shows everything, the newest first, and says how many", () => {
 
 it("marks the chosen category, and keeps the city in the other choices", () => {
   render(<Browse items={ITEMS} filters={{ category: "pottery", city: "tabriz" }} onCity={() => {}} />);
-  expect(screen.getByRole("status")).toHaveTextContent("۳ ساخته");
+  expect(screen.getByRole("status")).toHaveTextContent("سفال، ۳ ساخته که به تبریز می‌رسد");
   expect(screen.getByRole("link", { name: "سفال" })).toHaveAttribute("aria-current", "true");
   expect(screen.getByRole("link", { name: "بافته‌ها" })).not.toHaveAttribute("aria-current");
   expect(screen.getByRole("link", { name: "بافته‌ها" })).toHaveAttribute(
@@ -42,4 +42,14 @@ it("offers a way out of an empty result that drops both filters", () => {
   );
   expect(screen.getByText(/چنین ساخته‌ای هنوز به بازارچه نرسیده/)).toBeVisible();
   expect(screen.getByRole("link", { name: "همه‌ی ساخته‌ها" })).toHaveAttribute("href", "/items");
+});
+
+it("has news for a screen reader when another category has as many", () => {
+  const show = (category: "jewellery" | "pottery") => (
+    <Browse items={ITEMS} filters={{ category }} onCity={() => {}} />
+  );
+  const { rerender } = render(show("jewellery"));
+  expect(screen.getByRole("status")).toHaveTextContent("زیورآلات، ۳ ساخته");
+  rerender(show("pottery"));
+  expect(screen.getByRole("status")).toHaveTextContent("سفال، ۳ ساخته");
 });

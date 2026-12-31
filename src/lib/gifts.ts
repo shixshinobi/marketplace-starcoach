@@ -25,10 +25,10 @@ export type GiftAnswers =
 
 const PAGE = 3;
 
-/** Three پیشکش‌ها at a time, and whether there are more after them. */
+/** Three پیشکش‌ها at a time, and whether there are more after them. A page past the end starts again at the first. */
 export function findGifts(
   items: readonly Item[],
-  { who, max, page }: { who: RecipientId; max: LimitId; page: number },
+  { who, max, page: asked }: { who: RecipientId; max: LimitId; page: number },
 ) {
   const limit = LIMITS.find(({ id }) => id === max)?.baha;
   const suitable = newestFirst(items).filter(
@@ -36,7 +36,9 @@ export function findGifts(
       item.gift?.suits.includes(who) &&
       (limit === undefined || (item.baha !== undefined && item.baha <= limit)),
   );
+  const page = (asked - 1) * PAGE < suitable.length ? asked : 1;
   return {
+    page,
     shown: suitable.slice((page - 1) * PAGE, page * PAGE),
     hasMore: suitable.length > page * PAGE,
   };

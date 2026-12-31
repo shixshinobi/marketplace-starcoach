@@ -9,6 +9,9 @@ import { findGifts, type GiftAnswers, giftUrl, LIMITS, RECIPIENTS } from "@/lib/
 import type { Item } from "@/lib/item";
 import styles from "./Question.module.css";
 
+/** Leads a link from elsewhere on the page to the question. */
+export const QUESTION = "question";
+
 type QuestionProps = {
   answers: GiftAnswers;
   items: readonly Item[];
@@ -24,7 +27,7 @@ export function Question({ answers, items, isWaiting }: QuestionProps) {
   if (answers.step === "found") return <Gifts answers={answers} items={items} />;
   const { title, choices } = ask(answers);
   return (
-    <MomentArea moment={answers.step} title={title} ornament={<Shamseh />}>
+    <MomentArea id={QUESTION} moment={answers.step} title={title} ornament={<Shamseh />}>
       <div className={styles.withGuide}>
         <span className={isWaiting ? styles.waiting : undefined}>
           <Character pose="golab-ask" size="small" />
@@ -82,10 +85,11 @@ function ask(answers: Exclude<GiftAnswers, { step: "found" }>): {
 type GiftsProps = { answers: Extract<GiftAnswers, { step: "found" }>; items: readonly Item[] };
 
 function Gifts({ answers, items }: GiftsProps) {
-  const { who, max, page } = answers;
-  const { shown, hasMore } = findGifts(items, answers);
+  const { who, max } = answers;
+  const { page, shown, hasMore } = findGifts(items, answers);
   return (
     <MomentArea
+      id={QUESTION}
       moment={`${who} ${max} ${page}`}
       title={`پیشکش برای ${labelOf(RECIPIENTS, who)}، ${max === "any" ? "با هر بهایی" : labelOf(LIMITS, max)}`}
     >

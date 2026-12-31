@@ -6,7 +6,7 @@ import styles from "./Rug.module.css";
 /** Lays its content on a small kilim: a woven edge at both ends, and the fringe of the warp. */
 export function Rug({ children }: { children: ReactNode }) {
   return (
-    <div className={styles.rug}>
+    <div>
       <div className={styles.fringe} />
       <CraftEdge unit={KILIM} height={40} />
       <div className={styles.field}>{children}</div>

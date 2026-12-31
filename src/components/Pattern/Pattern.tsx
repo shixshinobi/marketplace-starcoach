@@ -7,7 +7,7 @@ import styles from "./Pattern.module.css";
 export function Pattern({ unit, scale = 1 }: { unit: Unit; scale?: number }) {
   const id = useId();
   return (
-    <svg className={styles.pattern} aria-hidden="true" data-pattern>
+    <svg className={styles.pattern} aria-hidden="true">
       <defs>
         <pattern
           id={id}

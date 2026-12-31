@@ -10,7 +10,8 @@ function memoryStorage(start?: string) {
 }
 
 it("puts the last saved ساخته first, and takes it out on a second press", () => {
-  const ganjeh = createGanjeh(() => memoryStorage());
+  const storage = memoryStorage();
+  const ganjeh = createGanjeh(() => storage);
   ganjeh.toggle("jug");
   ganjeh.toggle("ring");
   expect(ganjeh.ids()).toEqual(["ring", "jug"]);
@@ -25,7 +26,8 @@ it("is still there when the page is opened again", () => {
 });
 
 it("tells its listeners, until they stop listening", () => {
-  const ganjeh = createGanjeh(() => memoryStorage());
+  const storage = memoryStorage();
+  const ganjeh = createGanjeh(() => storage);
   const listener = vi.fn();
   const stop = ganjeh.subscribe(listener);
   ganjeh.toggle("jug");
@@ -36,7 +38,8 @@ it("tells its listeners, until they stop listening", () => {
 });
 
 it("gives the same list until it changes, as React needs", () => {
-  const ganjeh = createGanjeh(() => memoryStorage('["jug"]'));
+  const storage = memoryStorage('["jug"]');
+  const ganjeh = createGanjeh(() => storage);
   expect(ganjeh.ids()).toBe(ganjeh.ids());
 });
 
@@ -64,4 +67,16 @@ it("follows a change made in another tab", () => {
   window.dispatchEvent(new StorageEvent("storage", { key: "ganjeh" }));
   expect(listener).toHaveBeenCalledOnce();
   expect(ganjeh.ids()).toEqual(["ring"]);
+});
+
+it("never works from an old list, even when nobody was listening while another tab changed it", () => {
+  const storage = memoryStorage();
+  const ganjeh = createGanjeh(() => storage);
+  ganjeh.subscribe(() => {})();
+  expect(ganjeh.ids()).toEqual([]);
+  storage.setItem("ganjeh", '["gaz"]');
+  expect(ganjeh.ids()).toEqual(["gaz"]);
+  storage.setItem("ganjeh", '["gaz","jug"]');
+  ganjeh.toggle("sohan");
+  expect(storage.getItem("ganjeh")).toBe('["sohan","gaz","jug"]');
 });

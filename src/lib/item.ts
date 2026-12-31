@@ -36,3 +36,7 @@ export type CardItem = Pick<Item, "id" | "name" | "baha" | "photo" | "photoSet">
 
 export const newestFirst = (items: readonly Item[]) =>
   [...items].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+
+/** Everything from one سازنده, the newest first. */
+export const worksOf = (makerId: string, items: readonly Item[]) =>
+  newestFirst(items.filter((item) => item.makerId === makerId));

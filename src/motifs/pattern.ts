@@ -1,4 +1,4 @@
-import { BOTEH, type Colour, flower, round, type Shape, star, steppedDiamond } from "./geometry";
+import { box, type Colour, flower, nestedBoteh, type Point, round, type Shape, star, steppedDiamond } from "./geometry";
 
 /* The bazaar's own pattern: a woven kilim ribbon runs through girih stars, and flowers of six botehs
    open from behind it on both sides. The girih follows Hankin's method on a tiling of 12-, 6- and 4-sided shapes. */
@@ -11,8 +11,6 @@ const GIRIH_HEIGHT = 54;
 const KILIM_HEIGHT = 44;
 const HEIGHT = GIRIH_HEIGHT * 2 + KILIM_HEIGHT;
 const EDGE = 2.6;
-
-type Point = readonly [x: number, y: number];
 
 const around = ([x, y]: Point, distance: number, degrees: number): Point => {
   const angle = (degrees * Math.PI) / 180;
@@ -41,15 +39,10 @@ function turnedBoteh([cx, cy]: Point, degrees: number, colours: readonly Colour[
     { size: 1, x: 0, y: 0 },
     { size: 0.5, x: 25, y: 46 },
   ];
-  return nested.map(({ size, x, y }, i) => ({
-    kind: "path",
-    colour: colours[i],
-    d: BOTEH.replace(/(-?\d+) (-?\d+)/g, (_, a, b) => {
-      const px = (Number(a) * size + x - 50) * scale;
-      const py = (Number(b) * size + y - 80) * scale;
-      return `${round(cx + px * cos - py * sin)} ${round(cy + px * sin + py * cos)}`;
-    }),
-  }));
+  return nestedBoteh(nested, colours, (x, y) => {
+    const [px, py] = [x * scale, (y - 80) * scale];
+    return [cx + px * cos - py * sin, cy + px * sin + py * cos];
+  });
 }
 
 function botehFlower(at: Point): Shape[] {
@@ -59,11 +52,8 @@ function botehFlower(at: Point): Shape[] {
   return [...botehs, ...flower(...at, 9, "accent", "second", 6)];
 }
 
-const box = (y: number, height: number, colour: Colour): Shape => ({
-  kind: "path",
-  d: `M0 ${y}L${round(WIDTH)} ${y}L${round(WIDTH)} ${y + height}L0 ${y + height}Z`,
-  colour,
-});
+/** From one side of the unit to the other. */
+const stripe = (y: number, height: number, colour: Colour) => box(0, y, WIDTH, height, colour);
 
 function kilimRibbon(top: number): Shape[] {
   const medallions = [-1, 0, 1, 2, 3, 4].flatMap((i) => {
@@ -78,10 +68,10 @@ function kilimRibbon(top: number): Shape[] {
     }));
   });
   return [
-    box(top, KILIM_HEIGHT, "second"),
+    stripe(top, KILIM_HEIGHT, "second"),
     ...medallions,
-    box(top, 4, "accent"),
-    box(top + KILIM_HEIGHT - 4, 4, "accent"),
+    stripe(top, 4, "accent"),
+    stripe(top + KILIM_HEIGHT - 4, 4, "accent"),
   ];
 }
 
@@ -98,7 +88,7 @@ const starShapes = (at: Point) => [girihStar(at, 6, 30, "second")];
 
 /** What lies between the stars and flowers. */
 const ground: Shape[] = [
-  box(0, HEIGHT, "main"),
+  stripe(0, HEIGHT, "main"),
   ...SIDES.flatMap(({ heart, out }) =>
     [0, WIDTH].flatMap((x) => {
       const at: Point = [x, heart];

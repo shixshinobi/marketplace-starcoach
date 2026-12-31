@@ -84,14 +84,33 @@ const LEAVES = [
   [53, 104, -48],
 ] as const;
 
+export type Point = readonly [x: number, y: number];
+
+/** Moves every point of a path. The path has to give each point as two numbers with a space between them. */
+export const mapPoints = (d: string, move: (x: number, y: number) => Point) =>
+  d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => move(Number(x), Number(y)).map(round).join(" "));
+
+/** One boteh inside another, from the outside in. `move` gets points of the 100 by 150 box, from its middle and its top. */
+export const nestedBoteh = (
+  layers: readonly { size: number; x: number; y: number }[],
+  colours: readonly Colour[],
+  move: (x: number, y: number) => Point,
+): Shape[] =>
+  colours.map((colour, i) => {
+    const { size, x, y } = layers[i];
+    return { kind: "path", colour, d: mapPoints(BOTEH, (px, py) => move(px * size + x - 50, py * size + y)) };
+  });
+
+export const box = (x: number, y: number, width: number, height: number, colour: Colour): Shape => ({
+  kind: "path",
+  d: `M${round(x)} ${round(y)}L${round(x + width)} ${round(y)}L${round(x + width)} ${round(y + height)}L${round(x)} ${round(y + height)}Z`,
+  colour,
+});
+
 type Placement = { scale: number; x: number; y: number };
 
 function place(d: string, { scale, x, y }: Placement): string {
-  let isX = false;
-  return d.replace(/-?\d+(\.\d+)?/g, (n) => {
-    isX = !isX;
-    return String(round(Number(n) * scale + (isX ? x : y)));
-  });
+  return mapPoints(d, (px, py) => [px * scale + x, py * scale + y]);
 }
 
 const inside = (outer: Placement, inner: Placement): Placement => ({

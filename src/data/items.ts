@@ -308,7 +308,7 @@ const SAMPLES: SampleItem[] = [
     },
   },
   {
-    id: "enamel-vase",
+    id: "khatam-sugar-bowl",
     name: "شکردان نقش خاتم",
     baha: 1450,
     readiness: "ready",
@@ -320,7 +320,7 @@ const SAMPLES: SampleItem[] = [
     publishedAt: "2026-12-06",
     gift: {
       suits: ["mother", "colleague"],
-      why: "جلوه‌ی مهمان‌خانه می‌شود و از هنر اصفهان نشان دارد.",
+      why: "جلوه‌ی مهمان‌خانه می‌شود و نشانی از اصفهان دارد.",
     },
   },
   {

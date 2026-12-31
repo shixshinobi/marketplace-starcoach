@@ -22,7 +22,7 @@ export function MakerTrust({ maker: { score, hasSeal } }: { maker: Maker }) {
       {hasSeal && (
         <li className={styles.sign}>
           <strong>مُهر بازارچه</strong>
-          <span>بازارچه هویت و کارگاه این سازنده را بررسی کرده است.</span>
+          <span>بازارچه هویت سازنده و کارگاه یا آشپزخانه‌ی او را بررسی کرده است.</span>
         </li>
       )}
     </ul>

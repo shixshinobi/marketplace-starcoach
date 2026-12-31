@@ -6,18 +6,24 @@ import { QueryLink } from "@/components/QueryLink/QueryLink";
 type ButtonLinkProps = {
   href: string;
   variant?: "main" | "quiet" | "link";
-  /** It stays on this page and only changes its query. */
-  stays?: boolean;
+  /** It stays on this page and only changes its query; an id names the part to go to. */
+  stays?: boolean | string;
   children: ReactNode;
 };
 
 /** Goes somewhere, but looks like a button. */
 export function ButtonLink({ href, variant = "quiet", stays, children }: ButtonLinkProps) {
   const className = `${styles.button} ${styles[variant]}`;
-  const Tag = stays ? QueryLink : Link;
+  if (!stays) {
+    return (
+      <Link href={href} className={className}>
+        {children}
+      </Link>
+    );
+  }
   return (
-    <Tag href={href} className={className}>
+    <QueryLink href={href} className={className} part={stays === true ? undefined : stays}>
       {children}
-    </Tag>
+    </QueryLink>
   );
 }

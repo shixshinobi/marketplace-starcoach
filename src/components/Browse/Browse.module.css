@@ -49,10 +49,3 @@
   border-radius: var(--radius);
   background: var(--surface);
 }
-
-.empty {
-  display: grid;
-  justify-items: center;
-  gap: var(--space-4);
-  text-align: center;
-}

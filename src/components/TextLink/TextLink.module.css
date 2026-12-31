@@ -1,0 +1,9 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: var(--touch);
+  min-block-size: var(--touch);
+  color: var(--main);
+  overflow-wrap: anywhere;
+  text-underline-offset: 5px;
+}
