@@ -9,7 +9,6 @@ import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { HOME } from "@/data/home";
 import { ITEMS } from "@/data/items";
 import { findMaker } from "@/data/makers";
-import { homeSections } from "@/lib/homeSections";
 import { TILES } from "@/motifs/crafts";
 import styles from "./home.module.css";
 
@@ -23,10 +22,7 @@ export default function BazaarPage() {
       <Suspense fallback={<Question answers={{ step: "start" }} items={ITEMS} isWaiting />}>
         <QuestionFromAddress items={ITEMS} />
       </Suspense>
-      <HomeSections
-        sections={homeSections(ITEMS, HOME)}
-        maker={findMaker(HOME.makerOfTheWeek)!}
-      />
+      <HomeSections items={ITEMS} picks={HOME} maker={findMaker(HOME.makerOfTheWeek)!} />
       <footer className={styles.footer}>
         <div className={styles.tiles}>
           <div>

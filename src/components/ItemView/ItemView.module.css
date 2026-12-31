@@ -20,6 +20,12 @@
   font-weight: 700;
 }
 
+/* As the سازنده wrote it, with its line breaks. */
+.description {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
 .row {
   display: flex;
   flex-wrap: wrap;

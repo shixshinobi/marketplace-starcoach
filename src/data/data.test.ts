@@ -29,7 +29,7 @@ describe.each(ITEMS.map((item) => [item.id, item] as const))("%s", (_id, item) =
     expect(item.photo).toBe(`/photos/${item.id}-480.webp`);
   });
   it("says what a خریدار needs to know", () => {
-    expect(item.description.length).toBeGreaterThan(40);
+    expect(item.description?.length).toBeGreaterThan(40);
     if (item.category === "food") {
       expect(item.food?.ingredients).toBeTruthy();
       expect(item.food?.keepsFor).toBeTruthy();

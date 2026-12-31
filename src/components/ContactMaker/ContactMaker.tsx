@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { formatPhone } from "@/lib/format";
+import { isSamplePhone } from "@/lib/itemForm";
 import styles from "./ContactMaker.module.css";
 
 /** Shows the phone number of a سازنده once the خریدار asks for it. */
@@ -44,7 +45,9 @@ export function ContactMaker({ name, phone }: { name: string; phone: string }) {
         </Button>
       </div>
       <p role="status">{news}</p>
-      <p className={styles.note}>این شماره نمونه است و کسی پشت خط نیست.</p>
+      {isSamplePhone(phone) && (
+        <p className={styles.note}>این شماره نمونه است و کسی پشت خط نیست.</p>
+      )}
     </div>
   );
 }

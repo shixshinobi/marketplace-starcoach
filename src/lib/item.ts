@@ -20,7 +20,7 @@ export type Item = {
   /** Where its سازنده lives. */
   city: CityId;
   category: CategoryId;
-  description: string;
+  description?: string;
   /** محدوده‌ی ارسال: all of Iran, or only the سازنده's own city. */
   shipping: "iran" | "city";
   /** When it came to the ویترین, as YYYY-MM-DD. */

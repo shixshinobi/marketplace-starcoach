@@ -50,3 +50,8 @@ it("leaves the other works out when there are none", () => {
   show(sampleItem());
   expect(screen.queryByRole("region", { name: /ساخته‌های دیگر/ })).not.toBeInTheDocument();
 });
+
+it("leaves no gap where a description is missing", () => {
+  const { container } = show(sampleItem({ description: undefined }));
+  expect([...container.querySelectorAll("p")].filter((p) => !p.textContent)).toEqual([]);
+});

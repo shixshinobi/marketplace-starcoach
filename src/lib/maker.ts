@@ -12,8 +12,9 @@ export type Maker = {
   /** Its pattern stands where their picture would be. */
   craft: Craft;
   /** One sentence, for places with little room. */
-  tagline: string;
-  story: string;
+  tagline?: string;
+  /** Missing until they write one. */
+  story?: string;
   phone: string;
   /** Out of 5. Missing means تازه‌وارد. */
   score?: number;

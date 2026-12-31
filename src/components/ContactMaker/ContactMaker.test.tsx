@@ -44,3 +44,11 @@ it("says when the browser does not allow copying, and keeps the number", async (
   expect(await screen.findByText(/رونوشت نشد/)).toHaveAttribute("role", "status");
   expect(screen.getByText("۰۹۰۰ ۰۰۰ ۰۰۱")).toBeVisible();
 });
+
+it("does not call a number that a سازنده wrote a sample", async () => {
+  const user = userEvent.setup();
+  render(<ContactMaker name="نسرین" phone="09123456789" />);
+  await user.click(screen.getByRole("button", { name: "تماس با سازنده" }));
+  expect(screen.getByText("۰۹۱۲ ۳۴۵ ۶۷۸۹")).toBeVisible();
+  expect(screen.queryByText(/نمونه/)).not.toBeInTheDocument();
+});

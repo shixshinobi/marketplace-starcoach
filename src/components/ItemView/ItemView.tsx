@@ -37,7 +37,7 @@ export function ItemView({ item, maker, items }: ItemViewProps) {
               <span>{toPersianDigits(item.makingDays)} روزه آماده می‌شود</span>
             )}
           </div>
-          <p>{item.description}</p>
+          {item.description && <p className={styles.description}>{item.description}</p>}
           <dl className={styles.facts}>
             <dt>ارسال</dt>
             <dd>

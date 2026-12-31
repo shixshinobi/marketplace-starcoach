@@ -3,12 +3,11 @@ import { beforeEach, expect, it } from "vitest";
 import { HOME } from "@/data/home";
 import { ITEMS } from "@/data/items";
 import { findMaker } from "@/data/makers";
-import { homeSections } from "@/lib/homeSections";
 import { HomeSections } from "./HomeSections";
 
 beforeEach(() => {
   const maker = findMaker(HOME.makerOfTheWeek)!;
-  render(<HomeSections sections={homeSections(ITEMS, HOME)} maker={maker} />);
+  render(<HomeSections items={ITEMS} picks={HOME} maker={maker} />);
 });
 const section = (name: string) => within(screen.getByRole("region", { name }));
 
