@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سه قاب هنری برای عکس ساخته‌ها</title>
+<meta name="claude:search" content="صفحه‌ی مقایسه‌ی سه قاب عکس با نقش سنتی ایرانی: تذهیب با شرفه، خاتم‌کاری و کتیبه‌ی مرقع. هر قاب روی یک عکس بزرگ و چهار کارت کوچک دیده می‌شود. A comparison page of three Persian ornamental photo frames: illumination, khatam inlay and album cartouche.">
+<style>
+@font-face { font-family: Vazirmatn; src: url(../fonts/Vazirmatn-Regular.ttf); font-weight: 400; }
+@font-face { font-family: Vazirmatn; src: url(../fonts/Vazirmatn-Bold.ttf); font-weight: 700; }
+* { box-sizing: border-box; margin: 0; }
+body { background: #eff8f8; color: #0a2b30; font: 17px/1.9 Vazirmatn, sans-serif; padding: 40px 16px 72px; }
+main { max-inline-size: 1080px; margin-inline: auto; }
+h1 { font-size: 30px; line-height: 1.5; }
+.intro { max-inline-size: 60ch; margin-block: 8px 56px; }
+section { padding-block: 40px; border-block-start: 1px solid #0a2b3033; }
+h2 { font-size: 24px; }
+section > p { max-inline-size: 62ch; margin-block: 4px 28px; }
+.show { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 16px; }
+.name { font-weight: 700; line-height: 1.6; margin-block-start: 8px; }
+.wrap { container-type: inline-size; }
+.frame { border-style: solid; border-color: transparent; border-image-repeat: round; }
+.frame img { display: block; inline-size: 100%; aspect-ratio: 1 / 1.12; object-fit: cover; }
+.tazhib .frame { --w: clamp(8px, 12cqi, 58px); border-width: var(--w); border-image: url(tazhib.svg) 48 / var(--w) / 0 round; }
+.khatam .frame { --w: clamp(8px, 9.5cqi, 44px); background: #0a2b30; border-width: var(--w); border-image: url(khatam.svg) 40 / var(--w) / 0 round; }
+.khatam .cards .frame { border-image-source: url(khatam-s.svg); }
+.katibe .frame { --w: clamp(8px, 10.5cqi, 50px); background: #fdfcf7; border-width: var(--w); border-image: url(katibe.svg) 46 / var(--w) / 0 round; }
+.credit { font-size: 15px; padding-block-start: 32px; border-block-start: 1px solid #0a2b3033; }
+@media (max-width: 720px) { .show { grid-template-columns: 1fr; } h1 { font-size: 25px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>سه قاب هنری برای عکس ساخته‌ها</h1>
+<p class="intro">هر قاب از یک هنر واقعی ایرانی گرفته شده و با رنگ‌های بازارچه کشیده شده است. عکس بزرگ، صفحه‌ی ساخته را نشان می‌دهد و چهار عکس کوچک، اندازه‌ی کارت‌ها در گوشی را.</p>
+<div id="all"></div>
+<p class="credit">عکس‌ها مجوز آزاد دارند. نام عکاس‌ها و مجوز هر عکس در صفحه‌ی «عکس‌ها از کیست؟» بازارچه آمده است.</p>
+</main>
+<script>
+const FRAMES = [
+  ["tazhib", "یک: تذهیب با شرفه", "حاشیه‌ی صفحه‌های نفیس خطی: پیچک طلایی اسلیمی با گل‌های ختایی روی زمینه‌ی فیروزه‌ای تیره. گوشه‌ها شمسه دارند و خط‌های ریز بیرون قاب، شرفه، آن را سبک می‌کنند. پیشنهاد من همین است.", "blue-mug"],
+  ["khatam", "دو: خاتم‌کاری", "ستاره‌های شش‌پر از مثلث‌های ریز، مثل عاج و برنج و چوب در خاتم شیراز، میان دو ردیف زنجیره. از همه هندسی‌تر و به صنایع دستی نزدیک‌تر است.", "khatam-sugar-bowl"],
+  ["katibe", "سه: کتیبه‌ی مرقع", "حاشیه‌ی قطعه‌های خوشنویسی: کتیبه‌های کشیده روی زمینه‌ی قرمز و یک حاشیه‌ی کرم خالی دور عکس. از همه گرم‌تر است و عکس در آن بیشترین جای نفس کشیدن را دارد.", "filigree-pendant"],
+];
+const CARDS = [["sohan", "سوهان پسته‌ای"], ["brass-earrings", "گوشواره‌ی برنجی"], ["blue-termeh", "ترمه‌ی آبی"], ["glazed-jug", "تنگ لعابی"]];
+const framed = (photo) => `<div class="wrap"><div class="frame"><img src="../../../public/photos/${photo}-480.webp" alt=""></div></div>`;
+document.getElementById("all").innerHTML = FRAMES.map(([id, title, text, photo]) => `
+  <section class="${id}"><h2>${title}</h2><p>${text}</p>
+    <div class="show">${framed(photo)}<div class="cards">${CARDS.map(([p, n]) => `<div>${framed(p)}<p class="name">${n}</p></div>`).join("")}</div></div>
+  </section>`).join("");
+</script>
+</body>
+</html>
