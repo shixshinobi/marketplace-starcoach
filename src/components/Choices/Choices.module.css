@@ -5,13 +5,18 @@
 }
 
 .choice {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
   min-block-size: 56px;
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-1) var(--space-3);
   border: 1.5px solid var(--main);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--main);
   font-weight: 700;
+  line-height: 1.6;
   cursor: pointer;
   transition: transform var(--press) var(--ease-out);
 }

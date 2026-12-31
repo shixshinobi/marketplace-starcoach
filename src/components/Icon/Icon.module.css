@@ -1,0 +1,64 @@
+.icon {
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.normal {
+  inline-size: 26px;
+  block-size: 26px;
+}
+
+.small {
+  inline-size: 20px;
+  block-size: 20px;
+  stroke-width: 2.2;
+}
+
+.warm {
+  fill: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Covers what stands behind it. */
+.plain {
+  fill: var(--surface);
+}
+
+.tick {
+  stroke-width: 3.4;
+  stroke-dasharray: 1;
+  animation: draw 260ms var(--ease-out);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.rings {
+  animation: ring 520ms var(--ease-in-out);
+}
+
+@keyframes ring {
+  20%,
+  60% {
+    transform: rotate(-14deg);
+  }
+
+  40%,
+  80% {
+    transform: rotate(14deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick,
+  .rings {
+    animation: none;
+  }
+}

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import { type ReactNode, Suspense, useEffect, useEffectEvent } from "react";
+import { type ReactNode, Suspense, useEffect, useEffectEvent, useRef } from "react";
 import { BrandMark } from "@/components/BrandMark/BrandMark";
+import { Icon } from "@/components/Icon/Icon";
 import { PatternBand } from "@/components/PatternBand/PatternBand";
 import { isMainPage, SECTIONS, sectionOf } from "@/lib/sections";
 import { usePatternMotion } from "@/motion/usePatternMotion";
@@ -42,6 +43,7 @@ export function AppFrame({ children }: { children: ReactNode }) {
                 aria-current={id === section ? "page" : undefined}
                 onNavigate={() => leave(id)}
               >
+                <Icon name={id} />
                 {label}
               </Link>
             ))}
@@ -67,6 +69,12 @@ export function AppFrame({ children }: { children: ReactNode }) {
 function QueryWatcher({ onChange }: { onChange: () => void }) {
   const query = useSearchParams().toString();
   const report = useEffectEvent(onChange);
-  useEffect(() => report(), [query]);
+  // It may only start after the first press; what it starts with is no answer.
+  const known = useRef(query);
+  useEffect(() => {
+    if (known.current === query) return;
+    known.current = query;
+    report();
+  }, [query]);
   return null;
 }

@@ -64,7 +64,7 @@ function ask(props: ItemFormProps): [title: string, content: ReactNode] {
         "در کدام دسته است؟",
         <Choices
           key={step}
-          options={CATEGORIES}
+          options={CATEGORIES.map((each) => ({ ...each, icon: each.id }))}
           chosen={answers.category}
           onChoose={(category) => onAnswer({ category })}
         />,

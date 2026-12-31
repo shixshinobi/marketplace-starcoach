@@ -6,5 +6,11 @@ import { CATEGORIES, type CategoryId } from "@/lib/categories";
 
 export function ChoicesDemo() {
   const [chosen, setChosen] = useState<CategoryId>("pottery");
-  return <Choices options={CATEGORIES} chosen={chosen} onChoose={setChosen} />;
+  return (
+    <Choices
+      options={CATEGORIES.map((each) => ({ ...each, icon: each.id }))}
+      chosen={chosen}
+      onChoose={setChosen}
+    />
+  );
 }

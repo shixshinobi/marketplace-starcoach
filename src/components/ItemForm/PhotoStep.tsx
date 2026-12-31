@@ -2,6 +2,7 @@
 
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
+import { Icon } from "@/components/Icon/Icon";
 import { LeafPhoto } from "@/components/LeafPhoto/LeafPhoto";
 import { SAMPLE_PHOTOS } from "@/data/samplePhotos";
 import type { Answers } from "@/lib/itemForm";
@@ -47,6 +48,7 @@ export function PhotoStep({ answers: { photo, photoSet }, onAnswer }: PhotoStepP
       )}
       <div>
         <label className={styles.file}>
+          <Icon name="camera" />
           {photo ? "عکس دیگری از عکس‌های خودتان" : "عکس خودتان را انتخاب کنید"}
           <input type="file" accept="image/*" onChange={take} disabled={state === "opening"} />
         </label>

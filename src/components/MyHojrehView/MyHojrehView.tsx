@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { GuideMessage } from "@/components/GuideMessage/GuideMessage";
+import { Icon } from "@/components/Icon/Icon";
 import { ItemGrid } from "@/components/ItemGrid/ItemGrid";
 import { LeafPhoto } from "@/components/LeafPhoto/LeafPhoto";
 import { Opening } from "@/components/Opening/Opening";
@@ -69,6 +70,7 @@ export function MyHojrehView() {
                     variant="link"
                     onClick={() => myHojreh.update((record) => startEdit(record, id))}
                   >
+                    <Icon name="edit" size="small" />
                     ویرایش <span className="visually-hidden">{name}</span>
                   </ButtonLink>
                   <RemoveButton
@@ -167,6 +169,7 @@ function RemoveButton({ name, onRemove }: { name: string; onRemove: () => void }
   return (
     <div ref={box}>
       <Button variant="link" onClick={() => setState("asking")}>
+        <Icon name="remove" size="small" />
         برداشتن <span className="visually-hidden">{name} از ویترین</span>
       </Button>
     </div>

@@ -1,7 +1,8 @@
+import { Icon, type IconName } from "@/components/Icon/Icon";
 import styles from "./Choices.module.css";
 
 type ChoicesProps<Id extends string> = {
-  options: readonly { id: Id; label: string }[];
+  options: readonly { id: Id; label: string; icon?: IconName }[];
   /** What was chosen before. */
   chosen?: Id;
   onChoose: (id: Id) => void;
@@ -11,7 +12,7 @@ type ChoicesProps<Id extends string> = {
 export function Choices<Id extends string>({ options, chosen, onChoose }: ChoicesProps<Id>) {
   return (
     <div className={styles.choices}>
-      {options.map(({ id, label }) => (
+      {options.map(({ id, label, icon }) => (
         <button
           key={id}
           type="button"
@@ -19,6 +20,7 @@ export function Choices<Id extends string>({ options, chosen, onChoose }: Choice
           aria-pressed={id === chosen}
           onClick={() => onChoose(id)}
         >
+          {icon && <Icon name={icon} />}
           {label}
         </button>
       ))}

@@ -136,6 +136,22 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
   });
 }
 
+test("the phone rings once when its number comes, and the menu says only its words", async ({ page }) => {
+  await page.goto("/items/sohan");
+  await expect(menu(page).getByRole("link")).toHaveText(["بازارچه", "پیام‌ها", "حجره‌ی من"]);
+  await expect(menu(page).getByRole("link", { name: "پیام‌ها", exact: true })).toBeVisible();
+  const runs = () =>
+    page.locator("main p [data-icon=phone]").evaluate((el) =>
+      el.getAnimations().map((a) => a.effect!.getTiming().iterations),
+    );
+  await page.getByRole("button", { name: "تماس با سازنده" }).click();
+  expect(await runs()).toEqual([1]);
+  await page.reload();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "تماس با سازنده" }).click();
+  expect(await runs()).toEqual([]);
+});
+
 test("a ساخته leads to the hojreh of its سازنده", async ({ page }) => {
   await page.goto("/items/blue-mug");
   await page.getByRole("link", { name: "حجره‌ی یوسف" }).click();

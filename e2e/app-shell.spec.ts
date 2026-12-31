@@ -41,6 +41,7 @@ test("an address that does not exist is answered in the bazaar's own voice", asy
 test("on a phone the menu stays at the bottom and hides nothing", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 640 });
   await page.goto("/my-hojreh");
+  await expect(page.getByRole("main").getByRole("link")).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
   const bar = (await menu(page).boundingBox())!;
   expect(Math.round(bar.y + bar.height)).toBe(640);

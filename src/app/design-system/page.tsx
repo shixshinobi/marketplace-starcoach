@@ -9,6 +9,7 @@ import { EmptyChest } from "@/components/EmptyChest/EmptyChest";
 import { Field } from "@/components/Field/Field";
 import { SelectField } from "@/components/Field/SelectField";
 import { TextArea } from "@/components/Field/TextArea";
+import { Icon, type IconName } from "@/components/Icon/Icon";
 import { ItemCard } from "@/components/ItemCard/ItemCard";
 import { MakerEmblem } from "@/components/MakerEmblem/MakerEmblem";
 import { MakerIntro } from "@/components/MakerIntro/MakerIntro";
@@ -21,6 +22,7 @@ import { StepCount } from "@/components/StepCount/StepCount";
 import { TextLink } from "@/components/TextLink/TextLink";
 import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { MAKERS } from "@/data/makers";
+import { CATEGORIES } from "@/lib/categories";
 import { formatBaha } from "@/lib/format";
 import type { CardItem } from "@/lib/item";
 import { CRAFTS as MAKER_CRAFTS } from "@/lib/maker";
@@ -77,6 +79,19 @@ const TRUST = [
   MAKERS.find(({ score, hasSeal }) => score && hasSeal)!,
   MAKERS.find(({ score, hasSeal }) => score && !hasSeal)!,
   MAKERS.find(({ score }) => score === undefined)!,
+];
+
+const ICONS: [IconName, string][] = [
+  ["bazaar", "بازارچه"],
+  ["messages", "پیام‌ها"],
+  ["hojreh", "حجره"],
+  ["phone", "تماس"],
+  ["copy", "رونوشت"],
+  ["done", "انجام شد"],
+  ["camera", "عکس"],
+  ["edit", "ویرایش"],
+  ["remove", "برداشتن"],
+  ...CATEGORIES.map(({ id, label }): [IconName, string] => [id, label]),
 ];
 
 const POSES: [Pose, string][] = [
@@ -200,6 +215,19 @@ export default function DesignSystemPage() {
           <Button busy>بفرست</Button>
           <Button disabled>بفرست</Button>
         </div>
+      </section>
+
+      <section className={styles.section}>
+        <h2>آیکون‌ها</h2>
+        <ul className={styles.swatches}>
+          {ICONS.map(([icon, name]) => (
+            <li key={icon}>
+              <Icon name={icon} />
+              <br />
+              {name}
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className={styles.section}>

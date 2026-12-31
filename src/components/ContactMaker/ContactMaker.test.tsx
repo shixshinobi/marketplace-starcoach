@@ -32,9 +32,12 @@ it("calls the number", async () => {
 
 it("copies the number and says so", async () => {
   const user = await open();
-  await user.click(screen.getByRole("button", { name: "رونوشت شماره" }));
+  const copy = screen.getByRole("button", { name: "رونوشت شماره" });
+  expect(copy.querySelector("[data-icon]")).toHaveAttribute("data-icon", "copy");
+  await user.click(copy);
   expect(await navigator.clipboard.readText()).toBe("0900000001");
   expect(await screen.findByText(/رونوشت شد/)).toHaveAttribute("role", "status");
+  expect(copy.querySelector("[data-icon]")).toHaveAttribute("data-icon", "done");
 });
 
 it("says when the browser does not allow copying, and keeps the number", async () => {
@@ -42,6 +45,7 @@ it("says when the browser does not allow copying, and keeps the number", async (
   vi.spyOn(navigator.clipboard, "writeText").mockRejectedValueOnce(new DOMException("denied"));
   await user.click(screen.getByRole("button", { name: "رونوشت شماره" }));
   expect(await screen.findByText(/رونوشت نشد/)).toHaveAttribute("role", "status");
+  expect(document.querySelector("[data-icon=done]")).toBeNull();
   expect(screen.getByText("۰۹۰۰ ۰۰۰ ۰۰۱")).toBeVisible();
 });
 

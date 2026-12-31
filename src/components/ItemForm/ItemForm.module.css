@@ -59,6 +59,8 @@
   position: relative;
   display: grid;
   place-items: center;
+  align-content: center;
+  gap: var(--space-1);
   min-block-size: 96px;
   padding: var(--space-3);
   border: 2px dashed var(--main);
