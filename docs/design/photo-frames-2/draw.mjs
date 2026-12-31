@@ -138,5 +138,20 @@ function katibeFrame() {
     return g;};
   return frame({c,len,band,corner,defs:`<clipPath id="k"><path d="M0 0H${c+3}V${c}H${c}V${c+3}H0Z"/></clipPath>`});
 }
-const all={ khatam:[khatamFrame(3,[[[C.second]],[[C.main],C.accent],[[C.ink,C.main,C.ink],C.surface]]),40], "khatam-s":[khatamFrame(2,[[[C.second]],[[C.main],C.surface]]),40], tazhib:[tazhibFrame(),48], katibe:[katibeFrame(),46] };
+/* ---------- کوچک: for pictures of about 60 to 130 pixels, where only a few large shapes can be read ---------- */
+function smallFrame(ground, corner8, mat) {
+  const c=20,len=48,y0=mat?3.6:4.4,h=mat?9:11,m=y0+h/2;
+  const lines=(x0,x1)=>R(x0,0,x1-x0,c,mat?C.surface:C.ink)+R(x0,0,x1-x0,1,C.ink)+R(x0,1,x1-x0,y0-1.6,C.accent)+R(x0,y0-.6,x1-x0,h+1.2,C.ink)+R(x0,y0,x1-x0,h,ground)
+    +R(x0,y0+h+.6,x1-x0,2,C.accent)+(mat?R(x0,c-1.2,x1-x0,1.2,C.accent):R(x0,c-1.6,x1-x0,1.6,C.second));
+  const four=(x,k,f,heart)=>[[1,0],[-1,0],[0,1],[0,-1]].map(([a,b])=>O(x+a*2*k,m+b*2*k,1.75*k,f)).join("")+O(x,m,1.2*k,heart);
+  const band=(c)=>{let g=lines(c-2,c+len+2);
+    for(let i=0;i<=4;i++) g+= i%2 ? four(c+i*12,1.05,C.surface,C.second) : four(c+i*12,1.05,mat?C.accent:C.second,mat?C.main:C.accent);
+    for(let i=0;i<4;i++) g+=P(`M${c+6+i*12} ${m-2.6}L${c+7.7+i*12} ${m}L${c+6+i*12} ${m+2.6}L${c+4.3+i*12} ${m}Z`,C.accent);
+    return g;};
+  const corner=(c)=>{const tri=`<g clip-path="url(#t)">${lines(0,c+2)}</g>`;const z=y0-.6,w=h+1.2;
+    const st=(a,b)=>pts(Array.from({length:16},(_,i)=>{const an=i*Math.PI/8+Math.PI/8,k=i%2?b:a;return[m+k*Math.sin(an),m-k*Math.cos(an)]}));
+    return tri+`<g transform="matrix(0 1 1 0 0 0)">${tri}</g>`+R(z,z,w,w,C.ink)+R(y0,y0,h,h,corner8)+P(st(h*.48,h*.36),C.accent)+P(st(h*.3,h*.2),C.surface)+O(m,m,1,C.second);};
+  return frame({c,len,band,corner,defs:`<clipPath id="t"><path d="M0 0L22 22V0Z"/></clipPath>`});
+}
+const all={ khatam:[khatamFrame(3,[[[C.second]],[[C.main],C.accent],[[C.ink,C.main,C.ink],C.surface]]),40], "khatam-s":[khatamFrame(2,[[[C.second]],[[C.main],C.surface]]),40], tazhib:[tazhibFrame(),48], katibe:[katibeFrame(),46], "tazhib-s":[smallFrame(C.deep,C.second,false),20], "katibe-s":[smallFrame(C.second,C.main,true),20] };
 for (const [n,[svg,c]] of Object.entries(all)) { fs.writeFileSync(`${out}/${n}.svg`,svg); console.log(n,c,svg.length); }

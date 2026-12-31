@@ -22,7 +22,12 @@ export const viewport: Viewport = { themeColor: "#0f6f7b", viewportFit: "cover" 
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="fa" dir="rtl" className={vazirmatn.className}>
+    <html
+      lang="fa"
+      dir="rtl"
+      className={vazirmatn.className}
+      data-photo-frame={process.env.PHOTO_FRAME ?? "tazhib"}
+    >
       <body>{children}</body>
     </html>
   );

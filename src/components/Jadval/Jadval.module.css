@@ -1,25 +1,43 @@
-/* The lines get finer where the frame is small, so its own width decides. */
+/* Two frames to choose from; `data-photo-frame` on the page says which. The drawings come from
+   docs/design/photo-frames-2/draw.mjs. The frame gets finer where it is small. */
 .frame {
+  position: relative;
   display: block;
   container-type: inline-size;
   inline-size: 100%;
 }
 
+/* A ground under the frame, so that no hairline shows where two pieces of it meet. */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: var(--ground-inset);
+  background: var(--ground);
+}
+
 .margin {
   position: relative;
   display: block;
-  padding: 9px;
-  border: 1.5px solid var(--main);
-  background: var(--surface);
+  border: var(--w) solid transparent;
+  border-image: var(--drawing) var(--slice) / var(--w) / 0 round;
 }
 
-.margin::before {
-  content: "";
-  position: absolute;
-  inset: 3.5px;
-  border: 2.5px solid var(--accent);
-  outline: 1px solid var(--second);
-  outline-offset: 1px;
+:global([data-photo-frame="tazhib"]) .margin,
+:global([data-photo-frame="tazhib"]) .frame::before {
+  --w: clamp(14px, 12cqi, 56px);
+  --slice: 48;
+  --drawing: url(/frames/tazhib.svg);
+  --ground: #0b525c;
+  --ground-inset: calc(var(--w) * 0.3);
+}
+
+:global([data-photo-frame="katibe"]) .margin,
+:global([data-photo-frame="katibe"]) .frame::before {
+  --w: clamp(14px, 11cqi, 52px);
+  --slice: 46;
+  --drawing: url(/frames/katibe.svg);
+  --ground: var(--second);
+  --ground-inset: 1px;
 }
 
 /* A photo of another shape stands whole on the ground, as a painting on its page.
@@ -40,14 +58,18 @@
 }
 
 @container (max-width: 130px) {
-  .margin {
-    padding: 5px;
-    border-width: 1px;
+  :global([data-photo-frame="tazhib"]) .margin,
+  :global([data-photo-frame="katibe"]) .margin {
+    --w: clamp(8px, 11cqi, 13px);
+    --slice: 20;
+    --drawing: url(/frames/tazhib-s.svg);
   }
 
-  .margin::before {
-    inset: 1.5px;
-    border-width: 1.5px;
-    outline: none;
+  :global([data-photo-frame="katibe"]) .margin {
+    --drawing: url(/frames/katibe-s.svg);
+  }
+
+  :global([data-photo-frame]) .frame::before {
+    --ground-inset: 1px;
   }
 }
