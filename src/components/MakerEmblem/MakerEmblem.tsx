@@ -1,4 +1,4 @@
-import { Jadval } from "@/components/Jadval/Jadval";
+import { Frame } from "@/components/Frame/Frame";
 import { Pattern } from "@/components/Pattern/Pattern";
 import type { Craft } from "@/lib/maker";
 import { GHALAMKAR, KHATAM, KILIM, TERMEH, TILES, type Unit } from "@/motifs/crafts";
@@ -18,9 +18,9 @@ const CLOTH: Record<Craft, { unit: Unit; scale: number }> = {
 export function MakerEmblem({ craft }: { craft: Craft }) {
   return (
     <span className={styles.emblem} data-craft={craft} aria-hidden="true">
-      <Jadval>
+      <Frame>
         <Pattern {...CLOTH[craft]} />
-      </Jadval>
+      </Frame>
     </span>
   );
 }

@@ -19,7 +19,7 @@ const CHARACTERS = [
 ];
 
 const BUST_HEIGHT = 0.36;
-/** The ratio of the frame, as in `src/components/Jadval/Jadval.module.css`. */
+/** The ratio of the frame, as in `src/components/Frame/Frame.module.css`. */
 const FRAME_RATIO = 1.12;
 
 /** Clears nearly invisible pixels and the grey the originals hide under clear ones. */

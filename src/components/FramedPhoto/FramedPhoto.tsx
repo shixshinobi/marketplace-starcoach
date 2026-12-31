@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Jadval } from "@/components/Jadval/Jadval";
+import { Frame } from "@/components/Frame/Frame";
 import { Pattern } from "@/components/Pattern/Pattern";
 import { TERMEH } from "@/motifs/crafts";
 import styles from "./FramedPhoto.module.css";
@@ -12,7 +12,7 @@ type FramedPhotoProps = { src?: string; sizes?: string };
 const setOf = (src: string) =>
   src.startsWith("/photos/") ? `${src} 480w, ${src.replace("-480.", "-800.")} 800w` : undefined;
 
-/** A photo in its ruled frame, beside a text that names it. Without a working photo, the frame shows the pattern instead. */
+/** A photo in its frame, beside a text that names it. Without a working photo, the frame shows the pattern instead. */
 export function FramedPhoto({ src, sizes }: FramedPhotoProps) {
   const image = useRef<HTMLImageElement>(null);
   const [brokenSrc, setBrokenSrc] = useState<string>();
@@ -24,7 +24,7 @@ export function FramedPhoto({ src, sizes }: FramedPhotoProps) {
   }, [src]);
 
   return (
-    <Jadval>
+    <Frame>
       {src && src !== brokenSrc ? (
         <img
           ref={image}
@@ -40,6 +40,6 @@ export function FramedPhoto({ src, sizes }: FramedPhotoProps) {
           <Pattern unit={TERMEH} />
         </span>
       )}
-    </Jadval>
+    </Frame>
   );
 }

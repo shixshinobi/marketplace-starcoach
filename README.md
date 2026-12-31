@@ -32,6 +32,7 @@ npm run dev
 - **قاعده‌های صافی و پیشکش:** `src/lib/browse.ts` و `src/lib/gifts.ts`
 - **پرسش‌های گذاشتن ساخته:** `src/lib/itemForm.ts`؛ پاسخ‌ها و ساخته‌های سازنده در `localStorage` همان مرورگر، با کلید `my-hojreh`، می‌مانند (`src/lib/myHojreh.ts`)
 - **عکس‌های نمونه:** `public/photos`؛ عکاس و مجوز هر کدام در `src/data/photoCredits.ts` است
+- **قاب عکس‌ها:** `src/components/Frame`؛ نقش آن را `npm run frames` از روی رنگ‌های `tokens.css` می‌کشد
 - **واژه‌ها:** `GLOSSARY.md`
 - **نمونه‌های طراحی:** `docs/design`
 - **مشخصات و تغییرها:** `openspec`

@@ -6,7 +6,7 @@ import sharp from "sharp";
 
 const FROM = "photos-original";
 const TO = "public/photos";
-/** The ratio of the frame, as in `src/components/Jadval/Jadval.module.css`. */
+/** The ratio of the frame, as in `src/components/Frame/Frame.module.css`. */
 const FRAME_RATIO = 1.12;
 const SIZES = [
   { width: 480, limit: 60 * 1024 },

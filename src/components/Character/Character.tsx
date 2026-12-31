@@ -1,4 +1,4 @@
-import { Jadval } from "@/components/Jadval/Jadval";
+import { Frame } from "@/components/Frame/Frame";
 import styles from "./Character.module.css";
 import sizes from "./sizes.json";
 
@@ -13,9 +13,9 @@ export function Character({ pose, size = "full" }: { pose: Pose; size?: "full" |
   if (size === "small" && bust) {
     return (
       <span data-character className={styles.bust}>
-        <Jadval>
+        <Frame>
           <img src={`/characters/${pose}-bust.webp`} {...bust} alt="" />
-        </Jadval>
+        </Frame>
       </span>
     );
   }

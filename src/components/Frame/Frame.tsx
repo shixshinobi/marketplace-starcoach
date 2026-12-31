@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
-import styles from "./Jadval.module.css";
+import styles from "./Frame.module.css";
 
-/** The gold and red lines that scribes ruled around a painting in a book. What is inside is never cut. */
-export function Jadval({ children }: { children: ReactNode }) {
+/** The painted margin of a page in a مرقع, with plaques and flowers. What is inside is never cut. */
+export function Frame({ children }: { children: ReactNode }) {
   return (
     <span data-frame className={styles.frame}>
       <span className={styles.margin}>
