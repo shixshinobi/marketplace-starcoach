@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { CraftEdge } from "@/components/CraftEdge/CraftEdge";
 import { GanjehLink } from "@/components/GanjehLink/GanjehLink";
 import { HomeSections } from "@/components/HomeSections/HomeSections";
 import { Question } from "@/components/Question/Question";
@@ -9,6 +10,7 @@ import { HOME } from "@/data/home";
 import { ITEMS } from "@/data/items";
 import { findMaker } from "@/data/makers";
 import { homeSections } from "@/lib/homeSections";
+import { TILES } from "@/motifs/crafts";
 import styles from "./home.module.css";
 
 export default function BazaarPage() {
@@ -26,6 +28,11 @@ export default function BazaarPage() {
         maker={findMaker(HOME.makerOfTheWeek)!}
       />
       <footer className={styles.footer}>
+        <div className={styles.tiles}>
+          <div>
+            <CraftEdge unit={TILES} height={56} />
+          </div>
+        </div>
         <p>سازنده‌ها، بهاها و شماره‌ها نمونه‌اند.</p>
         <Link href="/photo-credits">عکس‌ها از کیست؟</Link>
       </footer>

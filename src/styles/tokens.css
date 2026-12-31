@@ -1,6 +1,6 @@
 /* The only place where colours, spacing and motion times are defined.
-   Two values cannot be read from CSS and are kept elsewhere: the tile times, which also run
-   timers (`src/motion/tileController.ts`), and the browser theme colour (`src/app/layout.tsx`). */
+   Two values cannot be read from CSS and are kept elsewhere: the pattern times, which also run
+   timers (`src/motion/patternController.ts`), and the browser theme colour (`src/app/layout.tsx`). */
 :root {
   --main: #0f6f7b;
   --second: #bc293f;

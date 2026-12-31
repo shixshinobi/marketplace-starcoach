@@ -1,5 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-import { band, orders, seen, watchTiles } from "./tiles";
+import { arrangement, band, seen, watchPattern } from "./pattern";
 
 const menu = (page: Page) => page.getByRole("navigation", { name: "بخش‌های اصلی" });
 const cards = (page: Page) => page.locator('main a[href^="/items/"]');
@@ -54,7 +54,7 @@ test("answering with the keyboard moves focus to the new title, and nothing arou
     title: await page.getByRole("heading", { level: 1 }).boundingBox(),
   });
   const before = await places();
-  await watchTiles(page);
+  await watchPattern(page);
   await page.getByRole("link", { name: "پیشکشی برای عزیزی" }).focus();
   await page.keyboard.press("Enter");
   const question = page.getByRole("heading", { name: "پیشکش برای کیست؟" });
@@ -134,11 +134,11 @@ test("the home page says where its photos come from", async ({ page }) => {
   await expect(page.getByText(/^عکاس:/)).toHaveCount(24);
 });
 
-test("the tiles keep still on the way into a ساخته, back, and on to another section", async ({ page }) => {
+test("the pattern keeps still on the way into a ساخته, back, and on to another section", async ({ page }) => {
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  const home = await orders(page);
-  await watchTiles(page);
+  const home = await arrangement(page);
+  await watchPattern(page);
   await cards(page).first().click();
   await expect(page.getByRole("button", { name: "تماس با سازنده" })).toBeVisible();
   await page.goBack();
@@ -147,7 +147,7 @@ test("the tiles keep still on the way into a ساخته, back, and on to another
   await expect(page.getByRole("button", { name: "تماس با سازنده" })).toBeVisible();
   await menu(page).getByRole("link", { name: "پیام‌ها" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("گفت‌وگوهای شما با سازندگان");
-  await expect.poll(() => orders(page)).not.toBe(home);
+  await expect.poll(() => arrangement(page)).not.toBe(home);
   const { frames, moving } = await seen(page);
   expect(frames).toBeGreaterThan(30);
   expect(moving).toBe(0);

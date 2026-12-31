@@ -7,7 +7,8 @@ export type Colour = "main" | "second" | "accent" | "surface";
 export type MotifColours = readonly [outer: Colour, middle: Colour, centre: Colour];
 
 export type Shape =
-  | { kind: "path"; d: string; colour: Colour; width?: undefined }
+  /** `edge` is the width of a light outline, which keeps neighbours apart. */
+  | { kind: "path"; d: string; colour: Colour; edge?: number; width?: undefined }
   | { kind: "line"; d: string; colour: Colour; width: number; dash?: number }
   | {
       kind: "ellipse";
@@ -20,14 +21,22 @@ export type Shape =
       width?: undefined;
     };
 
-const round = (n: number) => Math.round(n * 100) / 100 + 0;
+export const round = (n: number) => Math.round(n * 100) / 100 + 0;
 
-type StarOptions = { points: number; outer: number; inner: number; cx?: number; cy?: number };
+type StarOptions = {
+  points: number;
+  outer: number;
+  inner: number;
+  cx?: number;
+  cy?: number;
+  /** In degrees, clockwise. */
+  turn?: number;
+};
 
-/** A star with its first point at the top. */
-export function star({ points, outer, inner, cx = 50, cy = 50 }: StarOptions): string {
+/** A star with its first point at the top, unless it is turned. */
+export function star({ points, outer, inner, cx = 50, cy = 50, turn = 0 }: StarOptions): string {
   const corners = Array.from({ length: points * 2 }, (_, i) => {
-    const angle = (i * Math.PI) / points - Math.PI / 2;
+    const angle = (i * Math.PI) / points + ((turn - 90) * Math.PI) / 180;
     const reach = i % 2 ? inner : outer;
     return `${round(cx + reach * Math.cos(angle))} ${round(cy + reach * Math.sin(angle))}`;
   });
@@ -46,12 +55,12 @@ export function khatam([outer, middle, centre]: MotifColours): Shape[] {
 }
 
 /** A diamond built from woven rows, `rows` above and below the middle. */
-function steppedDiamond(rows: number, unit: number): string {
+export function steppedDiamond(rows: number, unit: number, cx = 50, cy = 50): string {
   let d = "";
   for (let row = -rows; row < rows; row++) {
     const half = (rows - Math.abs(row + 0.5) + 0.5) * unit;
-    const y = round(50 + row * unit);
-    d += `M${round(50 - half)} ${y}L${round(50 + half)} ${y}L${round(50 + half)} ${round(y + unit)}L${round(50 - half)} ${round(y + unit)}Z`;
+    const y = round(cy + row * unit);
+    d += `M${round(cx - half)} ${y}L${round(cx + half)} ${y}L${round(cx + half)} ${round(y + unit)}L${round(cx - half)} ${round(y + unit)}Z`;
   }
   return d;
 }
@@ -65,7 +74,7 @@ export function kilim([outer, middle, centre]: MotifColours): Shape[] {
 }
 
 /* The boteh outline, drawn by hand in its own 100 by 150 box. */
-const BOTEH =
+export const BOTEH =
   "M50 148C18 148 3 122 6 92C10 60 42 50 52 30C57 18 53 8 42 3C66 -3 84 14 80 40C77 58 95 72 95 102C95 130 80 148 50 148Z";
 const STEM = "M52 128C50 104 60 84 64 52";
 const LEAVES = [
@@ -91,16 +100,16 @@ const inside = (outer: Placement, inner: Placement): Placement => ({
   y: outer.y + inner.y * outer.scale,
 });
 
-function flower(cx: number, cy: number, r: number, petal: Colour, heart: Colour): Shape[] {
-  const petals = Array.from({ length: 8 }, (_, i): Shape => {
-    const angle = (i * Math.PI) / 4;
+export function flower(cx: number, cy: number, r: number, petal: Colour, heart: Colour, count = 8): Shape[] {
+  const petals = Array.from({ length: count }, (_, i): Shape => {
+    const angle = (i * 2 * Math.PI) / count;
     return {
       kind: "ellipse",
       cx: round(cx + r * 0.62 * Math.sin(angle)),
       cy: round(cy - r * 0.62 * Math.cos(angle)),
       rx: round(r * 0.24),
       ry: round(r * 0.38),
-      rotate: i * 45,
+      rotate: (i * 360) / count,
       colour: petal,
     };
   });

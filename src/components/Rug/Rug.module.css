@@ -1,0 +1,16 @@
+.fringe {
+  block-size: 14px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--accent) 0 2px,
+    transparent 2px 5px,
+    var(--second) 5px 7px,
+    transparent 7px 10px
+  );
+}
+
+.field {
+  padding: var(--space-5) var(--space-4);
+  border-inline: 4px solid var(--accent);
+  background: var(--surface);
+}

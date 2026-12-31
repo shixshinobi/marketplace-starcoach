@@ -3,16 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { SectionId } from "@/lib/sections";
 import { prefersReducedMotion } from "./prefersReducedMotion";
-import { createTileController, type TileState } from "./tileController";
+import { createPatternController, type PatternState } from "./patternController";
 
 /**
  * `current` is the section on screen. Call `leave` as soon as the user picks another one.
- * The tiles only move between main pages; for a page inside a section they change at once.
+ * The pattern only moves between main pages; for a page inside a section it changes at once.
  */
-export function useTileMotion(current: SectionId, isMain = true) {
-  const [state, setState] = useState<TileState>({ phase: "settled", section: current });
+export function usePatternMotion(current: SectionId, isMain = true) {
+  const [state, setState] = useState<PatternState>({ phase: "settled", section: current });
   const [controller] = useState(() =>
-    createTileController(current, { onChange: setState, prefersReducedMotion }),
+    createPatternController(current, { onChange: setState, prefersReducedMotion }),
   );
   const onScreen = useRef({ section: current, isMain });
 

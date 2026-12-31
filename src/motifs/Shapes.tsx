@@ -1,9 +1,21 @@
 import type { Shape } from "./geometry";
 
-export function Shapes({ shapes }: { shapes: Shape[] }) {
+export function Shapes({ shapes }: { shapes: readonly Shape[] }) {
   return shapes.map((shape, i) => {
     const colour = `var(--${shape.colour})`;
-    if (shape.kind === "path") return <path key={i} d={shape.d} fill={colour} />;
+    if (shape.kind === "path") {
+      if (!shape.edge) return <path key={i} d={shape.d} fill={colour} />;
+      return (
+        <path
+          key={i}
+          d={shape.d}
+          fill={colour}
+          stroke="var(--surface)"
+          strokeWidth={shape.edge}
+          strokeLinejoin="round"
+        />
+      );
+    }
     if (shape.kind === "line") {
       return (
         <path

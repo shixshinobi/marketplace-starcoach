@@ -1,16 +1,16 @@
 import type { SectionId } from "@/lib/sections";
 
-/* Decides what the tiles do; it knows nothing about React, Next.js or how they are drawn. */
+/* Decides what the pattern does; it knows nothing about React, Next.js or how they are drawn. */
 
-export type TilePhase = "settled" | "leaving" | "waiting" | "returning";
-export type TileState = {
-  phase: TilePhase;
+export type PatternPhase = "settled" | "leaving" | "waiting" | "returning";
+export type PatternState = {
+  phase: PatternPhase;
   /** The arrangement on screen: the old one while leaving, the new one while returning. */
   section: SectionId;
 };
 
-/** In milliseconds; kept here and not in tokens.css because they also run timers. `stagger` is the most a tile starts after the first one. */
-export const TILE_TIMES = {
+/** In milliseconds; kept here and not in tokens.css because they also run timers. `stagger` is the most a piece starts after the first one. */
+export const PATTERN_TIMES = {
   leave: 260,
   return: 400,
   stagger: 60,
@@ -18,20 +18,20 @@ export const TILE_TIMES = {
 } as const;
 
 type Options = {
-  onChange: (state: TileState) => void;
+  onChange: (state: PatternState) => void;
   prefersReducedMotion: () => boolean;
 };
 
-export function createTileController(initial: SectionId, options: Options) {
-  let state: TileState = { phase: "settled", section: initial };
+export function createPatternController(initial: SectionId, options: Options) {
+  let state: PatternState = { phase: "settled", section: initial };
   let target = initial;
   let arrived = true;
-  /** The tiles have finished leaving. */
+  /** Its pieces have finished leaving. */
   let isOut = false;
   let moveTimer: ReturnType<typeof setTimeout> | undefined;
   let waitTimer: ReturnType<typeof setTimeout> | undefined;
 
-  function change(phase: TilePhase, section = state.section) {
+  function change(phase: PatternPhase, section = state.section) {
     state = { phase, section };
     options.onChange(state);
   }
@@ -41,7 +41,7 @@ export function createTileController(initial: SectionId, options: Options) {
     clearTimeout(waitTimer);
     isOut = false;
     change("returning", target);
-    moveTimer = setTimeout(() => change("settled"), TILE_TIMES.return + TILE_TIMES.stagger);
+    moveTimer = setTimeout(() => change("settled"), PATTERN_TIMES.return + PATTERN_TIMES.stagger);
   }
 
   function startLeaving() {
@@ -50,14 +50,14 @@ export function createTileController(initial: SectionId, options: Options) {
     moveTimer = setTimeout(() => {
       isOut = true;
       comeBackIfReady();
-    }, TILE_TIMES.leave + TILE_TIMES.stagger);
+    }, PATTERN_TIMES.leave + PATTERN_TIMES.stagger);
   }
 
   function startWaitClock() {
     clearTimeout(waitTimer);
     waitTimer = setTimeout(() => {
       if (!arrived) change("waiting");
-    }, TILE_TIMES.waitAfter);
+    }, PATTERN_TIMES.waitAfter);
   }
 
   return {

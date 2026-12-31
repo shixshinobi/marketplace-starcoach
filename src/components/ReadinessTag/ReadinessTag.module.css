@@ -1,11 +1,17 @@
 .tag {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 2px var(--space-3);
   border: 1.5px solid var(--accent);
   border-radius: 6px;
   color: var(--on-accent);
   font-size: 14px;
   font-weight: 700;
+}
+
+.tag svg {
+  inline-size: 18px;
 }
 
 .made-to-order {

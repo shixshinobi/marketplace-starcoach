@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { Character } from "@/components/Character/Character";
 import { ItemCard } from "@/components/ItemCard/ItemCard";
 import { MomentArea } from "@/components/MomentArea/MomentArea";
+import { Shamseh } from "@/components/Shamseh/Shamseh";
 import { listUrl } from "@/lib/browse";
 import { findGifts, type GiftAnswers, giftUrl, LIMITS, RECIPIENTS } from "@/lib/gifts";
 import type { Item } from "@/lib/item";
@@ -23,7 +24,7 @@ export function Question({ answers, items, isWaiting }: QuestionProps) {
   if (answers.step === "found") return <Gifts answers={answers} items={items} />;
   const { title, choices } = ask(answers);
   return (
-    <MomentArea moment={answers.step} title={title}>
+    <MomentArea moment={answers.step} title={title} ornament={<Shamseh />}>
       <div className={styles.withGuide}>
         <span className={isWaiting ? styles.waiting : undefined}>
           <Character pose="golab-ask" size="small" />

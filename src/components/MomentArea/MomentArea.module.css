@@ -5,3 +5,25 @@
   border-radius: var(--radius-large);
   background: var(--tint);
 }
+
+.ornament {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .ornate {
+    position: relative;
+    overflow: clip;
+    padding-inline-end: 230px;
+  }
+
+  /* Half of it stays behind the edge, as a sun at the horizon. */
+  .ornament {
+    position: absolute;
+    display: block;
+    inset-block-start: 50%;
+    inset-inline-end: -150px;
+    inline-size: 330px;
+    translate: 0 -50%;
+  }
+}

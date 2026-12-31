@@ -1,18 +1,45 @@
-.section,
-.week {
+.section {
+  display: grid;
+  gap: var(--space-4);
+  min-inline-size: 0;
+}
+
+/* Gifts come wrapped in termeh: a strip above on a phone, the side of the bundle on a wide screen. */
+.wrapped {
   display: grid;
   gap: var(--space-4);
 }
 
-.week {
-  padding: var(--space-5) var(--space-4);
+.termeh {
+  block-size: 54px;
+  overflow: clip;
   border-radius: var(--radius-large);
+}
+
+/* The strip shows one whole row of botehs. */
+.termeh svg {
+  block-size: calc(100% + 27px);
+  margin-block-start: -27px;
+}
+
+/* The food is served on a printed cloth. */
+.cloth {
   background: var(--surface);
+}
+
+.table {
+  padding: var(--space-5) var(--space-4);
 }
 
 .maker {
   display: grid;
   gap: var(--space-5);
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
 }
 
 .about {
@@ -34,6 +61,24 @@
 }
 
 @media (min-width: 768px) {
+  .wrapped {
+    grid-template-columns: 126px minmax(0, 1fr);
+    gap: var(--space-5);
+  }
+
+  .termeh {
+    position: relative;
+    block-size: auto;
+  }
+
+  /* It is as high as the cards beside it, whatever its own height. */
+  .termeh svg {
+    position: absolute;
+    inset: 0;
+    block-size: 100%;
+    margin: 0;
+  }
+
   .maker {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

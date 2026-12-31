@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { ContactMaker } from "@/components/ContactMaker/ContactMaker";
 import { ItemGrid } from "@/components/ItemGrid/ItemGrid";
 import { LeafPhoto } from "@/components/LeafPhoto/LeafPhoto";
+import { MakerEmblem } from "@/components/MakerEmblem/MakerEmblem";
 import { ReadinessTag } from "@/components/ReadinessTag/ReadinessTag";
 import { SaveButton } from "@/components/SaveButton/SaveButton";
 import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
@@ -68,11 +69,14 @@ export function ItemView({ item, maker, items }: ItemViewProps) {
       </article>
 
       <section className={styles.maker} aria-labelledby="maker">
-        <h2 id="maker">
-          {maker.name}، {cityName(maker.city)}
-        </h2>
-        <p>{maker.tagline}</p>
-        <ButtonLink href={`/hojreh/${maker.id}`}>حجره‌ی {maker.name}</ButtonLink>
+        <MakerEmblem craft={item.category} />
+        <div className={styles.about}>
+          <h2 id="maker">
+            {maker.name}، {cityName(maker.city)}
+          </h2>
+          <p>{maker.tagline}</p>
+          <ButtonLink href={`/hojreh/${maker.id}`}>حجره‌ی {maker.name}</ButtonLink>
+        </div>
       </section>
 
       {others.length > 0 && (
