@@ -24,7 +24,7 @@ const CUTS = {
   "khatam-sugar-bowl": { x: 0.58, y: 0.55 },
 };
 /** Too wide to cut: these stand whole on their own background. */
-const WHOLE = new Set(["turquoise-dish"]);
+const WHOLE = new Set(["turquoise-dish", "sample-bowl"]);
 
 const between = (low, value, high) => Math.min(Math.max(value, low), high);
 

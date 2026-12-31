@@ -131,7 +131,7 @@ test("the home page says where its photos come from", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "عکس‌ها از کیست؟" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("عکس‌ها از کیست؟");
-  await expect(page.getByText(/^عکاس:/)).toHaveCount(24);
+  await expect(page.getByText(/^عکاس:/)).toHaveCount(28);
 });
 
 test("the pattern keeps still on the way into a ساخته, back, and on to another section", async ({ page }) => {

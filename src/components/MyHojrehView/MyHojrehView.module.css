@@ -1,0 +1,71 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.news:empty {
+  display: none;
+}
+
+.news {
+  color: var(--main);
+  font-weight: 700;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-4);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.start {
+  margin-block-start: var(--space-3);
+}
+
+.half {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-large);
+  background: var(--tint);
+}
+
+.halfDone {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.thumb {
+  flex: none;
+  inline-size: 64px;
+}
+
+.works {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+
+.asking {
+  display: grid;
+  gap: var(--space-2);
+  overflow-wrap: anywhere;
+}

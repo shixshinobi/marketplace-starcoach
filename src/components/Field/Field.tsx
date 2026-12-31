@@ -1,35 +1,12 @@
-import { type ComponentProps, useId } from "react";
-import styles from "./Field.module.css";
+import type { ComponentProps } from "react";
+import { FieldFrame, type FieldTexts } from "./FieldFrame";
 
-type FieldProps = Omit<ComponentProps<"input">, "id" | "className"> & {
-  label: string;
-  hint?: string;
-  /** What is wrong and how to fix it. */
-  error?: string;
-};
+type FieldProps = Omit<ComponentProps<"input">, "id" | "className"> & FieldTexts;
 
 export function Field({ label, hint, error, ...input }: FieldProps) {
-  const id = useId();
-  const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
   return (
-    <div className={styles.field}>
-      <label htmlFor={id}>{label}</label>
-      {hint && (
-        <p id={`${id}-hint`} className={styles.hint}>
-          {hint}
-        </p>
-      )}
-      <input
-        {...input}
-        id={id}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={describedBy || undefined}
-      />
-      {error && (
-        <p id={`${id}-error`} className={styles.error}>
-          {error}
-        </p>
-      )}
-    </div>
+    <FieldFrame label={label} hint={hint} error={error}>
+      {(ties) => <input {...input} {...ties} />}
+    </FieldFrame>
   );
 }
