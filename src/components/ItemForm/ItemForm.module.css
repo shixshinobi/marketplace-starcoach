@@ -20,32 +20,11 @@
   font-size: 14px;
 }
 
-.error {
-  color: var(--second);
-  font-weight: 700;
-}
-
-.error::before {
-  content: "◆ " / "";
-}
-
 /* Its line is always there, so that nothing jumps when the amount comes. */
 .amount {
   min-block-size: 1.8em;
   color: var(--main);
   font-weight: 700;
-}
-
-.soFar {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  overflow-wrap: anywhere;
-}
-
-.thumb {
-  flex: none;
-  inline-size: 64px;
 }
 
 .withPhoto {
@@ -89,7 +68,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .file:hover {
-    background: color-mix(in srgb, var(--main) 9%, var(--surface));
+    background: var(--hover-surface);
   }
 }
 

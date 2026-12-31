@@ -11,9 +11,11 @@ import { SelectField } from "@/components/Field/SelectField";
 import { TextArea } from "@/components/Field/TextArea";
 import { Icon, type IconName } from "@/components/Icon/Icon";
 import { ItemCard } from "@/components/ItemCard/ItemCard";
+import { ItemThumb } from "@/components/ItemThumb/ItemThumb";
 import { MakerEmblem } from "@/components/MakerEmblem/MakerEmblem";
 import { MakerIntro } from "@/components/MakerIntro/MakerIntro";
 import { MakerTrust } from "@/components/MakerTrust/MakerTrust";
+import { NotKeptWarning } from "@/components/NotKept/NotKept";
 import { ReadinessTag } from "@/components/ReadinessTag/ReadinessTag";
 import { Rug } from "@/components/Rug/Rug";
 import { SaveButton } from "@/components/SaveButton/SaveButton";
@@ -219,6 +221,11 @@ export default function DesignSystemPage() {
 
       <section className={styles.section}>
         <h2>آیکون‌ها</h2>
+        <div className={styles.row}>
+          <Icon name="pottery" size="small" />
+          <Icon name="pottery" />
+          <Icon name="pottery" size="large" />
+        </div>
         <ul className={styles.swatches}>
           {ICONS.map(([icon, name]) => (
             <li key={icon}>
@@ -232,6 +239,8 @@ export default function DesignSystemPage() {
 
       <section className={styles.section}>
         <h2>فیلدها</h2>
+        <NotKeptWarning />
+        <ItemThumb answers={{ photo: "/photos/blue-mug-480.webp", name: "لیوان لاجوردی" }} />
         <StepCount at={2} of={7} />
         <ChoicesDemo />
         <div className={styles.columns}>
@@ -244,7 +253,11 @@ export default function DesignSystemPage() {
           <SelectField label="شهر شما" error="شهرتان را انتخاب کنید.">
             <option value="">انتخاب کنید</option>
           </SelectField>
+          <SelectField label="شهر شما">
+            <option>رشت</option>
+          </SelectField>
           <TextArea label="توضیح ساخته (اختیاری)" hint="چه اندازه‌ای دارد؟" />
+          <TextArea label="توضیح ساخته" error="چند کلمه درباره‌ی ساخته بنویسید." />
         </div>
       </section>
 

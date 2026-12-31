@@ -18,7 +18,8 @@ export function Choices<Id extends string>({ options, chosen, onChoose }: Choice
           type="button"
           className={styles.choice}
           aria-pressed={id === chosen}
-          onClick={() => onChoose(id)}
+          // The second tap of a double one would answer the next question, whose choices stand in the same place.
+          onClick={(event) => event.detail < 2 && onChoose(id)}
         >
           {icon && <Icon name={icon} />}
           {label}

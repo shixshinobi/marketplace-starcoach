@@ -25,7 +25,6 @@ export function ItemView({ item, maker, items }: ItemViewProps) {
       <article className={styles.item}>
         <FramedPhoto
           src={item.photo}
-          srcSet={item.photoSet}
           sizes="(min-width: 768px) 420px, 92vw"
         />
         <div className={styles.text}>

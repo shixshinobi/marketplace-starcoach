@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
-import { Shamseh } from "@/components/Shamseh/Shamseh";
+import { Icon } from "@/components/Icon/Icon";
+import { CATEGORIES } from "@/lib/categories";
 import styles from "./MakerInvitation.module.css";
 
 /** At the end of the bazaar, for those who make things themselves. */
@@ -13,8 +14,10 @@ export function MakerInvitation() {
           ساخته‌تان را بگذارید
         </ButtonLink>
       </div>
-      <div className={styles.sun}>
-        <Shamseh />
+      <div className={styles.things}>
+        {CATEGORIES.map(({ id }) => (
+          <Icon key={id} name={id} size="large" />
+        ))}
       </div>
     </section>
   );

@@ -2,10 +2,9 @@
 
 import { useLayoutEffect, useRef } from "react";
 import { prefersReducedMotion } from "@/motion/prefersReducedMotion";
+import { motionTokens } from "@/motion/tokens";
 import styles from "./ChestIcon.module.css";
 
-const EASE_OUT = "cubic-bezier(0.23, 1, 0.32, 1)";
-const EASE_IN_OUT = "cubic-bezier(0.77, 0, 0.175, 1)";
 const OPEN = "rotate(64deg)";
 const ABOVE = { opacity: 0, transform: "translateY(-19px) rotate(-60deg)" };
 const INSIDE = "translateY(7px)";
@@ -18,54 +17,57 @@ function play(chest: SVGSVGElement, move: "in" | "out") {
   const part = (name: string) => chest.querySelector<SVGPathElement>(`.${name}`)!;
   const [lid, star] = [part(styles.lid), part(styles.star)];
   const now = getComputedStyle(lid).transform;
+  const { curve, time } = motionTokens(chest);
+  const [easeOut, easeInOut] = [curve("--ease-out"), curve("--ease-in-out")];
+  const duration = time(move === "in" ? "--chest-in" : "--chest-out");
   for (const running of chest.getAnimations({ subtree: true })) running.cancel();
   if (move === "in") {
     lid.animate(
       [
-        { transform: now, easing: EASE_OUT },
+        { transform: now, easing: easeOut },
         { transform: OPEN, offset: 0.3 },
-        { transform: OPEN, offset: 0.6, easing: EASE_IN_OUT },
+        { transform: OPEN, offset: 0.6, easing: easeInOut },
         { transform: "none" },
       ],
-      480,
+      duration,
     );
     star.animate(
       [
-        { ...ABOVE, easing: EASE_OUT },
-        { opacity: 1, transform: "translateY(-14px) rotate(-40deg)", offset: 0.25, easing: EASE_IN_OUT },
+        { ...ABOVE, easing: easeOut },
+        { opacity: 1, transform: "translateY(-14px) rotate(-40deg)", offset: 0.25, easing: easeInOut },
         { opacity: 1, transform: INSIDE, offset: 0.65 },
         { opacity: 0, transform: INSIDE, offset: 0.66 },
         { opacity: 0, transform: INSIDE },
       ],
-      480,
+      duration,
     );
     chest.animate(
       [
         { transform: "none" },
-        { transform: "none", offset: 0.78, easing: EASE_OUT },
+        { transform: "none", offset: 0.78, easing: easeOut },
         { transform: "scale(1.07, 0.91)", offset: 0.88 },
         { transform: "none" },
       ],
-      480,
+      duration,
     );
   } else {
     lid.animate(
       [
-        { transform: now, easing: EASE_OUT },
+        { transform: now, easing: easeOut },
         { transform: OPEN, offset: 0.35 },
-        { transform: OPEN, offset: 0.55, easing: EASE_IN_OUT },
+        { transform: OPEN, offset: 0.55, easing: easeInOut },
         { transform: "none" },
       ],
-      360,
+      duration,
     );
     star.animate(
       [
         { opacity: 1, transform: INSIDE },
-        { opacity: 1, transform: INSIDE, offset: 0.15, easing: EASE_OUT },
+        { opacity: 1, transform: INSIDE, offset: 0.15, easing: easeOut },
         { opacity: 1, transform: "translateY(-14px) rotate(30deg)", offset: 0.6 },
         { opacity: 0, transform: "translateY(-19px) rotate(60deg)" },
       ],
-      360,
+      duration,
     );
   }
 }

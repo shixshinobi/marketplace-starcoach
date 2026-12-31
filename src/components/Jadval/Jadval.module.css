@@ -22,20 +22,21 @@
   outline-offset: 1px;
 }
 
-/* `scripts/optimize-photos.mjs` and `scripts/optimize-characters.mjs` cut to the same ratio. */
+/* A photo of another shape stands whole on the ground, as a painting on its page.
+   `scripts/optimize-photos.mjs` and `scripts/optimize-characters.mjs` cut to the same ratio. */
 .painting {
   position: relative;
   display: block;
   overflow: hidden;
   aspect-ratio: 1 / 1.12;
-  background: var(--painting-ground, var(--main));
+  background: var(--painting-ground, var(--surface));
 }
 
 .painting img {
   display: block;
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 @container (max-width: 130px) {

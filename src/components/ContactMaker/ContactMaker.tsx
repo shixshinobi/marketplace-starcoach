@@ -6,7 +6,7 @@ import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { Icon } from "@/components/Icon/Icon";
 import { Swap } from "@/components/Swap/Swap";
 import { formatPhone } from "@/lib/format";
-import { isSamplePhone } from "@/lib/itemForm";
+import { isSamplePhone } from "@/lib/phone";
 import styles from "./ContactMaker.module.css";
 
 /** In milliseconds: long enough to read two words. */

@@ -6,8 +6,9 @@ import { Field } from "@/components/Field/Field";
 import { SelectField } from "@/components/Field/SelectField";
 import { CITIES, type CityId } from "@/lib/cities";
 import { formatBaha, formatPhone, toPersianDigits } from "@/lib/format";
-import { type Answers, readBaha, readDays, readPhone, SAMPLE_PHONE } from "@/lib/itemForm";
-import type { MyMaker } from "@/lib/myHojreh";
+import { type Answers, isText, type Reading, readBaha, readDays } from "@/lib/itemForm";
+import type { Introduction } from "@/lib/myHojreh";
+import { readPhone, SAMPLE_PHONE } from "@/lib/phone";
 import styles from "./ItemForm.module.css";
 
 type StepProps = { answers: Answers; onAnswer: (more: Answers) => void };
@@ -49,15 +50,19 @@ function StepForm<Name extends string>({ check, onSound, children }: StepFormPro
   );
 }
 
-const errorOf = (reading: { value: unknown } | { error: string }) =>
-  "error" in reading ? reading.error : undefined;
-const valueOf = <T,>(reading: { value: T } | { error: string }) => (reading as { value: T }).value;
+const errorOf = (reading: Reading<unknown>) => ("error" in reading ? reading.error : undefined);
+
+/** Only for a field that was checked. */
+function valueOf<T>(reading: Reading<T>): T {
+  if ("error" in reading) throw new Error(reading.error);
+  return reading.value;
+}
 
 export function NameStep({ answers, onAnswer }: StepProps) {
   return (
     <StepForm<"name">
       check={(text) => ({
-        name: text("name") ? undefined : "نامی کوتاه بنویسید تا خریدار آن را پیدا کند.",
+        name: isText(text("name")) ? undefined : "نامی کوتاه بنویسید تا خریدار آن را پیدا کند.",
       })}
       onSound={(text) => onAnswer({ name: text("name") })}
     >
@@ -138,10 +143,10 @@ export function FoodStep({ answers, onAnswer }: StepProps) {
   return (
     <StepForm<"ingredients" | "keepsFor">
       check={(text) => ({
-        ingredients: text("ingredients")
+        ingredients: isText(text("ingredients"))
           ? undefined
           : "مواد را بنویسید؛ شاید کسی به یکی از آن‌ها حساسیت داشته باشد.",
-        keepsFor: text("keepsFor") ? undefined : "بنویسید تا چه وقت و کجا سالم می‌ماند.",
+        keepsFor: isText(text("keepsFor")) ? undefined : "بنویسید تا چه وقت و کجا سالم می‌ماند.",
       })}
       onSound={(text) => onAnswer({ ingredients: text("ingredients"), keepsFor: text("keepsFor") })}
     >
@@ -172,19 +177,19 @@ export function FoodStep({ answers, onAnswer }: StepProps) {
 }
 
 type MakerStepProps = {
-  maker?: MyMaker;
-  /** Other ساخته‌ها carry this name too. */
-  hasWorks: boolean;
-  onMaker: (maker: MyMaker) => void;
+  maker?: Introduction;
+  /** What is said to a سازنده whose other ساخته‌ها carry this name too. */
+  note?: string;
+  onMaker: (maker: Introduction) => void;
 };
 
-export function MakerStep({ maker, hasWorks, onMaker }: MakerStepProps) {
+export function MakerStep({ maker, note, onMaker }: MakerStepProps) {
   const [phone, setPhone] = useState(maker ? formatPhone(maker.phone) : "");
   const isCity = (id: string) => CITIES.some((city) => city.id === id);
   return (
     <StepForm<"name" | "city" | "phone">
       check={(text) => ({
-        name: text("name") ? undefined : "نامی را که خریدار باید ببیند بنویسید.",
+        name: isText(text("name")) ? undefined : "نامی را که خریدار باید ببیند بنویسید.",
         city: isCity(text("city")) ? undefined : "شهرتان را انتخاب کنید.",
         phone: errorOf(readPhone(phone)),
       })}
@@ -198,7 +203,7 @@ export function MakerStep({ maker, hasWorks, onMaker }: MakerStepProps) {
     >
       {(errors) => (
         <>
-          {hasWorks && <p>این‌ها برای همه‌ی ساخته‌هایتان عوض می‌شوند.</p>}
+          {note && <p>{note}</p>}
           <Field
             name="name"
             label="نام شما"

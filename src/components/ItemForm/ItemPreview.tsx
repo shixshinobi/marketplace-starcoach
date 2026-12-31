@@ -8,13 +8,13 @@ import { FramedPhoto } from "@/components/FramedPhoto/FramedPhoto";
 import { CATEGORIES } from "@/lib/categories";
 import { cityName } from "@/lib/cities";
 import { formatBaha, formatPhone, toPersianDigits } from "@/lib/format";
-import type { Answers, Step } from "@/lib/itemForm";
-import type { MyMaker } from "@/lib/myHojreh";
+import { type Answers, bahaOf, type Step } from "@/lib/itemForm";
+import type { Introduction } from "@/lib/myHojreh";
 import styles from "./ItemForm.module.css";
 
 type ItemPreviewProps = {
   answers: Answers;
-  maker: MyMaker;
+  maker: Introduction;
   urlOf: (step: Step) => string;
   onDescribe: (description: string) => void;
   finish: { label: string; onFinish: () => void };
@@ -22,11 +22,11 @@ type ItemPreviewProps = {
 
 /** Everything that was answered, as a خریدار will see it, with a way to change each. */
 export function ItemPreview({ answers, maker, urlOf, onDescribe, finish }: ItemPreviewProps) {
-  const { photo, photoSet, name, category, baha, readiness, makingDays, shipping } = answers;
+  const { photo, name, category, readiness, makingDays, shipping } = answers;
   const rows: [step: Step, label: string, value: ReactNode][] = [
     ["name", "نام", name],
     ["category", "دسته", CATEGORIES.find(({ id }) => id === category)?.label],
-    ["baha", "بها", formatBaha(baha === "talk" ? undefined : baha)],
+    ["baha", "بها", formatBaha(bahaOf(answers))],
     [
       "readiness",
       "وضعیت",
@@ -60,7 +60,7 @@ export function ItemPreview({ answers, maker, urlOf, onDescribe, finish }: ItemP
   return (
     <div className={styles.preview}>
       <div className={styles.previewPhoto}>
-        <FramedPhoto src={photo} srcSet={photoSet} sizes="(min-width: 768px) 320px, 80vw" />
+        <FramedPhoto src={photo} sizes="(min-width: 768px) 320px, 80vw" />
         <Change url={urlOf("photo")} what="عکس" />
       </div>
       <div className={styles.form}>

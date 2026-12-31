@@ -1,6 +1,7 @@
 "use client";
 
 import { type ReactNode, useId, useLayoutEffect, useRef } from "react";
+import { motionTokens } from "@/motion/tokens";
 import { prefersReducedMotion } from "@/motion/prefersReducedMotion";
 import styles from "./MomentArea.module.css";
 
@@ -17,14 +18,13 @@ type MomentAreaProps = {
 
 /** The new title and answers come in one after the other; who and what stays, such as the guide, does not move. */
 function comeIn(area: HTMLElement | null) {
-  const from = prefersReducedMotion()
-    ? { opacity: 0 }
-    : { opacity: 0, transform: "translateY(8px)" };
-  area?.querySelectorAll(":scope > h2, [data-fresh]").forEach((part, i) => {
-    part.animate([from, {}], {
-      duration: 220,
-      delay: i * 40,
-      easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+  if (!area || prefersReducedMotion()) return;
+  const { curve, time } = motionTokens(area);
+  area.querySelectorAll(":scope > h2, [data-fresh]").forEach((part, i) => {
+    part.animate([{ opacity: 0, transform: "translateY(8px)" }, {}], {
+      duration: time("--enter"),
+      delay: i * time("--enter-gap"),
+      easing: curve("--ease-out"),
       fill: "backwards",
     });
   });

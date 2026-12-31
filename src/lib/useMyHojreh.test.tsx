@@ -20,12 +20,14 @@ const put = (phone = "09123456789") =>
         works: [],
         maker: { name: "نسرین", city: "rasht", phone },
         draft: {
-          photo: "data:image/jpeg;base64,AA==",
-          name: "کوزه‌ی نسرین",
-          category: "pottery",
-          baha: 350,
-          readiness: "ready",
-          shipping: "city",
+          answers: {
+            photo: "data:image/jpeg;base64,AA==",
+            name: "کوزه‌ی نسرین",
+            category: "pottery",
+            baha: 350,
+            readiness: "ready",
+            shipping: "city",
+          },
         },
       },
       { id: "my-1", publishedAt: "2026-12-31T10:00:00.000Z" },
@@ -36,22 +38,22 @@ beforeEach(() => myHojreh.update(() => ({ works: [] })));
 
 const links = () => screen.getAllByRole("link").map((link) => link.getAttribute("href"));
 
-function Shop({ filters }: { filters: Parameters<typeof Browse>[0]["filters"] }) {
+function List({ filters }: { filters: Parameters<typeof Browse>[0]["filters"] }) {
   return <Browse items={useAllItems(ITEMS)} filters={filters} onCity={() => {}} />;
 }
 
 it("puts the new ساخته first in the list and counts it", () => {
   put();
-  render(<Shop filters={{}} />);
+  render(<List filters={{}} />);
   expect(screen.getByRole("status")).toHaveTextContent("۲۵ ساخته");
   expect(links().find((href) => href?.startsWith("/items/"))).toBe("/items/my-1");
 });
 
 it("lets the filters find it where it is sent, and not elsewhere", () => {
   put();
-  const { rerender } = render(<Shop filters={{ category: "pottery", city: "rasht" }} />);
+  const { rerender } = render(<List filters={{ category: "pottery", city: "rasht" }} />);
   expect(links()).toContain("/items/my-1");
-  rerender(<Shop filters={{ category: "pottery", city: "tabriz" }} />);
+  rerender(<List filters={{ category: "pottery", city: "tabriz" }} />);
   expect(links()).not.toContain("/items/my-1");
 });
 

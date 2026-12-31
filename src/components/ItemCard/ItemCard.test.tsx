@@ -38,7 +38,7 @@ it("swaps a broken photo for a motif and keeps the text", () => {
 
 it("lets the browser pick a photo that fits the card", () => {
   const photoSet = "/photos/jug-480.webp 480w, /photos/jug-800.webp 800w";
-  const { container } = render(<ItemCard item={{ ...jug, photo: "/photos/jug-480.webp", photoSet }} />);
+  const { container } = render(<ItemCard item={{ ...jug, photo: "/photos/jug-480.webp" }} />);
   const image = container.querySelector("img")!;
   expect(image).toHaveAttribute("srcset", photoSet);
   expect(image).toHaveAttribute("sizes");

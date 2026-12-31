@@ -51,3 +51,20 @@ it("writes nothing and tells nobody when nothing changed", () => {
   expect(storage.setItem).not.toHaveBeenCalled();
   expect(listener).not.toHaveBeenCalled();
 });
+
+it("does not lose what had no room when another tab makes room, and keeps it then", () => {
+  const storage = memoryStorage();
+  const words = createStored("words", (saved) => (Array.isArray(saved) ? (saved as string[]) : []), () => storage);
+  storage.setItem("words", '["old","older"]');
+  storage.setItem.mockImplementationOnce(() => {
+    throw new DOMException("full", "QuotaExceededError");
+  });
+  words.subscribe(() => {});
+  words.update((now) => [...now, "new"]);
+  expect(words.isKept()).toBe(false);
+  storage.setItem("words", '["older"]');
+  window.dispatchEvent(new StorageEvent("storage", { key: "words" }));
+  expect(words.get()).toEqual(["older", "new"]);
+  expect(words.isKept()).toBe(true);
+  expect(storage.getItem("words")).toBe('["older","new"]');
+});

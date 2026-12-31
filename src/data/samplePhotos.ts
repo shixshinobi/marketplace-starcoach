@@ -12,5 +12,4 @@ export const SAMPLE_PHOTOS = (Object.keys(NAMES) as SamplePhotoId[]).map((id) =>
   id,
   name: NAMES[id],
   photo: `/photos/${id}-480.webp`,
-  photoSet: `/photos/${id}-480.webp 480w, /photos/${id}-800.webp 800w`,
 }));

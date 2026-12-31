@@ -14,13 +14,24 @@
   max-inline-size: 52ch;
 }
 
-.sun {
+/* What people make: one thing of each kind. */
+.things {
+  display: grid;
   flex: none;
-  inline-size: 170px;
+  grid-template-columns: repeat(3, auto);
+  gap: var(--space-4) var(--space-5);
+  color: var(--main);
 }
 
 @media (max-width: 639px) {
-  .sun {
-    display: none;
+  .invitation {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .things {
+    grid-template-columns: repeat(6, auto);
+    justify-content: space-between;
+    gap: 0;
   }
 }

@@ -151,7 +151,7 @@ test("a phone's photo is made small, stands upright, forgets its place and goes 
     buffer: await phonePhoto(),
   });
   await expect(question(page, "نامش را چه می‌گذارید؟")).toBeVisible();
-  const saved = await page.evaluate(() => JSON.parse(localStorage["my-hojreh"]).draft.photo as string);
+  const saved = await page.evaluate(() => JSON.parse(localStorage["my-hojreh"]).draft.answers.photo as string);
   expect(saved.length).toBeLessThan(280_000);
   const bytes = Buffer.from(saved.split(",")[1], "base64");
   const { width, height, exif, orientation } = await sharp(bytes).metadata();
@@ -301,15 +301,12 @@ for (const path of ["/items/my-nothing", "/hojreh/mine", "/my-hojreh/edit?item=m
   });
 }
 
-test("a full browser says so, and the ساخته works until the page is closed", async ({ page }) => {
-  await page.goto("/my-hojreh/new");
-  await answerAll(page, "کاسه");
-  await introduce(page);
-  await expect(question(page, "در ویترین چنین دیده می‌شود")).toBeVisible();
-  await page.evaluate(() => {
+/** Leaves no room in this browser at all. */
+const fillStorage = (page: Page) =>
+  page.evaluate(() => {
     let size = 4_000_000;
     let n = 0;
-    while (size > 1) {
+    while (size > 0) {
       try {
         localStorage.setItem(`filler-${n++}`, "x".repeat(size));
       } catch {
@@ -317,11 +314,171 @@ test("a full browser says so, and the ساخته works until the page is closed"
       }
     }
   });
+
+test("a full browser says so, and taking an old ساخته away in another tab makes room", async ({ page }) => {
+  await page.goto("/my-hojreh/new");
+  await answerAll(page, "بشقاب");
+  await introduce(page);
+  await page.getByLabel("توضیح ساخته (اختیاری)").fill("دست‌ساز و سبز. ".repeat(40));
+  await button(page, "گذاشتن در ویترین").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("«بشقاب» به ویترین رسید");
+
+  await page.goto("/my-hojreh/new");
+  await answerAll(page, "کاسه");
+  await expect(question(page, "در ویترین چنین دیده می‌شود")).toBeVisible();
+  await fillStorage(page);
   await page.getByLabel("توضیح ساخته (اختیاری)").fill("دست‌ساز و سبز. ".repeat(20));
   await button(page, "گذاشتن در ویترین").click();
-  await expect(page.getByText(/این مرورگر جایی برای نگه داشتن/)).toBeVisible();
-  await page.getByRole("link", { name: "رفتن به بازارچه" }).click();
+  const warning = page.getByText(/این مرورگر جایی برای نگه داشتن/);
+  await expect(warning).toBeVisible();
+
+  const other = await page.context().newPage();
+  await other.goto("/my-hojreh");
+  await button(other, "برداشتن بشقاب از ویترین").click();
+  await button(other, "بله، بردارید").click();
+  await expect(cards(other)).toHaveCount(1);
+  await expect(cards(other)).toContainText("کاسه");
+  await expect(warning).toHaveCount(0);
+
+  // Only a page opened anew tells what was really kept.
+  await page.goto("/");
   await expect(
     page.getByRole("region", { name: "تازه از حجره‌ها" }).getByRole("listitem").first(),
   ).toContainText("کاسه");
+});
+
+test("two tabs edit two ساخته at once, and neither loses its changes", async ({ page }) => {
+  await publish(page, "کاسه");
+  await publish(page, "بشقاب");
+  const other = await page.context().newPage();
+  const edit = async (tab: Page, name: string, baha: string) => {
+    await tab.goto("/my-hojreh");
+    await tab.getByRole("link", { name: `ویرایش ${name}` }).click();
+    await tab.getByRole("link", { name: "عوض کردن بها" }).click();
+    await tab.getByLabel("بها به هزار تومان").fill(baha);
+    await tab.keyboard.press("Enter");
+    await expect(tab.getByText(`${baha} هزار تومان`)).toBeVisible();
+  };
+  await edit(page, "کاسه", "۵۰۰");
+  await edit(other, "بشقاب", "۶۰۰");
+  // Once both are still, nothing is written any more.
+  const record = () => page.evaluate(() => localStorage["my-hojreh"]);
+  const before = await record();
+  await page.waitForTimeout(500);
+  expect(await record()).toBe(before);
+
+  await button(page, "ثبت تغییرها").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("تغییرها در ویترین است");
+  await button(other, "ثبت تغییرها").click();
+  await expect(other.getByRole("heading", { level: 1 })).toHaveText("تغییرها در ویترین است");
+  await page.goto("/my-hojreh");
+  await expect(cards(page).nth(0)).toContainText("۶۰۰ هزار تومان");
+  await expect(cards(page).nth(1)).toContainText("۵۰۰ هزار تومان");
+});
+
+test("a new introduction waits for the button", async ({ page }) => {
+  await publish(page, "کاسه");
+  await page.goto("/my-hojreh");
+  await page.getByRole("link", { name: "ویرایش کاسه" }).click();
+  await page.getByRole("link", { name: "عوض کردن معرفی شما" }).click();
+  await page.getByLabel("نام شما").fill("پروین");
+  await button(page, "ادامه").click();
+  await expect(page.getByText("پروین، رشت")).toBeVisible();
+  const other = await page.context().newPage();
+  await other.goto("/hojreh/mine");
+  await expect(other.getByRole("heading", { level: 1 })).toHaveText("حجره‌ی نسرین");
+  await button(page, "ثبت تغییرها").click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("تغییرها در ویترین است");
+  await expect(other.getByRole("heading", { level: 1 })).toHaveText("حجره‌ی پروین");
+});
+
+test("a wide photo of their own is shown from one end to the other", async ({ page }) => {
+  const end = await sharp({ create: { width: 80, height: 900, channels: 3, background: "#d00000" } })
+    .png()
+    .toBuffer();
+  const wide = await sharp({ create: { width: 1600, height: 900, channels: 3, background: "#0000d0" } })
+    .composite([
+      { input: end, left: 0, top: 0 },
+      { input: end, left: 1520, top: 0 },
+    ])
+    .jpeg()
+    .toBuffer();
+  await page.goto("/my-hojreh/new");
+  await page.getByLabel(/عکس خودتان/).setInputFiles({ name: "w.jpg", mimeType: "image/jpeg", buffer: wide });
+  await page.getByLabel("نام ساخته").fill("گلیم");
+  await page.keyboard.press("Enter");
+  await button(page, "بافته‌ها").click();
+  await button(page, "با خریدار گفت‌وگو می‌کنم").click();
+  await button(page, "آماده است").click();
+  await button(page, "به همه‌ی ایران").click();
+  await introduce(page);
+  const photo = page.locator("[data-frame] img").first();
+  await expect(photo).toBeVisible();
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
+  const { data, info } = await sharp(await photo.screenshot()).raw().toBuffer({ resolveWithObject: true });
+  const middle = Math.floor(info.height / 2) * info.width;
+  const isRed = (x: number) => {
+    const at = (middle + x) * info.channels;
+    return data[at] > 150 && data[at + 2] < 100;
+  };
+  expect(isRed(5)).toBe(true);
+  expect(isRed(info.width - 6)).toBe(true);
+});
+
+test("long words without a space push nothing out of a small phone", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.addInitScript(() => {
+    const long = "گلدان‌سفالی‌لعاب‌دار".repeat(4);
+    const answers = {
+      photo: "/photos/sample-jam-480.webp",
+      name: long,
+      category: "food",
+      baha: 1250,
+      readiness: "ready",
+      shipping: "city",
+      ingredients: long,
+      keepsFor: long,
+      description: long.repeat(3),
+    };
+    const maker = { name: long, city: "rasht", phone: "09123456789" };
+    const works = [{ id: "my-1", publishedAt: "2026-12-31T10:00:00.000Z", answers }];
+    localStorage.setItem("my-hojreh", JSON.stringify({ maker, works, draft: { answers } }));
+  });
+  for (const path of [
+    "/",
+    "/items/my-1",
+    "/hojreh/mine",
+    "/my-hojreh",
+    "/my-hojreh/new?step=baha",
+    "/my-hojreh/new?step=preview",
+    "/my-hojreh/edit?item=my-1",
+    "/my-hojreh/new?done=my-1",
+  ]) {
+    await page.goto(path);
+    await expect(page.getByText(/گلدان‌سفالی/).first()).toBeAttached();
+    const outside = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>("main *")]
+        .filter((el) => !el.closest(".visually-hidden") && el.textContent?.trim())
+        .filter((el) => {
+          const box = el.getBoundingClientRect();
+          return box.width > 0 && (box.left < -1 || box.right > document.documentElement.clientWidth + 1);
+        })
+        .map((el) => `${el.tagName}.${el.className}`),
+    );
+    expect(outside, path).toEqual([]);
+  }
+});
+
+test("a double tap answers one question, and «پرسش قبل» leads back", async ({ page }) => {
+  await page.goto("/my-hojreh/new");
+  await button(page, "عکس نمونه، انگشتر نقره").click();
+  await page.getByLabel("نام ساخته").fill("انگشتر");
+  await page.keyboard.press("Enter");
+  await button(page, "زیورآلات").click();
+  await button(page, "با خریدار گفت‌وگو می‌کنم").click();
+  await button(page, "آماده است").dblclick();
+  await expect(question(page, "به کجا می‌فرستید؟")).toBeVisible();
+  await page.getByRole("link", { name: "پرسش قبل" }).click();
+  await expect(question(page, "آماده است یا به سفارش می‌سازید؟")).toBeFocused();
+  await expect(button(page, "آماده است")).toHaveAttribute("aria-pressed", "true");
 });

@@ -25,6 +25,15 @@ figure {
   padding: 0;
 }
 
+/* A name or a list of things may come without a single space. */
+h1,
+h2,
+h3,
+p,
+dd {
+  overflow-wrap: anywhere;
+}
+
 h1,
 h2,
 h3 {

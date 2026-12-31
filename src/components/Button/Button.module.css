@@ -9,13 +9,16 @@
   border: 1.5px solid transparent;
   border-radius: var(--radius);
   font-weight: 700;
+  max-inline-size: 100%;
   text-align: center;
+  overflow-wrap: break-word;
   text-decoration: none;
   cursor: pointer;
   transition:
     transform var(--press) var(--ease-out),
+    color var(--fade) ease,
     background-color var(--fade) ease,
-    text-underline-offset var(--fade) ease;
+    text-decoration-color var(--fade) ease;
 }
 
 .button:active:not(:disabled, [aria-disabled="true"]) {
@@ -44,15 +47,16 @@
 /* Touch screens would keep the look of the last tap. */
 @media (hover: hover) and (pointer: fine) {
   .main:hover {
-    background: color-mix(in srgb, var(--main) 86%, var(--ink));
+    background: var(--hover-main);
   }
 
   .quiet:hover {
-    background: color-mix(in srgb, var(--main) 9%, var(--surface));
+    background: var(--hover-surface);
   }
 
   .link:hover {
-    text-underline-offset: 8px;
+    color: var(--hover-main);
+    text-decoration-color: var(--second);
   }
 }
 
@@ -73,7 +77,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .button {
-    transition: background-color var(--fade) ease;
+    transition:
+      color var(--fade) ease,
+      background-color var(--fade) ease,
+      text-decoration-color var(--fade) ease;
   }
 
   .button:active:not(:disabled, [aria-disabled="true"]) {

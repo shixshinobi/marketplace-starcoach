@@ -5,12 +5,9 @@ import type { SectionId } from "@/lib/sections";
 import { boteh, khatam, kilim } from "@/motifs/geometry";
 import { PATTERN } from "@/motifs/pattern";
 import { Shapes } from "@/motifs/Shapes";
+import { motionTokens } from "@/motion/tokens";
 import { PATTERN_TIMES, type PatternPhase } from "@/motion/patternController";
 import styles from "./PatternBand.module.css";
-
-/** A curve from tokens.css; the animation API cannot read CSS variables itself. */
-const curve = (band: HTMLElement, name: "--ease-out" | "--ease-in-out") =>
-  getComputedStyle(band).getPropertyValue(name).trim();
 
 const WAITING = [
   khatam(["main", "surface", "second"]),
@@ -52,8 +49,8 @@ const stop = (piece: HTMLElement) => {
 };
 
 function leave(stage: HTMLElement) {
-  const easeOut = curve(stage, "--ease-out");
-  const easeInOut = curve(stage, "--ease-in-out");
+  const easeOut = motionTokens(stage).curve("--ease-out");
+  const easeInOut = motionTokens(stage).curve("--ease-in-out");
   const flights = planFlights(stage).map((flight) => ({
     ...flight,
     // A piece may still be on its way back; it turns around from where it is.
@@ -79,7 +76,7 @@ function leave(stage: HTMLElement) {
 }
 
 function comeBack(stage: HTMLElement) {
-  const easeOut = curve(stage, "--ease-out");
+  const easeOut = motionTokens(stage).curve("--ease-out");
   for (const { piece, away, tilt, delay } of planFlights(stage)) {
     stop(piece);
     piece.animate(

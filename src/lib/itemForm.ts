@@ -1,10 +1,10 @@
 import { CATEGORIES, type CategoryId } from "./categories";
+import { plainDigits } from "./format";
 import type { Readiness } from "./item";
 
 /** What a سازنده has said so far about one ساخته. */
 export type Answers = {
   photo?: string;
-  photoSet?: string;
   name?: string;
   category?: CategoryId;
   /** In thousands of toman, or بها با گفت‌وگو. */
@@ -35,7 +35,9 @@ const MAX_DAYS = 365;
 
 const isWhole = (value: unknown, max: number) =>
   Number.isInteger(value) && (value as number) >= 1 && (value as number) <= max;
-const isText = (value: unknown) => typeof value === "string" && value.trim() !== "";
+/** Something that can be read: spaces and marks that nobody sees are no answer. */
+export const isText = (value: unknown): value is string =>
+  typeof value === "string" && /[\p{L}\p{N}]/u.test(value);
 
 /** Whether this ساخته has such a question at all. */
 function isAsked(step: Step, { category, readiness }: Answers, hasMaker: boolean): boolean {
@@ -48,7 +50,7 @@ function isAsked(step: Step, { category, readiness }: Answers, hasMaker: boolean
 function isAnswered(step: Step, answers: Answers, hasMaker: boolean): boolean {
   switch (step) {
     case "photo":
-      return isText(answers.photo);
+      return Boolean(answers.photo);
     case "name":
       return isText(answers.name);
     case "category":
@@ -88,6 +90,13 @@ export function stepToShow(
   return hasCome && isAsked(step, answers, hasMaker) ? step : next;
 }
 
+/** The question before this one, over those that this ساخته does not have. */
+export const previousStep = (step: Step, answers: Answers, hasMaker: boolean): Step | undefined =>
+  STEPS.slice(0, STEPS.indexOf(step)).findLast((each) => isAsked(each, answers, hasMaker));
+
+/** What a card can say about the بها so far; nothing for بها با گفت‌وگو. */
+export const bahaOf = ({ baha }: Answers) => (baha === "talk" ? undefined : baha);
+
 /** «قدم ۲ از ۷». Nothing while one answer of a complete ساخته is being changed. */
 export function progress(step: Step, answers: Answers, hasMaker: boolean) {
   if (nextStep(answers, hasMaker) === "preview") return undefined;
@@ -96,15 +105,7 @@ export function progress(step: Step, answers: Answers, hasMaker: boolean) {
   return { at: numbered.indexOf(step === "days" ? "readiness" : step) + 1, of: numbered.length };
 }
 
-type Reading<T> = { value: T } | { error: string };
-
-const LATIN = "0123456789";
-/** Makes ۱۲ and ١٢ into 12, and drops the spaces and marks people put between digits. */
-const plainDigits = (text: string) =>
-  text
-    .replace(/[۰-۹]/g, (digit) => LATIN[digit.charCodeAt(0) - 0x06f0])
-    .replace(/[٠-٩]/g, (digit) => LATIN[digit.charCodeAt(0) - 0x0660])
-    .replace(/[\s\u200c\u200e\u200f,٬،()-]/g, (mark) => (mark === "-" ? "-" : ""));
+export type Reading<T> = { value: T } | { error: string };
 
 const readWhole = (text: string) => {
   const digits = plainDigits(text);
@@ -124,18 +125,4 @@ export function readDays(text: string): Reading<number> {
   const value = readWhole(text);
   if (isWhole(value, MAX_DAYS)) return { value };
   return { error: "شمار روزها را با رقم بنویسید، از ۱ تا ۳۶۵." };
-}
-
-/** One digit short, so that nobody's phone rings. */
-export const SAMPLE_PHONE = "0900000000";
-/** True for the numbers of the made-up سازنده‌ها too. */
-export const isSamplePhone = (phone: string) => /^090000000\d$/.test(phone);
-export const isPhone = (phone: string) => /^09\d{9}$/.test(phone) || isSamplePhone(phone);
-
-export function readPhone(text: string): Reading<string> {
-  const value = plainDigits(text)
-    .replaceAll("-", "")
-    .replace(/^(\+|00)98/, "0");
-  if (isPhone(value)) return { value };
-  return { error: "شماره‌ی همراه با ۰۹ آغاز می‌شود و یازده رقم دارد." };
 }

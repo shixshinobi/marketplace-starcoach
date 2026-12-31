@@ -1,23 +1,31 @@
 import { CITIES, type CityId } from "./cities";
 import type { CategoryId } from "./categories";
 import type { Item } from "./item";
-import { type Answers, isPhone, nextStep } from "./itemForm";
+import { type Answers, bahaOf, isText, nextStep } from "./itemForm";
 import type { Craft, Maker } from "./maker";
+import { isPhone } from "./phone";
 import { createStored } from "./stored";
 
-/** Who has a حجره in this browser. */
-export type MyMaker = { name: string; city: CityId; phone: string };
+/** How a سازنده introduced themselves. */
+export type Introduction = { name: string; city: CityId; phone: string };
 type Work = { id: string; publishedAt: string; answers: Answers };
+
+/** What waits for a button before anyone else sees it. */
+type Unsaved = { answers: Answers; maker?: Introduction };
 
 /** Everything a سازنده has put in this browser. It never leaves it. */
 export type MyHojreh = {
-  maker?: MyMaker;
+  /** Known from their first ساخته on. */
+  maker?: Introduction;
   works: readonly Work[];
   /** The ساخته‌ی نیمه‌کاره. */
-  draft?: Answers;
-  /** Changes to a published ساخته that are not saved yet. */
-  edit?: { id: string; answers: Answers };
+  draft?: Unsaved;
+  /** By the id of a published ساخته, only what was changed. Each has its own, as tabs may edit two at once. */
+  edits?: Readonly<Record<string, Unsaved>>;
 };
+
+/** What the form works on: a new ساخته, or a published one. */
+export type Slot = "draft" | { edit: string };
 
 /** The id of the سازنده of this browser; a sample سازنده never has it. */
 export const MINE = "mine";
@@ -29,46 +37,76 @@ export const newStamp = (now = new Date()) => ({
   publishedAt: now.toISOString(),
 });
 
-export function answer(record: MyHojreh, slot: "draft" | "edit", more: Answers): MyHojreh {
-  if (slot === "draft") return { ...record, draft: { ...record.draft, ...more } };
-  if (!record.edit) return record;
-  return { ...record, edit: { ...record.edit, answers: { ...record.edit.answers, ...more } } };
+const unsavedIn = (record: MyHojreh, slot: Slot): Unsaved | undefined =>
+  slot === "draft" ? record.draft : record.edits?.[slot.edit];
+
+/** The answers as the form shows them, with the changes that are not saved yet. */
+export function answersIn(record: MyHojreh, slot: Slot): Answers {
+  const published =
+    slot === "draft" ? undefined : record.works.find(({ id }) => id === slot.edit)?.answers;
+  return { ...published, ...unsavedIn(record, slot)?.answers };
 }
+
+/** The introduction as the form shows it. */
+export const makerIn = (record: MyHojreh, slot: Slot): Introduction | undefined =>
+  unsavedIn(record, slot)?.maker ?? record.maker;
+
+function change(record: MyHojreh, slot: Slot, more: Partial<Unsaved>): MyHojreh {
+  const before = unsavedIn(record, slot);
+  const after: Unsaved = {
+    ...before,
+    ...more,
+    answers: { ...before?.answers, ...more.answers },
+  };
+  if (slot === "draft") return { ...record, draft: after };
+  return { ...record, edits: { ...record.edits, [slot.edit]: after } };
+}
+
+export const answer = (record: MyHojreh, slot: Slot, answers: Answers) =>
+  change(record, slot, { answers });
+
+export const introduce = (record: MyHojreh, slot: Slot, maker: Introduction) =>
+  change(record, slot, { maker });
+
+const isComplete = (record: MyHojreh, slot: Slot) =>
+  nextStep(answersIn(record, slot), makerIn(record, slot) !== undefined) === "preview";
 
 export function publish(record: MyHojreh, stamp: { id: string; publishedAt: string }): MyHojreh {
   const { draft, ...rest } = record;
-  if (!draft || nextStep(draft, record.maker !== undefined) !== "preview") return record;
-  return { ...rest, works: [...record.works, { ...stamp, answers: draft }] };
+  if (!draft || !isComplete(record, "draft")) return record;
+  return {
+    ...rest,
+    maker: makerIn(record, "draft"),
+    works: [...record.works, { ...stamp, answers: draft.answers }],
+  };
 }
 
 export function startOver({ draft, ...rest }: MyHojreh): MyHojreh {
   return rest;
 }
 
+/** Forgets the changes to a ساخته that were left without saving. */
 export function startEdit(record: MyHojreh, id: string): MyHojreh {
-  const work = record.works.find((each) => each.id === id);
-  return work ? { ...record, edit: { id, answers: work.answers } } : record;
+  const { [id]: left, ...edits } = record.edits ?? {};
+  return left ? { ...record, edits } : record;
 }
 
-export function saveEdit(record: MyHojreh): MyHojreh {
-  const { edit, ...rest } = record;
-  if (!edit || nextStep(edit.answers, true) !== "preview") return record;
+export function saveEdit(record: MyHojreh, id: string): MyHojreh {
+  const slot = { edit: id };
+  if (!unsavedIn(record, slot) || !isComplete(record, slot)) return record;
   return {
-    ...rest,
+    ...startEdit(record, id),
+    maker: makerIn(record, slot),
     works: record.works.map((work) =>
-      work.id === edit.id ? { ...work, answers: edit.answers } : work,
+      work.id === id ? { ...work, answers: answersIn(record, slot) } : work,
     ),
   };
 }
 
-export function remove(record: MyHojreh, id: string): MyHojreh {
-  const { edit, ...rest } = record;
-  return {
-    ...rest,
-    works: record.works.filter((work) => work.id !== id),
-    ...(edit && edit.id !== id && { edit }),
-  };
-}
+export const remove = (record: MyHojreh, id: string): MyHojreh => ({
+  ...startEdit(record, id),
+  works: record.works.filter((work) => work.id !== id),
+});
 
 /** The works as every other ساخته in the ویترین. */
 export function myItems({ maker, works }: MyHojreh): readonly Item[] {
@@ -77,11 +115,11 @@ export function myItems({ maker, works }: MyHojreh): readonly Item[] {
 }
 
 /** `answers` must be complete. */
-export function toItem(
+function toItem(
   answers: Answers,
-  { id, publishedAt, maker }: { id: string; publishedAt: string; maker: MyMaker },
+  { id, publishedAt, maker }: { id: string; publishedAt: string; maker: Introduction },
 ): Item {
-  const { photo, photoSet, name, category, baha, readiness, shipping } = answers;
+  const { photo, name, category, readiness, shipping } = answers;
   const isFood = category === "food";
   return {
     id,
@@ -89,10 +127,9 @@ export function toItem(
     makerId: MINE,
     city: maker.city,
     photo,
-    photoSet,
     name: name!.trim(),
     category: category!,
-    baha: baha === "talk" ? undefined : baha,
+    baha: bahaOf(answers),
     readiness: readiness!,
     makingDays: readiness === "made-to-order" ? answers.makingDays : undefined,
     shipping: shipping!,
@@ -112,7 +149,7 @@ const CRAFT_OF: Record<CategoryId, Craft> = {
   food: "ghalamkar",
 };
 
-/** Their حجره: a newcomer's, whose craft is that of their first ساخته. */
+/** Their حجره: a تازه‌وارد, whose هنر is that of their first ساخته. */
 export function myMaker({ maker, works }: MyHojreh): Maker | undefined {
   if (!maker) return undefined;
   const first = works[0]?.answers.category;
@@ -125,14 +162,13 @@ const isObject = (value: unknown): value is Record<string, unknown> =>
 /** Trusts nothing: what was saved may be from an older version, or changed by hand. */
 export function readMyHojreh(saved: unknown): MyHojreh {
   if (!isObject(saved) || !Array.isArray(saved.works)) return { works: [] };
-  const { maker, works, draft, edit } = saved as Record<string, unknown> & { works: unknown[] };
+  const { maker, works, draft, edits } = saved as Record<string, unknown> & { works: unknown[] };
+  const sound = isObject(edits) ? Object.entries(edits).filter(([, edit]) => isUnsaved(edit)) : [];
   return {
     works: works.filter(isWork),
-    ...(isMaker(maker) && { maker }),
-    ...(isAnswers(draft) && { draft }),
-    ...(isObject(edit) &&
-      typeof edit.id === "string" &&
-      isAnswers(edit.answers) && { edit: { id: edit.id, answers: edit.answers } }),
+    ...(isIntroduction(maker) && { maker }),
+    ...(isUnsaved(draft) && { draft }),
+    ...(sound.length > 0 && { edits: Object.fromEntries(sound) as MyHojreh["edits"] }),
   };
 }
 
@@ -149,13 +185,17 @@ const isWork = (work: unknown): work is Work =>
   isAnswers(work.answers) &&
   nextStep(work.answers, true) === "preview";
 
-const isMaker = (maker: unknown): maker is MyMaker =>
+const isIntroduction = (maker: unknown): maker is Introduction =>
   isObject(maker) &&
-  typeof maker.name === "string" &&
-  maker.name.trim() !== "" &&
+  isText(maker.name) &&
   CITIES.some(({ id }) => id === maker.city) &&
   typeof maker.phone === "string" &&
   isPhone(maker.phone);
+
+const isUnsaved = (unsaved: unknown): unsaved is Unsaved =>
+  isObject(unsaved) &&
+  isAnswers(unsaved.answers) &&
+  (unsaved.maker === undefined || isIntroduction(unsaved.maker));
 
 export const createMyHojreh = (storage: () => Pick<Storage, "getItem" | "setItem">) =>
   createStored("my-hojreh", readMyHojreh, storage);

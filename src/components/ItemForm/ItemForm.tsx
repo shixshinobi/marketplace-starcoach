@@ -1,52 +1,67 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { Choices } from "@/components/Choices/Choices";
-import { FramedPhoto } from "@/components/FramedPhoto/FramedPhoto";
+import { ItemThumb } from "@/components/ItemThumb/ItemThumb";
 import { MomentArea } from "@/components/MomentArea/MomentArea";
 import { StepCount } from "@/components/StepCount/StepCount";
 import { CATEGORIES } from "@/lib/categories";
 import { cityName } from "@/lib/cities";
 import { formatBaha } from "@/lib/format";
-import { type Answers, progress, type Step } from "@/lib/itemForm";
-import type { MyMaker } from "@/lib/myHojreh";
+import { type Answers, bahaOf, previousStep, progress, type Step } from "@/lib/itemForm";
+import type { Introduction, Slot } from "@/lib/myHojreh";
 import styles from "./ItemForm.module.css";
 import { ItemPreview } from "./ItemPreview";
 import { PhotoStep } from "./PhotoStep";
 import { BahaStep, DaysStep, FoodStep, MakerStep, NameStep } from "./WrittenSteps";
 
 type ItemFormProps = {
-  /** A new ساخته, or changes to a published one. */
-  slot: "draft" | "edit";
+  slot: Slot;
   step: Step | "preview";
   answers: Answers;
-  maker?: MyMaker;
+  maker?: Introduction;
   hasWorks: boolean;
   urlOf: (step: Step) => string;
   /** A sound answer, after which the next question comes. */
   onAnswer: (more: Answers) => void;
-  onMaker: (maker: MyMaker) => void;
+  onMaker: (maker: Introduction) => void;
   onDescribe: (description: string) => void;
   onFinish: () => void;
 };
 
 /** One question at a time about a ساخته, and at the end what it will look like. */
 export function ItemForm(props: ItemFormProps) {
-  const { step, answers, maker } = props;
+  const { step, answers, maker, urlOf } = props;
   const [title, content] = ask(props);
-  const count = step === "preview" ? undefined : progress(step, answers, maker !== undefined);
+  const hasMaker = maker !== undefined;
+  const count = step === "preview" ? undefined : progress(step, answers, hasMaker);
+  const before = step === "preview" ? undefined : previousStep(step, answers, hasMaker);
   return (
     <>
       {count && <StepCount {...count} />}
       <MomentArea moment={step} title={title}>
-        {step !== "preview" && step !== "photo" && <SoFar answers={answers} />}
+        {step !== "preview" && step !== "photo" && (
+          <ItemThumb answers={answers}>
+            {answers.baha !== undefined && <span>{formatBaha(bahaOf(answers))}</span>}
+          </ItemThumb>
+        )}
         <div data-fresh className={styles.content}>
           {content}
         </div>
+        {count && before && (
+          <div>
+            <ButtonLink href={urlOf(before)} variant="link" stays>
+              پرسش قبل
+            </ButtonLink>
+          </div>
+        )}
       </MomentArea>
     </>
   );
 }
+
+const finishLabel = (slot: Slot) => (slot === "draft" ? "گذاشتن در ویترین" : "ثبت تغییرها");
 
 const READINESS = [
   { id: "ready", label: "آماده است" },
@@ -112,7 +127,16 @@ function ask(props: ItemFormProps): [title: string, content: ReactNode] {
     case "maker":
       return [
         "خریدار شما را چگونه بشناسد؟",
-        <MakerStep key={step} maker={maker} hasWorks={hasWorks} onMaker={onMaker} />,
+        <MakerStep
+          key={step}
+          maker={maker}
+          note={
+            hasWorks
+              ? `پس از «${finishLabel(slot)}»، برای همه‌ی ساخته‌هایتان عوض می‌شود.`
+              : undefined
+          }
+          onMaker={onMaker}
+        />,
       ];
     case "preview":
       return [
@@ -123,30 +147,8 @@ function ask(props: ItemFormProps): [title: string, content: ReactNode] {
           maker={maker!}
           urlOf={urlOf}
           onDescribe={onDescribe}
-          finish={{ label: slot === "edit" ? "ثبت تغییرها" : "گذاشتن در ویترین", onFinish }}
+          finish={{ label: finishLabel(slot), onFinish }}
         />,
       ];
   }
-}
-
-/** The card as it grows with each answer. */
-function SoFar({ answers: { photo, photoSet, name, baha } }: { answers: Answers }) {
-  return (
-    <div className={styles.soFar}>
-      <span className={styles.thumb}>
-        <FramedPhoto src={photo} srcSet={photoSet} sizes="64px" />
-      </span>
-      {name && (
-        <p>
-          <strong>{name}</strong>
-          {baha !== undefined && (
-            <>
-              <br />
-              {formatBaha(baha === "talk" ? undefined : baha)}
-            </>
-          )}
-        </p>
-      )}
-    </div>
-  );
 }

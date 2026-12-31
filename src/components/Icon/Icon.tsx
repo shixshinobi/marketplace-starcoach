@@ -142,8 +142,7 @@ const isThing = (name: IconName) => CATEGORIES.some(({ id }) => id === name);
 
 type IconProps = {
   name: IconName;
-  /** For a place with little room. */
-  size?: "small" | "normal";
+  size?: "small" | "normal" | "large";
   /** Rings once as it comes in. */
   rings?: boolean;
 };

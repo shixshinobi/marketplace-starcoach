@@ -6,12 +6,12 @@ import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { GuideMessage } from "@/components/GuideMessage/GuideMessage";
 import { Icon } from "@/components/Icon/Icon";
 import { ItemGrid } from "@/components/ItemGrid/ItemGrid";
-import { FramedPhoto } from "@/components/FramedPhoto/FramedPhoto";
+import { ItemThumb } from "@/components/ItemThumb/ItemThumb";
 import { Opening } from "@/components/Opening/Opening";
 import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { newestFirst } from "@/lib/item";
 import type { Answers } from "@/lib/itemForm";
-import { MINE, myHojreh, myItems, remove, startEdit, startOver } from "@/lib/myHojreh";
+import { MINE, type MyHojreh, myHojreh, myItems, remove, startEdit, startOver } from "@/lib/myHojreh";
 import { useMyHojreh } from "@/lib/useMyHojreh";
 import styles from "./MyHojrehView.module.css";
 
@@ -20,7 +20,7 @@ const NEW = "/my-hojreh/new";
 /** حجره‌ی من: what to do next, and everything the سازنده has put in the ویترین. */
 export function MyHojrehView() {
   const mine = useMyHojreh();
-  const [removed, setRemoved] = useState<string>();
+  const [removed, setRemoved] = useState<{ id: string; name: string }>();
   const news = useRef<HTMLDivElement>(null);
 
   // The pressed button went away with its ساخته.
@@ -34,7 +34,7 @@ export function MyHojrehView() {
   return (
     <div className={styles.page}>
       <div ref={news} role="status" tabIndex={-1} className={styles.news}>
-        {removed && `«${removed}» از ویترین برداشته شد.`}
+        {removed && <span key={removed.id}>{`«${removed.name}» از ویترین برداشته شد.`}</span>}
       </div>
       {items.length === 0 || !maker ? (
         <Start draft={draft} isKnown={maker !== undefined} />
@@ -56,7 +56,7 @@ export function MyHojrehView() {
           {draft && (
             <section className={styles.half} aria-labelledby="half">
               <h2 id="half">ساخته‌ای نیمه‌کاره دارید</h2>
-              <HalfDone draft={draft} />
+              <HalfDone answers={draft.answers} />
             </section>
           )}
           <section className={styles.works} aria-labelledby="works">
@@ -77,7 +77,7 @@ export function MyHojrehView() {
                     name={name}
                     onRemove={() => {
                       myHojreh.update((record) => remove(record, id));
-                      setRemoved(name);
+                      setRemoved({ id, name });
                     }}
                   />
                 </div>
@@ -91,7 +91,7 @@ export function MyHojrehView() {
 }
 
 /** With nothing in the ویترین there is only one thing to do. */
-function Start({ draft, isKnown }: { draft?: Answers; isKnown: boolean }) {
+function Start({ draft, isKnown }: { draft?: MyHojreh["draft"]; isKnown: boolean }) {
   if (draft) {
     return (
       <GuideMessage
@@ -99,7 +99,7 @@ function Start({ draft, isKnown }: { draft?: Answers; isKnown: boolean }) {
         title="ساخته‌ای نیمه‌کاره دارید"
         text="پاسخ‌هایتان سر جای خود هستند. از همان‌جا ادامه دهید."
       >
-        <HalfDone draft={draft} />
+        <HalfDone answers={draft.answers} />
       </GuideMessage>
     );
   }
@@ -122,13 +122,10 @@ function Start({ draft, isKnown }: { draft?: Answers; isKnown: boolean }) {
   );
 }
 
-function HalfDone({ draft: { photo, photoSet, name } }: { draft: Answers }) {
+function HalfDone({ answers }: { answers: Answers }) {
   return (
     <div className={styles.halfDone}>
-      <span className={styles.thumb}>
-        <FramedPhoto src={photo} srcSet={photoSet} sizes="64px" />
-      </span>
-      {name && <strong>{name}</strong>}
+      <ItemThumb answers={answers} />
       <div className={styles.row}>
         <ButtonLink href={NEW} variant="main">
           ادامه

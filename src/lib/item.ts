@@ -11,8 +11,6 @@ export type Item = {
   /** In thousands of toman. Missing means بها با گفت‌وگو. */
   baha?: number;
   photo?: string;
-  /** The same photo in more sizes, for `srcset`. */
-  photoSet?: string;
   readiness: Readiness;
   /** How long a سفارشی takes. */
   makingDays?: number;
@@ -23,7 +21,7 @@ export type Item = {
   description?: string;
   /** محدوده‌ی ارسال: all of Iran, or only the سازنده's own city. */
   shipping: "iran" | "city";
-  /** When it came to the ویترین, as YYYY-MM-DD. */
+  /** When it came to the ویترین, as YYYY-MM-DD, or a full ISO time for one put in this browser. */
   publishedAt: string;
   /** For خوراک خانگی. */
   food?: { ingredients: string; keepsFor: string };
@@ -32,7 +30,7 @@ export type Item = {
 };
 
 /** What a card needs to know. */
-export type CardItem = Pick<Item, "id" | "name" | "baha" | "photo" | "photoSet">;
+export type CardItem = Pick<Item, "id" | "name" | "baha" | "photo">;
 
 export const newestFirst = (items: readonly Item[]) =>
   [...items].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));

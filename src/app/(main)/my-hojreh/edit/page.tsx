@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "ویرایش ساخته" };
 export default function EditItemPage() {
   return (
     <Suspense fallback={<Opening />}>
-      <ItemFormPage slot="edit" />
+      <ItemFormPage isNew={false} />
     </Suspense>
   );
 }

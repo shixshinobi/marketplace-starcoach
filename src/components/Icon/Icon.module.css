@@ -13,6 +13,12 @@
   block-size: 26px;
 }
 
+.large {
+  inline-size: 44px;
+  block-size: 44px;
+  stroke-width: 1.4;
+}
+
 .small {
   inline-size: 20px;
   block-size: 20px;
@@ -32,7 +38,7 @@
 .tick {
   stroke-width: 3.4;
   stroke-dasharray: 1;
-  transition: stroke-dashoffset 260ms var(--ease-out);
+  transition: stroke-dashoffset var(--draw) var(--ease-out);
 }
 
 [data-shown="false"] .tick {
@@ -40,7 +46,7 @@
 }
 
 .rings {
-  animation: ring 520ms var(--ease-in-out);
+  animation: ring var(--ring) var(--ease-in-out);
 }
 
 @keyframes ring {
@@ -60,8 +66,8 @@
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .icon :is(g, path, circle) {
     transition:
-      transform 180ms var(--ease-out),
-      stroke-dashoffset 260ms var(--ease-out);
+      transform var(--lift) var(--ease-out),
+      stroke-dashoffset var(--draw) var(--ease-out);
   }
 
   :is(a, button, label):hover .awning {
@@ -126,7 +132,7 @@
 
   /* The things a سازنده chooses from are only lifted. */
   .thing {
-    transition: transform 180ms var(--ease-out);
+    transition: transform var(--lift) var(--ease-out);
   }
 
   :is(a, button, label):hover .thing {

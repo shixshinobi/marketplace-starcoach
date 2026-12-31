@@ -9,9 +9,9 @@
   grid-area: 1 / 1;
   align-items: center;
   transition:
-    opacity 200ms var(--ease-out),
-    transform 200ms var(--ease-out),
-    filter 200ms var(--ease-out);
+    opacity var(--swap) var(--ease-out),
+    transform var(--swap) var(--ease-out),
+    filter var(--swap) var(--ease-out);
 }
 
 .face[data-shown="false"] {

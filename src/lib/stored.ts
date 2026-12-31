@@ -14,12 +14,16 @@ export function createStored<T>(
   let value = parse(null);
   /** What `value` was read from; `undefined` before the first look. */
   let source: string | null | undefined;
-  let isKept = true;
+  /** The changes there was no room for. They live as long as this page, and wait for room. */
+  let unkept: ((now: T) => T)[] = [];
 
   const tell = () => listeners.forEach((listener) => listener());
 
   function onOtherTab(event: StorageEvent) {
-    if (event.key === key) tell();
+    if (event.key !== key) return;
+    // What that tab took away may have made room.
+    if (unkept.length > 0) write(get());
+    tell();
   }
 
   function get(): T {
@@ -27,7 +31,7 @@ export function createStored<T>(
       const saved = storage().getItem(key);
       if (saved !== source) {
         source = saved;
-        value = parse(fromJson(saved));
+        value = unkept.reduce((now, change) => change(now), parse(fromJson(saved)));
       }
     } catch {
       // Reading is not allowed here; what this page itself has saved is all there is.
@@ -35,26 +39,31 @@ export function createStored<T>(
     return value;
   }
 
+  function write(next: T) {
+    const text = JSON.stringify(next);
+    try {
+      storage().setItem(key, text);
+      source = text;
+      unkept = [];
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   return {
     get,
 
     /** Whether the last change will still be there when the page is opened again. */
-    isKept: () => isKept,
+    isKept: () => unkept.length === 0,
 
+    /** `change` may run again on what another tab has written, so it must not depend on anything else. */
     update(change: (now: T) => T) {
       const before = get();
       const after = change(before);
       if (after === before) return;
       value = after;
-      const text = JSON.stringify(after);
-      try {
-        storage().setItem(key, text);
-        source = text;
-        isKept = true;
-      } catch {
-        // Not allowed, or no room: the value lives as long as this page.
-        isKept = false;
-      }
+      if (!write(after)) unkept.push(change);
       tell();
     },
 

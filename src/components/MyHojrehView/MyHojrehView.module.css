@@ -45,12 +45,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-3) var(--space-4);
-  overflow-wrap: anywhere;
-}
-
-.thumb {
-  flex: none;
-  inline-size: 64px;
 }
 
 .works {
@@ -65,7 +59,7 @@
 }
 
 .asking {
-  transition: opacity 180ms var(--ease-out);
+  transition: opacity var(--enter) var(--ease-out);
 
   @starting-style {
     opacity: 0;

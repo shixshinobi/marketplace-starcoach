@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "ساخته‌ی تازه" };
 export default function NewItemPage() {
   return (
     <Suspense fallback={<Opening />}>
-      <ItemFormPage slot="draft" />
+      <ItemFormPage isNew />
     </Suspense>
   );
 }

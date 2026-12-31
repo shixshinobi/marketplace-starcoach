@@ -1,4 +1,5 @@
 import { type ReactNode, useId } from "react";
+import { ErrorText } from "./ErrorText";
 import styles from "./Field.module.css";
 
 export type FieldTexts = {
@@ -32,11 +33,7 @@ export function FieldFrame({
         "aria-invalid": error ? true : undefined,
         "aria-describedby": describedBy || undefined,
       })}
-      {error && (
-        <p id={`${id}-error`} className={styles.error}>
-          {error}
-        </p>
-      )}
+      <ErrorText id={`${id}-error`}>{error}</ErrorText>
     </div>
   );
 }

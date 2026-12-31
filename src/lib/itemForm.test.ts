@@ -2,21 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   type Answers,
   nextStep,
+  previousStep,
   progress,
   readBaha,
   readDays,
-  readPhone,
   stepToShow,
 } from "./itemForm";
+import { sampleAnswers } from "./sampleItem";
 
-const jug: Answers = {
-  photo: "/photos/x-480.webp",
-  name: "تنگ",
-  category: "pottery",
-  baha: 350,
-  readiness: "ready",
-  shipping: "iran",
-};
+const jug = sampleAnswers;
 
 describe("the next question", () => {
   it("is the first one without an answer, in the agreed order", () => {
@@ -47,7 +41,9 @@ describe("the next question", () => {
   });
 
   it("asks again for an answer that cannot be right", () => {
-    expect(nextStep({ ...jug, name: "  " }, true)).toBe("name");
+    for (const name of ["  ", "\u200c", "\u200b\u200f", "…"]) {
+      expect(nextStep({ ...jug, name }, true)).toBe("name");
+    }
     expect(nextStep({ ...jug, category: "cars" as never }, true)).toBe("category");
     expect(nextStep({ ...jug, baha: -5 }, true)).toBe("baha");
   });
@@ -117,16 +113,10 @@ it("reads the days it takes, from 1 to 365", () => {
   for (const text of ["", "0", "۴۰۰", "ده"]) expect(readDays(text)).toHaveProperty("error");
 });
 
-describe("the phone number", () => {
-  it.each([
-    ["09123456789", "09123456789"],
-    ["۰۹۱۲ ۳۴۵ ۶۷۸۹", "09123456789"],
-    ["+98 912-345-6789", "09123456789"],
-    ["0098 912 345 6789", "09123456789"],
-    ["۰۹۰۰ ۰۰۰ ۰۰۰", "0900000000"],
-  ])("reads %s", (text, value) => expect(readPhone(text)).toEqual({ value }));
-
-  it.each(["", "09123456", "0912345678", "02112345678", "سلام"])("does not take «%s»", (text) => {
-    expect(readPhone(text)).toEqual({ error: expect.stringContaining("یازده رقم") });
-  });
+it("leads back to the question before, over those that were not asked", () => {
+  expect(previousStep("photo", {}, false)).toBeUndefined();
+  expect(previousStep("name", { photo: jug.photo }, false)).toBe("photo");
+  expect(previousStep("shipping", jug, true)).toBe("readiness");
+  expect(previousStep("shipping", { ...jug, readiness: "made-to-order" }, true)).toBe("days");
+  expect(previousStep("maker", jug, false)).toBe("shipping");
 });

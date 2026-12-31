@@ -1,32 +1,26 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { type Answers, nextStep, type Step } from "@/lib/itemForm";
-import type { MyMaker } from "@/lib/myHojreh";
+import type { Introduction, Slot } from "@/lib/myHojreh";
+import { sampleAnswers } from "@/lib/sampleItem";
 import { shrinkPhoto } from "@/lib/shrinkPhoto";
 import { ItemForm } from "./ItemForm";
 
 vi.mock("@/lib/shrinkPhoto", () => ({ shrinkPhoto: vi.fn() }));
 
-const jug: Answers = {
-  photo: "/photos/x-480.webp",
-  name: "تنگ",
-  category: "pottery",
-  baha: 350,
-  readiness: "ready",
-  shipping: "iran",
-};
-const nasrin: MyMaker = { name: "نسرین", city: "rasht", phone: "09123456789" };
+const jug = sampleAnswers;
+const nasrin: Introduction = { name: "نسرین", city: "rasht", phone: "09123456789" };
 const onFinish = vi.fn();
-const latest = { answers: {} as Answers, maker: undefined as MyMaker | undefined };
+const latest = { answers: {} as Answers, maker: undefined as Introduction | undefined };
 
 /** Goes on as the page does, without its address. */
-function Form(start: { step: Step | "preview"; answers?: Answers; maker?: MyMaker; slot?: "draft" | "edit" }) {
+function Form(start: { step: Step | "preview"; answers?: Answers; maker?: Introduction; slot?: Slot }) {
   const [state, setState] = useState({ answers: {}, ...start });
   latest.answers = state.answers;
   latest.maker = state.maker;
-  const go = (answers: Answers, maker?: MyMaker) =>
+  const go = (answers: Answers, maker?: Introduction) =>
     setState({ ...state, answers, maker, step: nextStep(answers, maker !== undefined) });
   return (
     <ItemForm
@@ -213,8 +207,35 @@ describe("the preview", () => {
   });
 
   it("saves changes instead of publishing while a ساخته is being edited", () => {
-    render(<Form slot="edit" step="preview" answers={jug} maker={nasrin} />);
+    render(<Form slot={{ edit: "my-1" }} step="preview" answers={jug} maker={nasrin} />);
     expect(screen.getByRole("button", { name: "ثبت تغییرها" })).toBeVisible();
     expect(screen.queryByRole("button", { name: "گذاشتن در ویترین" })).not.toBeInTheDocument();
   });
+});
+
+it("leads back to the question before, but not from the first or while one answer is changed", () => {
+  const back = () => screen.queryByRole("link", { name: "پرسش قبل" });
+  const { unmount } = render(<Form step="photo" />);
+  expect(back()).toBeNull();
+  unmount();
+  const second = render(<Form step="shipping" answers={{ ...jug, readiness: "made-to-order", makingDays: 3, shipping: undefined }} />);
+  expect(back()).toHaveAttribute("href", "?step=days");
+  second.unmount();
+  render(<Form step="baha" answers={jug} maker={nasrin} />);
+  expect(back()).toBeNull();
+});
+
+it("does not take the second tap of a double one for an answer to the next question", async () => {
+  render(<Form step="readiness" answers={{ ...jug, readiness: undefined, shipping: undefined }} />);
+  fireEvent.click(screen.getByRole("button", { name: "آماده است" }), { detail: 1 });
+  fireEvent.click(screen.getByRole("button", { name: "به همه‌ی ایران" }), { detail: 2 });
+  expect(title()).toHaveTextContent("به کجا می‌فرستید؟");
+  expect(latest.answers.shipping).toBeUndefined();
+});
+
+it("does not take a name that nobody can see, and has the error read out where focus already is", async () => {
+  render(<Form step="name" answers={{ photo: jug.photo }} />);
+  await userEvent.type(screen.getByLabelText("نام ساخته"), "\u200c{Enter}");
+  expect(title()).toHaveTextContent("نامش را چه می‌گذارید؟");
+  expect(screen.getByRole("alert")).toHaveTextContent("نامی کوتاه بنویسید");
 });

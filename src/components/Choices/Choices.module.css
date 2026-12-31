@@ -34,11 +34,11 @@
 
 @media (hover: hover) and (pointer: fine) {
   .choice:hover {
-    background: color-mix(in srgb, var(--main) 9%, var(--surface));
+    background: var(--hover-surface);
   }
 
   .choice[aria-pressed="true"]:hover {
-    background: color-mix(in srgb, var(--main) 86%, var(--ink));
+    background: var(--hover-main);
   }
 }
 

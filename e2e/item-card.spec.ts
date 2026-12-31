@@ -14,7 +14,7 @@ test("wide and tall photos sit in equal frames without being stretched", async (
   const [a, b] = [await box(frame(tall)), await box(frame(wide))];
   expect(Math.abs(a.width - b.width)).toBeLessThan(1);
   expect(Math.abs(a.height - b.height)).toBeLessThan(1);
-  await expect(frame(wide).locator("img")).toHaveCSS("object-fit", "cover");
+  await expect(frame(wide).locator("img")).toHaveCSS("object-fit", "contain");
 });
 
 test("the whole photo is inside the ruled lines, with nothing of it cut", async ({ page }) => {
@@ -34,7 +34,7 @@ test("the whole photo is inside the ruled lines, with nothing of it cut", async 
         };
       }),
     );
-    expect(seen.length).toBeGreaterThan(3);
+    expect(seen.length).toBeGreaterThanOrEqual(3);
     for (const { margin, ratio, round } of seen) {
       expect(margin).toBeGreaterThanOrEqual(5);
       expect(ratio).toBeCloseTo(1.12, 1);

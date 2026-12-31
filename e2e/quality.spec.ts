@@ -46,7 +46,7 @@ const save = async (page: Page, path: string) => {
     };
     const maker = { name: "نسرین", city: "rasht", phone: "09123456789" };
     const works = [{ id: "my-1", publishedAt: "2026-12-31T10:00:00.000Z", answers }];
-    localStorage.setItem("my-hojreh", JSON.stringify({ maker, works, draft: answers }));
+    localStorage.setItem("my-hojreh", JSON.stringify({ maker, works, draft: { answers } }));
   });
 };
 
@@ -144,6 +144,7 @@ test("every control is at least 44 by 44 pixels", async ({ page }) => {
 
 test("a pressed button and card sink at once and come back", async ({ page }) => {
   await page.goto("/design-system");
+  await entrancesEnd(page); // the largest page of all; no page a خریدار sees is this busy
   for (const target of [
     page.getByRole("button", { name: "پیدا کن" }),
     page.getByRole("link", { name: /تنگ سفالی/ }),
