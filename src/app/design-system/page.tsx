@@ -7,6 +7,8 @@ import { CraftEdge } from "@/components/CraftEdge/CraftEdge";
 import { Divider } from "@/components/Divider/Divider";
 import { EmptyChest } from "@/components/EmptyChest/EmptyChest";
 import { Field } from "@/components/Field/Field";
+import { SelectField } from "@/components/Field/SelectField";
+import { TextArea } from "@/components/Field/TextArea";
 import { ItemCard } from "@/components/ItemCard/ItemCard";
 import { MakerEmblem } from "@/components/MakerEmblem/MakerEmblem";
 import { MakerIntro } from "@/components/MakerIntro/MakerIntro";
@@ -15,6 +17,7 @@ import { ReadinessTag } from "@/components/ReadinessTag/ReadinessTag";
 import { Rug } from "@/components/Rug/Rug";
 import { SaveButton } from "@/components/SaveButton/SaveButton";
 import { Shamseh } from "@/components/Shamseh/Shamseh";
+import { StepCount } from "@/components/StepCount/StepCount";
 import { TextLink } from "@/components/TextLink/TextLink";
 import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { MAKERS } from "@/data/makers";
@@ -22,6 +25,7 @@ import { formatBaha } from "@/lib/format";
 import type { CardItem } from "@/lib/item";
 import { CRAFTS as MAKER_CRAFTS } from "@/lib/maker";
 import { GHALAMKAR, KHATAM, KILIM, TERMEH, TILES } from "@/motifs/crafts";
+import { ChoicesDemo } from "./ChoicesDemo";
 import { FormDemo } from "./FormDemo";
 import { MomentDemo } from "./MomentDemo";
 import { MotionDemo } from "./MotionDemo";
@@ -200,6 +204,8 @@ export default function DesignSystemPage() {
 
       <section className={styles.section}>
         <h2>فیلدها</h2>
+        <StepCount at={2} of={7} />
+        <ChoicesDemo />
         <div className={styles.columns}>
           <FormDemo />
           <Field
@@ -207,6 +213,10 @@ export default function DesignSystemPage() {
             defaultValue="چهارصد"
             error="بها را با رقم بنویسید، مثل ۴۰۰."
           />
+          <SelectField label="شهر شما" error="شهرتان را انتخاب کنید.">
+            <option value="">انتخاب کنید</option>
+          </SelectField>
+          <TextArea label="توضیح ساخته (اختیاری)" hint="چه اندازه‌ای دارد؟" />
         </div>
       </section>
 

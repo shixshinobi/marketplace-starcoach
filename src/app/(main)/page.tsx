@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { CraftEdge } from "@/components/CraftEdge/CraftEdge";
 import { GanjehLink } from "@/components/GanjehLink/GanjehLink";
 import { HomeSections } from "@/components/HomeSections/HomeSections";
+import { MakerInvitation } from "@/components/MakerInvitation/MakerInvitation";
 import { Question } from "@/components/Question/Question";
 import { QuestionFromAddress } from "@/components/Question/QuestionFromAddress";
 import { TextLink } from "@/components/TextLink/TextLink";
@@ -23,6 +24,7 @@ export default function BazaarPage() {
         <QuestionFromAddress items={ITEMS} />
       </Suspense>
       <HomeSections items={ITEMS} picks={HOME} maker={findMaker(HOME.makerOfTheWeek)!} />
+      <MakerInvitation />
       <footer className={styles.footer}>
         <div className={styles.tiles}>
           <div>

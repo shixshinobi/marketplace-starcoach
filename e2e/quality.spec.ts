@@ -9,7 +9,18 @@ const NEW_PAGES = [
   "/ganjeh",
   "/photo-credits",
 ];
-const PAGES = ["/", "/messages", "/my-hojreh", "/design-system", "/no-such-page", ...NEW_PAGES];
+/** Every question of the form, and what follows it; `save` puts what they need in the browser. */
+const MAKER_PAGES = [
+  ...["photo", "name", "category", "baha", "readiness", "days", "shipping", "food", "maker", "preview"].map(
+    (step) => `/my-hojreh/new?step=${step}`,
+  ),
+  "/my-hojreh/new?done=my-1",
+  "/my-hojreh/edit?item=my-1",
+  "/my-hojreh?full",
+  "/items/my-1",
+  "/hojreh/mine",
+];
+const PAGES = ["/", "/messages", "/my-hojreh", "/design-system", "/no-such-page", ...NEW_PAGES, ...MAKER_PAGES];
 
 /** Entrances fade in; colours and places are only right once they end. */
 const entrancesEnd = async (page: Page) => {
@@ -17,8 +28,31 @@ const entrancesEnd = async (page: Page) => {
   await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== "running"));
 };
 
+/** A سازنده with a published ساخته and a complete ساخته‌ی نیمه‌کاره, for the pages that need one. */
+const save = async (page: Page, path: string) => {
+  if (!MAKER_PAGES.includes(path)) return;
+  await page.addInitScript(() => {
+    const answers = {
+      photo: "/photos/sample-jam-480.webp",
+      name: "مربای تمشک کوهی با هل و گلاب، پخته در دیگ مسی مادربزرگ و روی آتش هیزم",
+      category: "food",
+      baha: 1250,
+      readiness: "made-to-order",
+      makingDays: 12,
+      shipping: "city",
+      ingredients: "تمشک، شکر، هل، گلاب",
+      keepsFor: "شش ماه در یخچال",
+      description: "هر شیشه نیم کیلو است.",
+    };
+    const maker = { name: "نسرین", city: "rasht", phone: "09123456789" };
+    const works = [{ id: "my-1", publishedAt: "2026-12-31T10:00:00.000Z", answers }];
+    localStorage.setItem("my-hojreh", JSON.stringify({ maker, works, draft: answers }));
+  });
+};
+
 for (const path of PAGES) {
   test(`${path} has no accessibility errors`, async ({ page }) => {
+    await save(page, path);
     await page.goto(path);
     await entrancesEnd(page);
     const { violations } = await new AxeBuilder({ page }).analyze();
@@ -26,6 +60,7 @@ for (const path of PAGES) {
   });
 
   test(`${path} fits narrow, medium and wide screens`, async ({ page }, testInfo) => {
+    await save(page, path);
     test.slow(); // three whole pages and pictures; a busy computer needs the time
     for (const width of [360, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
@@ -54,13 +89,16 @@ for (const path of PAGES) {
   });
 }
 
-for (const path of ["/", "/messages", "/items/sohan", "/items", "/design-system"]) {
+const TAB_PAGES = ["/", "/messages", "/items/sohan", "/items", "/design-system"];
+const TAB_MAKER_PAGES = ["photo", "maker", "preview"].map((step) => `/my-hojreh/new?step=${step}`);
+for (const path of [...TAB_PAGES, ...TAB_MAKER_PAGES, "/my-hojreh?full"]) {
   test(`every control in ${path} can be reached with Tab and shows its focus`, async ({ page }) => {
+    await save(page, path);
     await page.goto(path);
     await entrancesEnd(page); // the answers are drawn again once the address is read
     const controls = await page.evaluate(() => {
       const all = [
-        ...document.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input, select"),
+        ...document.querySelectorAll<HTMLElement>("a[href], button:not(:disabled), input, select, textarea"),
       ].filter((el) => !el.closest("nextjs-portal"));
       all.forEach((el, i) => el.setAttribute("data-stop", String(i)));
       return all.length;
@@ -88,9 +126,11 @@ for (const path of ["/", "/messages", "/items/sohan", "/items", "/design-system"
 }
 
 test("every control is at least 44 by 44 pixels", async ({ page }) => {
+  await save(page, MAKER_PAGES[0]);
   await page.setViewportSize({ width: 360, height: 800 });
-  for (const path of ["/", "/design-system", "/no-such-page", ...NEW_PAGES]) {
+  for (const path of ["/", "/design-system", "/no-such-page", ...NEW_PAGES, ...MAKER_PAGES]) {
     await page.goto(path);
+    await page.waitForLoadState("networkidle");
     const small = await page.evaluate(() =>
       [...document.querySelectorAll<HTMLElement>("a, button, label:has(input), input:not([type=checkbox]), select")]
         .filter((el) => !el.closest("nextjs-portal"))

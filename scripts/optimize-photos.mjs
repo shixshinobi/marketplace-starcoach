@@ -34,7 +34,11 @@ async function cut(id, path) {
   if (WHOLE.has(id)) {
     const room = Math.round((width * LEAF_RATIO - height) / 2);
     const more = { top: room, bottom: room, extendWith: "copy" };
-    return sharp(await photo.extend(more).toBuffer());
+    // The copied edge would run on as stripes.
+    const ground = await photo.clone().extend(more).toBuffer();
+    const smooth = await sharp(ground).blur(40).toBuffer();
+    const whole = [{ input: await photo.toBuffer(), left: 0, top: room }];
+    return sharp(await sharp(smooth).composite(whole).toBuffer());
   }
   const { x = 0.5, y = 0.5, zoom = 1 } = CUTS[id] ?? {};
   const cutWidth = Math.floor(Math.min(width, height / LEAF_RATIO) / zoom);
