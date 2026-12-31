@@ -1,15 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Leaf } from "@/components/Leaf/Leaf";
+import { Jadval } from "@/components/Jadval/Jadval";
 import { Pattern } from "@/components/Pattern/Pattern";
 import { TERMEH } from "@/motifs/crafts";
-import styles from "./LeafPhoto.module.css";
+import styles from "./FramedPhoto.module.css";
 
-type LeafPhotoProps = { src?: string; srcSet?: string; sizes?: string };
+type FramedPhotoProps = { src?: string; sizes?: string };
 
-/** A photo in the leaf frame, beside a text that names it. Without a working photo, the frame shows the pattern instead. */
-export function LeafPhoto({ src, srcSet, sizes }: LeafPhotoProps) {
+/** The bazaar's own photos, but not those of a سازنده, are there in two sizes. */
+const setOf = (src: string) =>
+  src.startsWith("/photos/") ? `${src} 480w, ${src.replace("-480.", "-800.")} 800w` : undefined;
+
+/** A photo in its ruled frame, beside a text that names it. Without a working photo, the frame shows the pattern instead. */
+export function FramedPhoto({ src, sizes }: FramedPhotoProps) {
   const image = useRef<HTMLImageElement>(null);
   const [brokenSrc, setBrokenSrc] = useState<string>();
 
@@ -20,13 +24,13 @@ export function LeafPhoto({ src, srcSet, sizes }: LeafPhotoProps) {
   }, [src]);
 
   return (
-    <Leaf>
+    <Jadval>
       {src && src !== brokenSrc ? (
         <img
           ref={image}
           src={src}
-          srcSet={srcSet}
-          sizes={srcSet && sizes}
+          srcSet={setOf(src)}
+          sizes={setOf(src) && sizes}
           alt=""
           loading="lazy"
           onError={() => setBrokenSrc(src)}
@@ -36,6 +40,6 @@ export function LeafPhoto({ src, srcSet, sizes }: LeafPhotoProps) {
           <Pattern unit={TERMEH} />
         </span>
       )}
-    </Leaf>
+    </Jadval>
   );
 }

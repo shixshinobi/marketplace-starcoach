@@ -1,13 +1,6 @@
 import { expect, it, vi } from "vitest";
 import { createGanjeh } from "./ganjeh";
-
-function memoryStorage(start?: string) {
-  const values = new Map(start === undefined ? [] : [["ganjeh", start]]);
-  return {
-    getItem: (key: string) => values.get(key) ?? null,
-    setItem: (key: string, value: string) => void values.set(key, value),
-  };
-}
+import { memoryStorage } from "./memoryStorage";
 
 it("puts the last saved ساخته first, and takes it out on a second press", () => {
   const storage = memoryStorage();
@@ -38,7 +31,7 @@ it("tells its listeners, until they stop listening", () => {
 });
 
 it("gives the same list until it changes, as React needs", () => {
-  const storage = memoryStorage('["jug"]');
+  const storage = memoryStorage({ ganjeh: '["jug"]' });
   const ganjeh = createGanjeh(() => storage);
   expect(ganjeh.ids()).toBe(ganjeh.ids());
 });
@@ -55,7 +48,7 @@ it("keeps working for this visit when the browser does not allow saving", () => 
 });
 
 it.each(["not json", '{"a":1}', "[1,null]", "null"])("starts empty from broken data (%s)", (broken) => {
-  expect(createGanjeh(() => memoryStorage(broken)).ids()).toEqual([]);
+  expect(createGanjeh(() => memoryStorage({ ganjeh: broken })).ids()).toEqual([]);
 });
 
 it("follows a change made in another tab", () => {

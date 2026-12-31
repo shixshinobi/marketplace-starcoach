@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { CraftEdge } from "@/components/CraftEdge/CraftEdge";
@@ -8,16 +10,23 @@ import { QUESTION } from "@/components/Question/Question";
 import { Rug } from "@/components/Rug/Rug";
 import { listUrl } from "@/lib/browse";
 import { giftUrl } from "@/lib/gifts";
-import type { homeSections } from "@/lib/homeSections";
+import { homeSections, type Picks } from "@/lib/homeSections";
 import type { Item } from "@/lib/item";
 import type { Maker } from "@/lib/maker";
+import { useAllItems } from "@/lib/useMyHojreh";
 import { GHALAMKAR, KHATAM, TERMEH } from "@/motifs/crafts";
 import styles from "./HomeSections.module.css";
 
-type HomeSectionsProps = { sections: ReturnType<typeof homeSections>; maker: Maker };
+type HomeSectionsProps = {
+  items: readonly Item[];
+  picks: Picks;
+  /** Of the week. */
+  maker: Maker;
+};
 
 /** The five sections under the question, always in this order; some wear the edge of a craft. */
-export function HomeSections({ sections, maker }: HomeSectionsProps) {
+export function HomeSections({ items, picks, maker }: HomeSectionsProps) {
+  const sections = homeSections(useAllItems(items), picks);
   return (
     <>
       <Section id="chosen" title="سرِ گنجه" note="دست‌چین این هفته‌ی بازارچه" items={sections.chosen} edge={<CraftEdge unit={KHATAM} height={26} />} />

@@ -5,6 +5,7 @@
 
 .item {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 
@@ -18,6 +19,12 @@
 .baha {
   font-size: 19px;
   font-weight: 700;
+}
+
+/* As the سازنده wrote it, with its line breaks. */
+.description {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 
 .row {

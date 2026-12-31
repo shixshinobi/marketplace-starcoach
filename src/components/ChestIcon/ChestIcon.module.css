@@ -1,0 +1,65 @@
+.chest {
+  flex: none;
+  overflow: visible;
+  inline-size: 28px;
+  block-size: 28px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.lid,
+.box {
+  fill: var(--surface);
+  transition: fill var(--fade) ease;
+}
+
+.lid {
+  /* The hinge is at the back corner. */
+  transform-origin: 28px 15px;
+}
+
+.chest {
+  transform-origin: 50% 100%;
+}
+
+.star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bands {
+  fill: none;
+}
+
+.clasp {
+  fill: var(--surface);
+  stroke-width: 1.4;
+}
+
+.star {
+  fill: var(--second);
+  stroke: none;
+  opacity: 0;
+}
+
+.chest[data-chest="full"] :is(.lid, .box) {
+  fill: color-mix(in srgb, var(--accent) 62%, var(--surface));
+}
+
+.chest[data-chest="full"] .clasp {
+  fill: var(--second);
+}
+
+/* A look inside, for whoever comes near. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .lid {
+    transition:
+      transform var(--lift) var(--ease-out),
+      fill var(--fade) ease;
+  }
+
+  :is(a, button):hover .chest:not([data-move]) .lid {
+    transform: rotate(16deg);
+  }
+}

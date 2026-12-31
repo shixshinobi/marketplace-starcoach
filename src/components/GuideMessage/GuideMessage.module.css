@@ -4,6 +4,14 @@
   justify-items: center;
 }
 
+/* On a phone the way on should be in view without scrolling, above the menu. */
+@media (max-width: 767px) {
+  .wrap > [data-character] {
+    inline-size: auto;
+    block-size: min(300px, 34svh);
+  }
+}
+
 .text {
   display: grid;
   gap: var(--space-2);

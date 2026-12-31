@@ -4,6 +4,13 @@ export function toPersianDigits(value: string | number): string {
   return String(value).replace(/\d/g, (digit) => PERSIAN_DIGITS[Number(digit)]);
 }
 
+/** Makes ۱۲ and ١٢ into 12, and drops what people and other apps put between digits, also what nobody can see. */
+export const plainDigits = (text: string) =>
+  text
+    .replace(/[۰-۹]/g, (digit) => String(digit.charCodeAt(0) - 0x06f0))
+    .replace(/[٠-٩]/g, (digit) => String(digit.charCodeAt(0) - 0x0660))
+    .replace(/[\s\u200b-\u200f\u202a-\u202e\u2066-\u2069,٬،()]/g, "");
+
 /** `baha` is in thousands of toman, the way makers write it. */
 export function formatBaha(baha?: number | null): string {
   const whole = Math.round(baha ?? 0);

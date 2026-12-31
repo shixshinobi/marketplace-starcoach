@@ -1,6 +1,6 @@
 import { type Item, newestFirst, worksOf } from "./item";
 
-type Picks = { makerOfTheWeek: string; chosen: readonly string[] };
+export type Picks = { makerOfTheWeek: string; chosen: readonly string[] };
 
 /** What stands in each section of the home page. */
 export function homeSections(items: readonly Item[], { makerOfTheWeek, chosen }: Picks) {

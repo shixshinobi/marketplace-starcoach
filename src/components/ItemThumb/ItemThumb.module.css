@@ -1,0 +1,16 @@
+.thumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.photo {
+  flex: none;
+  inline-size: 64px;
+}
+
+.text {
+  display: grid;
+  min-inline-size: 0;
+}

@@ -1,6 +1,6 @@
 import { expect, type Locator, test } from "@playwright/test";
 
-const frame = (card: Locator) => card.locator("[data-leaf]");
+const frame = (card: Locator) => card.locator("[data-frame]");
 const box = async (target: Locator) => (await target.boundingBox())!;
 
 test.beforeEach(async ({ page }) => {
@@ -14,7 +14,33 @@ test("wide and tall photos sit in equal frames without being stretched", async (
   const [a, b] = [await box(frame(tall)), await box(frame(wide))];
   expect(Math.abs(a.width - b.width)).toBeLessThan(1);
   expect(Math.abs(a.height - b.height)).toBeLessThan(1);
-  await expect(frame(wide).locator("img")).toHaveCSS("object-fit", "cover");
+  await expect(frame(wide).locator("img")).toHaveCSS("object-fit", "contain");
+});
+
+test("the whole photo is inside the ruled lines, with nothing of it cut", async ({ page }) => {
+  for (const path of ["/items", "/items/blue-mug", "/my-hojreh/new"]) {
+    await page.goto(path);
+    const all = page.locator("main [data-frame]");
+    await expect(all.first().locator("img")).toBeVisible();
+    const seen = await all.evaluateAll((frames) =>
+      frames.flatMap((frame) => {
+        const photo = frame.querySelector("img");
+        if (!photo) return [];
+        const [out, inside] = [frame.getBoundingClientRect(), photo.getBoundingClientRect()];
+        return {
+          margin: Math.min(inside.left - out.left, out.right - inside.right, inside.top - out.top, out.bottom - inside.bottom),
+          ratio: inside.height / inside.width,
+          round: getComputedStyle(photo.parentElement!).borderRadius,
+        };
+      }),
+    );
+    expect(seen.length).toBeGreaterThanOrEqual(3);
+    for (const { margin, ratio, round } of seen) {
+      expect(margin).toBeGreaterThanOrEqual(5);
+      expect(ratio).toBeCloseTo(1.12, 1);
+      expect(round).toBe("0px");
+    }
+  }
 });
 
 test("a very long name is cut to two lines and moves nothing", async ({ page }) => {

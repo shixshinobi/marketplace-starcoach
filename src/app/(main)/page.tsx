@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { CraftEdge } from "@/components/CraftEdge/CraftEdge";
 import { GanjehLink } from "@/components/GanjehLink/GanjehLink";
 import { HomeSections } from "@/components/HomeSections/HomeSections";
+import { MakerInvitation } from "@/components/MakerInvitation/MakerInvitation";
 import { Question } from "@/components/Question/Question";
 import { QuestionFromAddress } from "@/components/Question/QuestionFromAddress";
 import { TextLink } from "@/components/TextLink/TextLink";
@@ -9,7 +10,6 @@ import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { HOME } from "@/data/home";
 import { ITEMS } from "@/data/items";
 import { findMaker } from "@/data/makers";
-import { homeSections } from "@/lib/homeSections";
 import { TILES } from "@/motifs/crafts";
 import styles from "./home.module.css";
 
@@ -23,10 +23,8 @@ export default function BazaarPage() {
       <Suspense fallback={<Question answers={{ step: "start" }} items={ITEMS} isWaiting />}>
         <QuestionFromAddress items={ITEMS} />
       </Suspense>
-      <HomeSections
-        sections={homeSections(ITEMS, HOME)}
-        maker={findMaker(HOME.makerOfTheWeek)!}
-      />
+      <HomeSections items={ITEMS} picks={HOME} maker={findMaker(HOME.makerOfTheWeek)!} />
+      <MakerInvitation />
       <footer className={styles.footer}>
         <div className={styles.tiles}>
           <div>

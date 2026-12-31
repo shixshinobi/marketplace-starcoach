@@ -40,7 +40,7 @@ describe("makePictures", () => {
     expect([full.info.width, full.info.height]).toEqual([420, 840]);
   });
 
-  it("cuts a bust in the ratio of the leaf, centred on the head, and clears around it", async () => {
+  it("cuts a bust in the ratio of the frame, centred on the head, and clears around it", async () => {
     const { bust } = await makePictures(await drawOriginal(), { x: 0.5, y: 0.05 });
     expect(bust.info.height / bust.info.width).toBeCloseTo(1.12, 2);
     const { data, info } = await sharp(bust.data).raw().toBuffer({ resolveWithObject: true });

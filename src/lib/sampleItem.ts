@@ -1,4 +1,5 @@
 import type { Item } from "./item";
+import type { Answers } from "./itemForm";
 
 /** A plain ساخته for tests; give only what the test is about. */
 export const sampleItem = (given: Partial<Item> = {}): Item => ({
@@ -14,3 +15,13 @@ export const sampleItem = (given: Partial<Item> = {}): Item => ({
   publishedAt: "2026-12-01",
   ...given,
 });
+
+/** Every answer that a plain ساخته needs, for tests. */
+export const sampleAnswers = {
+  photo: "/photos/x-480.webp",
+  name: "تنگ",
+  category: "pottery",
+  baha: 350,
+  readiness: "ready",
+  shipping: "iran",
+} as const satisfies Answers;

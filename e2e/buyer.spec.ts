@@ -111,6 +111,80 @@ test("a saved ساخته is still in the گنجه after a reload", async ({ page
   expect(await names(page)).toEqual(["/items/sohan"]);
 });
 
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`saving ${reducedMotion === "reduce" ? "without motion only fills the chest" : "drops a star in the chest"}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/items/sohan");
+    const chest = page.getByRole("main").locator("button [data-chest]");
+    const moves = () =>
+      chest.evaluate((el) =>
+        el
+          .getAnimations({ subtree: true })
+          // Neither the fade of a colour nor the pointer that is over it.
+          .filter((a) => !("transitionProperty" in a))
+          .map((a) => Number(a.effect!.getComputedTiming().endTime)),
+      );
+    await page.getByRole("button", { name: "در گنجه‌ی من بگذار" }).click();
+    const running = await moves();
+    await expect(page.getByRole("button", { name: "در گنجه‌ی شماست" })).toBeVisible();
+    await expect(chest).toHaveAttribute("data-chest", "full");
+    if (reducedMotion === "reduce") return expect(running).toEqual([]);
+    expect(running).toHaveLength(3);
+    expect(Math.max(...running)).toBeLessThan(1000);
+    await page.reload();
+    await expect(chest).toHaveAttribute("data-chest", "full");
+    expect(await moves()).toEqual([]);
+  });
+}
+
+test("the label of the save button goes over into the other without a jump", async ({ page }) => {
+  await page.goto("/items/sohan");
+  const save = page.getByRole("button", { name: "در گنجه‌ی من بگذار" });
+  const before = await save.boundingBox();
+  await save.click();
+  const saved = page.getByRole("button", { name: "در گنجه‌ی شماست" });
+  const seen = await saved.evaluate((el) =>
+    [...el.querySelectorAll("[data-shown]")].map((face) =>
+      face.getAnimations().some((a) => (a as CSSTransition).transitionProperty === "opacity"),
+    ),
+  );
+  expect(seen).toEqual([true, true]);
+  await page.mouse.move(0, 0);
+  await expect.poll(() => saved.boundingBox()).toEqual(before);
+});
+
+for (const hasTouch of [false, true]) {
+  test(`the icon ${hasTouch ? "keeps still under a finger" : "answers the pointer"}`, async ({ browser }) => {
+    const context = await browser.newContext({ hasTouch, isMobile: hasTouch, viewport: { width: 390, height: 800 } });
+    const page = await context.newPage();
+    await page.goto("/items/sohan");
+    const handset = page.locator("main button [data-icon=phone] path");
+    const pose = () => handset.evaluate((el) => getComputedStyle(el).transform);
+    expect(await pose()).toBe("none");
+    await page.getByRole("button", { name: "تماس با سازنده" }).hover();
+    await page.waitForTimeout(300);
+    if (hasTouch) expect(await pose()).toBe("none");
+    else expect(await pose()).not.toBe("none");
+    await context.close();
+  });
+}
+
+test("the phone rings once when its number comes, and the menu says only its words", async ({ page }) => {
+  await page.goto("/items/sohan");
+  await expect(menu(page).getByRole("link")).toHaveText(["بازارچه", "پیام‌ها", "حجره‌ی من"]);
+  await expect(menu(page).getByRole("link", { name: "پیام‌ها", exact: true })).toBeVisible();
+  const runs = () =>
+    page.locator("main p [data-icon=phone]").evaluate((el) =>
+      el.getAnimations().map((a) => a.effect!.getTiming().iterations),
+    );
+  await page.getByRole("button", { name: "تماس با سازنده" }).click();
+  expect(await runs()).toEqual([1]);
+  await page.reload();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "تماس با سازنده" }).click();
+  expect(await runs()).toEqual([]);
+});
+
 test("a ساخته leads to the hojreh of its سازنده", async ({ page }) => {
   await page.goto("/items/blue-mug");
   await page.getByRole("link", { name: "حجره‌ی یوسف" }).click();
@@ -131,7 +205,7 @@ test("the home page says where its photos come from", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("link", { name: "عکس‌ها از کیست؟" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("عکس‌ها از کیست؟");
-  await expect(page.getByText(/^عکاس:/)).toHaveCount(24);
+  await expect(page.getByText(/^عکاس:/)).toHaveCount(28);
 });
 
 test("the pattern keeps still on the way into a ساخته, back, and on to another section", async ({ page }) => {

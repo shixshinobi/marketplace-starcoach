@@ -1,0 +1,151 @@
+.icon {
+  flex: none;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.normal {
+  inline-size: 26px;
+  block-size: 26px;
+}
+
+.large {
+  inline-size: 44px;
+  block-size: 44px;
+  stroke-width: 1.4;
+}
+
+.small {
+  inline-size: 20px;
+  block-size: 20px;
+  stroke-width: 2.2;
+}
+
+.warm {
+  fill: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+/* Covers what stands behind it. */
+.plain {
+  fill: var(--surface);
+}
+
+/* Drawn as it takes the place of another icon. */
+.tick {
+  stroke-width: 3.4;
+  stroke-dasharray: 1;
+  transition: stroke-dashoffset var(--draw) var(--ease-out);
+}
+
+[data-shown="false"] .tick {
+  stroke-dashoffset: 1;
+}
+
+.rings {
+  animation: ring var(--ring) var(--ease-in-out);
+}
+
+@keyframes ring {
+  20%,
+  60% {
+    transform: rotate(-14deg);
+  }
+
+  40%,
+  80% {
+    transform: rotate(14deg);
+  }
+}
+
+/* Under the pointer each does a little of what it stands for. Transitions, as pointers come and go;
+   not on touch screens, which would keep the look of the last tap. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .icon :is(g, path, circle) {
+    transition:
+      transform var(--lift) var(--ease-out),
+      stroke-dashoffset var(--draw) var(--ease-out);
+  }
+
+  :is(a, button, label):hover .awning {
+    transform: translateY(-2px);
+  }
+
+  :is(a, button, label):hover .word {
+    transform: translate(-1px, -1.5px);
+  }
+
+  :is(a, button, label):hover .reply {
+    transform: translate(1px, 1.5px);
+  }
+
+  .leftLeaf {
+    transform-origin: 7px 16px;
+  }
+
+  .rightLeaf {
+    transform-origin: 25px 16px;
+  }
+
+  :is(a, button, label):hover :is(.leftLeaf, .rightLeaf) {
+    transform: scaleX(0.72);
+  }
+
+  .handset {
+    transform-origin: 16px 16px;
+  }
+
+  :is(a, button, label):hover .handset {
+    transform: rotate(-14deg);
+  }
+
+  :is(a, button, label):hover .sheet {
+    transform: translate(2px, 1.5px);
+  }
+
+  .lens {
+    transform-origin: 16px 17.5px;
+  }
+
+  :is(a, button, label):hover .lens {
+    transform: scale(1.2);
+  }
+
+  .pen {
+    transform-origin: 4.5px 27.5px;
+  }
+
+  :is(a, button, label):hover .pen {
+    transform: rotate(-9deg);
+  }
+
+  .cover {
+    transform-origin: 27.5px 10px;
+  }
+
+  :is(a, button, label):hover .cover {
+    transform: translateY(-1px) rotate(12deg);
+  }
+
+  /* The things a سازنده chooses from are only lifted. */
+  .thing {
+    transition: transform var(--lift) var(--ease-out);
+  }
+
+  :is(a, button, label):hover .thing {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tick {
+    transition: none;
+  }
+
+  .rings {
+    animation: none;
+  }
+}

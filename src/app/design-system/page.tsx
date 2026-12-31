@@ -7,21 +7,29 @@ import { CraftEdge } from "@/components/CraftEdge/CraftEdge";
 import { Divider } from "@/components/Divider/Divider";
 import { EmptyChest } from "@/components/EmptyChest/EmptyChest";
 import { Field } from "@/components/Field/Field";
+import { SelectField } from "@/components/Field/SelectField";
+import { TextArea } from "@/components/Field/TextArea";
+import { Icon, type IconName } from "@/components/Icon/Icon";
 import { ItemCard } from "@/components/ItemCard/ItemCard";
+import { ItemThumb } from "@/components/ItemThumb/ItemThumb";
 import { MakerEmblem } from "@/components/MakerEmblem/MakerEmblem";
 import { MakerIntro } from "@/components/MakerIntro/MakerIntro";
 import { MakerTrust } from "@/components/MakerTrust/MakerTrust";
+import { NotKeptWarning } from "@/components/NotKept/NotKept";
 import { ReadinessTag } from "@/components/ReadinessTag/ReadinessTag";
 import { Rug } from "@/components/Rug/Rug";
 import { SaveButton } from "@/components/SaveButton/SaveButton";
 import { Shamseh } from "@/components/Shamseh/Shamseh";
+import { StepCount } from "@/components/StepCount/StepCount";
 import { TextLink } from "@/components/TextLink/TextLink";
 import { WovenTitle } from "@/components/WovenTitle/WovenTitle";
 import { MAKERS } from "@/data/makers";
+import { CATEGORIES } from "@/lib/categories";
 import { formatBaha } from "@/lib/format";
 import type { CardItem } from "@/lib/item";
 import { CRAFTS as MAKER_CRAFTS } from "@/lib/maker";
 import { GHALAMKAR, KHATAM, KILIM, TERMEH, TILES } from "@/motifs/crafts";
+import { ChoicesDemo } from "./ChoicesDemo";
 import { FormDemo } from "./FormDemo";
 import { MomentDemo } from "./MomentDemo";
 import { MotionDemo } from "./MotionDemo";
@@ -73,6 +81,19 @@ const TRUST = [
   MAKERS.find(({ score, hasSeal }) => score && hasSeal)!,
   MAKERS.find(({ score, hasSeal }) => score && !hasSeal)!,
   MAKERS.find(({ score }) => score === undefined)!,
+];
+
+const ICONS: [IconName, string][] = [
+  ["bazaar", "بازارچه"],
+  ["messages", "پیام‌ها"],
+  ["hojreh", "حجره"],
+  ["phone", "تماس"],
+  ["copy", "رونوشت"],
+  ["done", "انجام شد"],
+  ["camera", "عکس"],
+  ["edit", "ویرایش"],
+  ["remove", "برداشتن"],
+  ...CATEGORIES.map(({ id, label }): [IconName, string] => [id, label]),
 ];
 
 const POSES: [Pose, string][] = [
@@ -199,7 +220,29 @@ export default function DesignSystemPage() {
       </section>
 
       <section className={styles.section}>
+        <h2>آیکون‌ها</h2>
+        <div className={styles.row}>
+          <Icon name="pottery" size="small" />
+          <Icon name="pottery" />
+          <Icon name="pottery" size="large" />
+        </div>
+        <ul className={styles.swatches}>
+          {ICONS.map(([icon, name]) => (
+            <li key={icon}>
+              <Icon name={icon} />
+              <br />
+              {name}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className={styles.section}>
         <h2>فیلدها</h2>
+        <NotKeptWarning />
+        <ItemThumb answers={{ photo: "/photos/blue-mug-480.webp", name: "لیوان لاجوردی" }} />
+        <StepCount at={2} of={7} />
+        <ChoicesDemo />
         <div className={styles.columns}>
           <FormDemo />
           <Field
@@ -207,6 +250,14 @@ export default function DesignSystemPage() {
             defaultValue="چهارصد"
             error="بها را با رقم بنویسید، مثل ۴۰۰."
           />
+          <SelectField label="شهر شما" error="شهرتان را انتخاب کنید.">
+            <option value="">انتخاب کنید</option>
+          </SelectField>
+          <SelectField label="شهر شما">
+            <option>رشت</option>
+          </SelectField>
+          <TextArea label="توضیح ساخته (اختیاری)" hint="چه اندازه‌ای دارد؟" />
+          <TextArea label="توضیح ساخته" error="چند کلمه درباره‌ی ساخته بنویسید." />
         </div>
       </section>
 

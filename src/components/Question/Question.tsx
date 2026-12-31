@@ -32,7 +32,9 @@ export function Question({ answers, items, isWaiting }: QuestionProps) {
         <span className={isWaiting ? styles.waiting : undefined}>
           <Character pose="golab-ask" size="small" />
         </span>
-        <div className={styles.row}>{choices}</div>
+        <div data-fresh className={styles.row}>
+          {choices}
+        </div>
       </div>
     </MomentArea>
   );
@@ -94,7 +96,7 @@ function Gifts({ answers, items }: GiftsProps) {
       title={`پیشکش برای ${labelOf(RECIPIENTS, who)}، ${max === "any" ? "با هر بهایی" : labelOf(LIMITS, max)}`}
     >
       {shown.length > 0 ? (
-        <ul className={styles.gifts}>
+        <ul data-fresh className={styles.gifts}>
           {shown.map((item) => (
             <li key={item.id}>
               <ItemCard item={item} />
@@ -103,7 +105,7 @@ function Gifts({ answers, items }: GiftsProps) {
           ))}
         </ul>
       ) : (
-        <p>چنین پیشکشی هنوز به بازارچه نرسیده است. با بهای دیگری بپرسید.</p>
+        <p data-fresh>چنین پیشکشی هنوز به بازارچه نرسیده است. با بهای دیگری بپرسید.</p>
       )}
       <div className={styles.row}>
         {hasMore && (

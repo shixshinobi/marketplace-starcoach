@@ -1,0 +1,6 @@
+.warning {
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--second);
+  border-radius: var(--radius);
+  background: var(--surface);
+}

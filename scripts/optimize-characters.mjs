@@ -19,8 +19,8 @@ const CHARACTERS = [
 ];
 
 const BUST_HEIGHT = 0.36;
-/** The ratio of the leaf frame, as in `src/components/Leaf/Leaf.module.css`. */
-const LEAF_RATIO = 1.12;
+/** The ratio of the frame, as in `src/components/Jadval/Jadval.module.css`. */
+const FRAME_RATIO = 1.12;
 
 /** Clears nearly invisible pixels and the grey the originals hide under clear ones. */
 async function clean(original) {
@@ -34,7 +34,7 @@ async function clean(original) {
   return { data, info };
 }
 
-/** The whole figure without empty margins and, given a `head`, the bust in the leaf's ratio. */
+/** The whole figure without empty margins and, given a `head`, the bust in the ratio of the frame. */
 export async function makePictures(original, head) {
   const { data, info } = await clean(original);
   const image = () => sharp(data, { raw: info });
@@ -48,7 +48,7 @@ export async function makePictures(original, head) {
   if (!head) return { full };
 
   const height = Math.round(info.height * BUST_HEIGHT);
-  const width = Math.round(height / LEAF_RATIO);
+  const width = Math.round(height / FRAME_RATIO);
   const left = Math.round(info.width * head.x - width / 2);
   const top = Math.round(info.height * head.y);
   return { full, bust: await finish(image().extract({ left, top, width, height })) };

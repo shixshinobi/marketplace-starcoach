@@ -11,7 +11,7 @@ describe.each(ids)("%s", (id) => {
   it.each([
     [480, 60],
     [800, 200],
-  ])("has a light picture %i pixels wide in the ratio of the leaf", async (width, limit) => {
+  ])("has a light picture %i pixels wide in the ratio of the frame", async (width, limit) => {
     const path = `public/photos/${id}-${width}.webp`;
     expect(statSync(path).size).toBeLessThan(limit * KB);
     const size = await sharp(path).metadata();

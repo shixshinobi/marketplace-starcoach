@@ -1,0 +1,161 @@
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.form {
+  display: grid;
+  gap: var(--space-4);
+  max-inline-size: 460px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.note {
+  font-size: 14px;
+}
+
+/* Its line is always there, so that nothing jumps when the amount comes. */
+.amount {
+  min-block-size: 1.8em;
+  color: var(--main);
+  font-weight: 700;
+}
+
+.withPhoto {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.photo {
+  flex: none;
+  inline-size: 140px;
+}
+
+/* The input covers its label, so that a tap anywhere opens the camera or the gallery. */
+.file {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: var(--space-1);
+  min-block-size: 96px;
+  padding: var(--space-3);
+  border: 2px dashed var(--main);
+  border-radius: var(--radius-large);
+  background: var(--surface);
+  color: var(--main);
+  font-weight: 700;
+  text-align: center;
+  transition: background-color var(--fade) ease;
+}
+
+.file input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .file:hover {
+    background: var(--hover-surface);
+  }
+}
+
+.file:has(input:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.file:has(input:disabled) {
+  border-style: solid;
+  opacity: 0.7;
+}
+
+.samples {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.samples ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 110px));
+  gap: var(--space-3);
+}
+
+.sample {
+  display: block;
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transition: transform var(--press) var(--ease-out);
+}
+
+.sample:active {
+  transform: scale(0.97);
+}
+
+.preview {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.previewPhoto {
+  display: grid;
+  justify-items: center;
+  max-inline-size: 260px;
+}
+
+.preview .form {
+  max-inline-size: none;
+}
+
+.rows {
+  margin: 0;
+}
+
+.answer {
+  display: grid;
+  grid-template-columns: 5.5em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-2);
+  border-block-end: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.answer dt {
+  font-weight: 700;
+}
+
+.answer dd {
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .preview {
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sample {
+    transition: none;
+  }
+
+  .sample:active {
+    transform: none;
+  }
+}

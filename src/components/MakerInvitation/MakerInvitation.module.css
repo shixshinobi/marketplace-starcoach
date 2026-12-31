@@ -1,0 +1,37 @@
+.invitation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-5) var(--space-4);
+  border-block: 4px double var(--accent);
+}
+
+.text {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  max-inline-size: 52ch;
+}
+
+/* What people make: one thing of each kind. */
+.things {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, auto);
+  gap: var(--space-4) var(--space-5);
+  color: var(--main);
+}
+
+@media (max-width: 639px) {
+  .invitation {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .things {
+    grid-template-columns: repeat(6, auto);
+    justify-content: space-between;
+    gap: 0;
+  }
+}

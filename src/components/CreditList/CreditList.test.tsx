@@ -4,7 +4,7 @@ import { ITEMS } from "@/data/items";
 import { CreditList } from "./CreditList";
 
 it("names the photographer, the licence and the source of every photo", () => {
-  render(<CreditList items={ITEMS} />);
+  render(<CreditList photos={ITEMS} />);
   const credits = screen.getAllByRole("listitem");
   expect(credits).toHaveLength(24);
   const sohan = within(credits.find((credit) => credit.textContent?.includes("سوهان پسته‌ای"))!);

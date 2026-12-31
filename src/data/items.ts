@@ -3,7 +3,7 @@ import { findMaker } from "./makers";
 import type { PhotoId } from "./photoCredits";
 
 /* A ساخته has the id of its photo, and the city of its سازنده. */
-type SampleItem = Omit<Item, "city" | "photo" | "photoSet"> & { id: PhotoId };
+type SampleItem = Omit<Item, "city" | "photo"> & { id: PhotoId };
 
 const SAMPLES: SampleItem[] = [
   {
@@ -382,14 +382,10 @@ const SAMPLES: SampleItem[] = [
   },
 ];
 
-export const ITEMS: readonly Item[] = SAMPLES.map((item) => {
-  const file = (width: number) => `/photos/${item.id}-${width}.webp`;
-  return {
-    ...item,
-    city: findMaker(item.makerId)!.city,
-    photo: file(480),
-    photoSet: `${file(480)} 480w, ${file(800)} 800w`,
-  };
-});
+export const ITEMS: readonly Item[] = SAMPLES.map((item) => ({
+  ...item,
+  city: findMaker(item.makerId)!.city,
+  photo: `/photos/${item.id}-480.webp`,
+}));
 
 export const findItem = (id: string) => ITEMS.find((item) => item.id === id);

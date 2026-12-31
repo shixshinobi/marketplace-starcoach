@@ -20,7 +20,7 @@ export function HojrehView({ maker, items }: { maker: Maker; items: readonly Ite
             <p className={styles.city}>{cityName(maker.city)}</p>
           </div>
         </div>
-        <p>{maker.story}</p>
+        {maker.story && <p>{maker.story}</p>}
       </div>
       <MakerTrust maker={maker} />
       <section className={styles.works} aria-labelledby="works">

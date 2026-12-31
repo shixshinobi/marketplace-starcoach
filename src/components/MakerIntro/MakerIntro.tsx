@@ -21,7 +21,7 @@ export function MakerIntro({ maker, heading: Heading, headingId }: MakerIntroPro
         <Heading id={headingId}>
           {maker.name}، {cityName(maker.city)}
         </Heading>
-        <p>{maker.tagline}</p>
+        {maker.tagline && <p>{maker.tagline}</p>}
         <ButtonLink href={`/hojreh/${maker.id}`}>حجره‌ی {maker.name}</ButtonLink>
       </div>
     </div>

@@ -222,6 +222,8 @@ test.describe("with reduced motion", () => {
 
   test("a new section comes without any movement", async ({ page }) => {
     await page.goto("/");
+    // With the next page at hand there is nothing to wait for; the waiting motifs have their own test.
+    await page.waitForLoadState("networkidle");
     const before = await arrangement(page);
     await watchPattern(page);
     await go(page, "حجره‌ی من");

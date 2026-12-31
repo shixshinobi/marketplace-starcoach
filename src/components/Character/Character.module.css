@@ -11,7 +11,7 @@
 }
 
 .bust {
-  --leaf-ground: var(--accent);
+  --painting-ground: var(--accent);
   display: block;
   flex: none;
   inline-size: 112px;

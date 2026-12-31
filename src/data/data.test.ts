@@ -5,6 +5,7 @@ import { HOME } from "./home";
 import { ITEMS } from "./items";
 import { findMaker, MAKERS } from "./makers";
 import { PHOTO_CREDITS } from "./photoCredits";
+import { SAMPLE_PHOTOS } from "./samplePhotos";
 
 it("has 8 makers and 24 items, three from each maker, and no id twice", () => {
   expect(new Set(MAKERS.map(({ id }) => id)).size).toBe(8);
@@ -29,7 +30,7 @@ describe.each(ITEMS.map((item) => [item.id, item] as const))("%s", (_id, item) =
     expect(item.photo).toBe(`/photos/${item.id}-480.webp`);
   });
   it("says what a خریدار needs to know", () => {
-    expect(item.description.length).toBeGreaterThan(40);
+    expect(item.description?.length).toBeGreaterThan(40);
     if (item.category === "food") {
       expect(item.food?.ingredients).toBeTruthy();
       expect(item.food?.keepsFor).toBeTruthy();
@@ -37,6 +38,15 @@ describe.each(ITEMS.map((item) => [item.id, item] as const))("%s", (_id, item) =
     if (item.readiness === "made-to-order") expect(item.makingDays).toBeGreaterThan(0);
     if (item.gift) expect(item.gift.why).toBeTruthy();
   });
+});
+
+it("lends sample photos that no other ساخته has", () => {
+  expect(SAMPLE_PHOTOS).toHaveLength(4);
+  const taken = new Set(ITEMS.map(({ photo }) => photo));
+  for (const { id, photo } of SAMPLE_PHOTOS) {
+    expect(PHOTO_CREDITS).toHaveProperty(id);
+    expect(taken).not.toContain(photo);
+  }
 });
 
 it("has numbers that cannot ring at anyone's home: they are one digit short", () => {

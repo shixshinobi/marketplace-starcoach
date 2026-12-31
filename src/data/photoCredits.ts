@@ -175,6 +175,36 @@ export const PHOTO_CREDITS = {
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     source: "https://commons.wikimedia.org/wiki/File:166_Palau_del_Rei_San%C3%A7_(Valldemossa),_atuells_d%27aram.jpg",
   },
+  // These four are lent to a سازنده who only wants to try the form.
+  "sample-bowl": {
+    title: "Light green ceramic bowl 1",
+    author: "W.carter",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Light_green_ceramic_bowl_1.jpg",
+  },
+  "sample-ring": {
+    title: "2 silver and mokume rings",
+    author: "Mauro Cateb",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    source: "https://commons.wikimedia.org/wiki/File:2_silver_and_mokume_rings..jpg",
+  },
+  "sample-embroidery": {
+    title: "Mirror-embroidered-pillow4",
+    author: "Sr3207",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Mirror-embroidered-pillow4.jpg",
+  },
+  "sample-jam": {
+    title: "Jam and toast",
+    author: "Harry Wood",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    source: "https://commons.wikimedia.org/wiki/File:Jam_and_toast.jpg",
+  },
 } as const satisfies Record<string, PhotoCredit>;
 
 export type PhotoId = keyof typeof PHOTO_CREDITS;
+export type SamplePhotoId = Extract<PhotoId, `sample-${string}`>;
