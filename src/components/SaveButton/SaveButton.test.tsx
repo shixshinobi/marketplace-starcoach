@@ -22,6 +22,20 @@ it("puts the ساخته in the گنجه and says so, then takes it out again", a
   expect(ganjeh.ids()).toEqual([]);
 });
 
+it("shows a chest that takes the star in and gives it back, but stands still until it is pressed", async () => {
+  ganjeh.toggle("ring");
+  const { container } = render(<SaveButton itemId="ring" />);
+  const chest = () => container.querySelector("[data-chest]");
+  expect(chest()).toHaveAttribute("data-chest", "full");
+  expect(chest()).not.toHaveAttribute("data-move");
+  await userEvent.click(screen.getByRole("button"));
+  expect(chest()).toHaveAttribute("data-chest", "empty");
+  expect(chest()).toHaveAttribute("data-move", "out");
+  await userEvent.click(screen.getByRole("button"));
+  expect(chest()).toHaveAttribute("data-chest", "full");
+  expect(chest()).toHaveAttribute("data-move", "in");
+});
+
 it("knows a ساخته that is already there", () => {
   ganjeh.toggle("ring");
   render(<SaveButton itemId="ring" />);

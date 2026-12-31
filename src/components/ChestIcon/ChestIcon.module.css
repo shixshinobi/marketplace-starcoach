@@ -1,0 +1,149 @@
+.chest {
+  flex: none;
+  overflow: visible;
+  inline-size: 28px;
+  block-size: 28px;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.lid,
+.box {
+  fill: var(--surface);
+  transition: fill var(--fade) ease;
+}
+
+.lid {
+  /* The hinge is at the back corner. */
+  transform-origin: 28px 15px;
+}
+
+.chest {
+  transform-origin: 50% 100%;
+}
+
+.star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.bands {
+  fill: none;
+}
+
+.clasp {
+  fill: var(--surface);
+  stroke-width: 1.4;
+}
+
+.star {
+  fill: var(--second);
+  stroke: none;
+  opacity: 0;
+}
+
+.chest[data-chest="full"] :is(.lid, .box) {
+  fill: color-mix(in srgb, var(--accent) 62%, var(--surface));
+}
+
+.chest[data-chest="full"] .clasp {
+  fill: var(--second);
+}
+
+/* The label changes at once; this only shows where the ساخته went. */
+.chest[data-move="in"] {
+  animation: settle 620ms var(--ease-out);
+}
+
+.chest[data-move="in"] .lid {
+  animation: open-in 620ms var(--ease-in-out);
+}
+
+.chest[data-move="in"] .star {
+  animation: fall-in 620ms var(--ease-in-out);
+}
+
+.chest[data-move="out"] .lid {
+  animation: open-out 460ms var(--ease-in-out);
+}
+
+.chest[data-move="out"] .star {
+  animation: rise-out 460ms var(--ease-out);
+}
+
+@keyframes open-in {
+  25%,
+  60% {
+    transform: rotate(64deg);
+  }
+
+  85% {
+    transform: rotate(-3deg);
+  }
+}
+
+@keyframes fall-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-19px) rotate(-60deg);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translateY(-14px) rotate(-40deg);
+  }
+
+  62% {
+    opacity: 1;
+    transform: translateY(7px);
+  }
+
+  63%,
+  100% {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+}
+
+@keyframes settle {
+  0%,
+  72% {
+    transform: none;
+  }
+
+  84% {
+    transform: scale(1.08, 0.9);
+  }
+}
+
+@keyframes open-out {
+  30%,
+  55% {
+    transform: rotate(64deg);
+  }
+}
+
+@keyframes rise-out {
+  0%,
+  20% {
+    opacity: 1;
+    transform: translateY(7px);
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-19px) rotate(60deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chest[data-move],
+  .chest[data-move] :is(.lid, .star) {
+    animation: none;
+  }
+}

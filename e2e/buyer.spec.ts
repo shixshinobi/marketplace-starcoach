@@ -111,6 +111,31 @@ test("a saved ساخته is still in the گنجه after a reload", async ({ page
   expect(await names(page)).toEqual(["/items/sohan"]);
 });
 
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`saving ${reducedMotion === "reduce" ? "without motion only fills the chest" : "drops a star in the chest"}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/items/sohan");
+    const chest = page.getByRole("main").locator("button [data-chest]");
+    const moves = () =>
+      chest.evaluate((el) =>
+        el
+          .getAnimations({ subtree: true })
+          .filter((a) => "animationName" in a)
+          .map((a) => Number(a.effect!.getComputedTiming().endTime)),
+      );
+    await page.getByRole("button", { name: "در گنجه‌ی من بگذار" }).click();
+    const running = await moves();
+    await expect(page.getByRole("button", { name: "در گنجه‌ی شماست" })).toBeVisible();
+    await expect(chest).toHaveAttribute("data-chest", "full");
+    if (reducedMotion === "reduce") return expect(running).toEqual([]);
+    expect(running).toHaveLength(3);
+    expect(Math.max(...running)).toBeLessThan(1000);
+    await page.reload();
+    await expect(chest).toHaveAttribute("data-chest", "full");
+    expect(await moves()).toEqual([]);
+  });
+}
+
 test("a ساخته leads to the hojreh of its سازنده", async ({ page }) => {
   await page.goto("/items/blue-mug");
   await page.getByRole("link", { name: "حجره‌ی یوسف" }).click();
