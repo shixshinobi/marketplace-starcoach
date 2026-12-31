@@ -68,6 +68,16 @@
   padding: var(--space-5) var(--space-4) calc(var(--menu-height) + var(--space-5) + env(safe-area-inset-bottom, 0px));
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .menu a {
+    transition: background-color var(--fade) ease;
+  }
+
+  .menu a:hover {
+    background: color-mix(in srgb, var(--main) 9%, var(--surface));
+  }
+}
+
 @media (min-width: 768px) {
   .header {
     position: sticky;

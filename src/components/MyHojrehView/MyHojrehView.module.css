@@ -65,6 +65,12 @@
 }
 
 .asking {
+  transition: opacity 180ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+
   display: grid;
   gap: var(--space-2);
   overflow-wrap: anywhere;

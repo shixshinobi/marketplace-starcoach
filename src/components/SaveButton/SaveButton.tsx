@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { ChestIcon } from "@/components/ChestIcon/ChestIcon";
+import { Swap } from "@/components/Swap/Swap";
 import { ganjeh } from "@/lib/ganjeh";
 import { useGanjeh } from "@/lib/useGanjeh";
 
@@ -10,6 +11,7 @@ import { useGanjeh } from "@/lib/useGanjeh";
 export function SaveButton({ itemId }: { itemId: string }) {
   const isSaved = useGanjeh()?.includes(itemId) ?? false;
   const [move, setMove] = useState<"in" | "out">();
+  const [news, setNews] = useState("");
   return (
     <>
       <Button
@@ -17,14 +19,15 @@ export function SaveButton({ itemId }: { itemId: string }) {
         onClick={() => {
           ganjeh.toggle(itemId);
           setMove(isSaved ? "out" : "in");
+          setNews(isSaved ? "از گنجه‌ی شما برداشته شد" : "در گنجه‌ی شما گذاشته شد");
         }}
+        onPointerLeave={() => setMove(undefined)}
       >
         <ChestIcon isFull={isSaved} move={move} />
-        {isSaved ? "در گنجه‌ی شماست" : "در گنجه‌ی من بگذار"}
+        <Swap isSecond={isSaved} first="در گنجه‌ی من بگذار" second="در گنجه‌ی شماست" />
       </Button>
       <span role="status" className="visually-hidden">
-        {move === "in" && "در گنجه‌ی شما گذاشته شد"}
-        {move === "out" && "از گنجه‌ی شما برداشته شد"}
+        {news}
       </span>
     </>
   );

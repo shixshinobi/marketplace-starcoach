@@ -4,9 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/Button/Button";
 import { ButtonLink } from "@/components/ButtonLink/ButtonLink";
 import { Icon } from "@/components/Icon/Icon";
+import { Swap } from "@/components/Swap/Swap";
 import { formatPhone } from "@/lib/format";
 import { isSamplePhone } from "@/lib/itemForm";
 import styles from "./ContactMaker.module.css";
+
+/** In milliseconds: long enough to read two words. */
+const COPIED_FOR = 2000;
 
 /** Shows the phone number of a سازنده once the خریدار asks for it. */
 export function ContactMaker({ name, phone }: { name: string; phone: string }) {
@@ -18,6 +22,13 @@ export function ContactMaker({ name, phone }: { name: string; phone: string }) {
   useEffect(() => {
     if (isOpen) box.current?.focus();
   }, [isOpen]);
+
+  // The button offers itself again once the news was seen.
+  useEffect(() => {
+    if (copied !== "yes") return;
+    const timer = setTimeout(() => setCopied(undefined), COPIED_FOR);
+    return () => clearTimeout(timer);
+  }, [copied]);
 
   async function copy() {
     try {
@@ -50,14 +61,20 @@ export function ContactMaker({ name, phone }: { name: string; phone: string }) {
           زنگ بزنید
         </ButtonLink>
         <Button variant="quiet" onClick={copy}>
-          <Icon name={copied === "yes" ? "done" : "copy"} />
-          رونوشت شماره
+          <Swap
+            isSecond={copied === "yes"}
+            first={<Icon name="copy" />}
+            second={<Icon name="done" />}
+          />
+          <Swap isSecond={copied === "yes"} first="رونوشت شماره" second="رونوشت شد" />
         </Button>
       </div>
-      <p role="status">
-        {copied === "yes" && "رونوشت شد"}
-        {copied === "failed" && "رونوشت نشد. شماره را خودتان بنویسید."}
-      </p>
+      <div role="status">
+        {copied === "yes" && <span className="visually-hidden">رونوشت شد</span>}
+        {copied === "failed" && (
+          <p className={styles.failed}>رونوشت نشد. شماره را خودتان بنویسید.</p>
+        )}
+      </div>
       {isSamplePhone(phone) && (
         <p className={styles.note}>این شماره نمونه است و کسی پشت خط نیست.</p>
       )}

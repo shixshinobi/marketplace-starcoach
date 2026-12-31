@@ -1,0 +1,36 @@
+.swap {
+  display: inline-grid;
+}
+
+/* A transition, so that a quick second press turns back from wherever it is.
+   The blur joins the two faces into one while both can be seen. */
+.face {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    filter 200ms var(--ease-out);
+}
+
+.face[data-shown="false"] {
+  opacity: 0;
+  filter: blur(2px);
+  transform: translateY(35%);
+  user-select: none;
+}
+
+/* The first one leaves upwards and comes back from there. */
+.face[data-shown="false"]:first-child {
+  transform: translateY(-35%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face,
+  .face[data-shown="false"],
+  .face[data-shown="false"]:first-child {
+    filter: none;
+    transform: none;
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 
-import { type ReactNode, useEffect, useId, useRef } from "react";
+import { type ReactNode, useId, useLayoutEffect, useRef } from "react";
+import { prefersReducedMotion } from "@/motion/prefersReducedMotion";
 import styles from "./MomentArea.module.css";
 
 type MomentAreaProps = {
@@ -14,6 +15,21 @@ type MomentAreaProps = {
   children?: ReactNode;
 };
 
+/** The new title and answers come in one after the other; who and what stays, such as the guide, does not move. */
+function comeIn(area: HTMLElement | null) {
+  const from = prefersReducedMotion()
+    ? { opacity: 0 }
+    : { opacity: 0, transform: "translateY(8px)" };
+  area?.querySelectorAll(":scope > h2, [data-fresh]").forEach((part, i) => {
+    part.animate([from, {}], {
+      duration: 220,
+      delay: i * 40,
+      easing: "cubic-bezier(0.23, 1, 0.32, 1)",
+      fill: "backwards",
+    });
+  });
+}
+
 /** The one part of a page that changes with the moment; everything around it stays put. */
 export function MomentArea({ id, moment, title, ornament, children }: MomentAreaProps) {
   const titleId = useId();
@@ -21,9 +37,10 @@ export function MomentArea({ id, moment, title, ornament, children }: MomentArea
   const heading = useRef<HTMLHeadingElement>(null);
   const shown = useRef(moment);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (shown.current === moment) return;
     shown.current = moment;
+    comeIn(area.current);
     // The pressed button is usually gone by now, which leaves focus on the body.
     const focused = document.activeElement;
     const isOurs = !focused || focused === document.body || area.current?.contains(focused);

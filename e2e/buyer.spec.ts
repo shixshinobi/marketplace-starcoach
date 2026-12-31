@@ -120,7 +120,8 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       chest.evaluate((el) =>
         el
           .getAnimations({ subtree: true })
-          .filter((a) => "animationName" in a)
+          // Neither the fade of a colour nor the pointer that is over it.
+          .filter((a) => !("transitionProperty" in a))
           .map((a) => Number(a.effect!.getComputedTiming().endTime)),
       );
     await page.getByRole("button", { name: "در گنجه‌ی من بگذار" }).click();
@@ -133,6 +134,38 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await page.reload();
     await expect(chest).toHaveAttribute("data-chest", "full");
     expect(await moves()).toEqual([]);
+  });
+}
+
+test("the label of the save button goes over into the other without a jump", async ({ page }) => {
+  await page.goto("/items/sohan");
+  const save = page.getByRole("button", { name: "در گنجه‌ی من بگذار" });
+  const before = await save.boundingBox();
+  await save.click();
+  const saved = page.getByRole("button", { name: "در گنجه‌ی شماست" });
+  const seen = await saved.evaluate((el) =>
+    [...el.querySelectorAll("[data-shown]")].map((face) =>
+      face.getAnimations().some((a) => (a as CSSTransition).transitionProperty === "opacity"),
+    ),
+  );
+  expect(seen).toEqual([true, true]);
+  await page.mouse.move(0, 0);
+  await expect.poll(() => saved.boundingBox()).toEqual(before);
+});
+
+for (const hasTouch of [false, true]) {
+  test(`the icon ${hasTouch ? "keeps still under a finger" : "answers the pointer"}`, async ({ browser }) => {
+    const context = await browser.newContext({ hasTouch, isMobile: hasTouch, viewport: { width: 390, height: 800 } });
+    const page = await context.newPage();
+    await page.goto("/items/sohan");
+    const handset = page.locator("main button [data-icon=phone] path");
+    const pose = () => handset.evaluate((el) => getComputedStyle(el).transform);
+    expect(await pose()).toBe("none");
+    await page.getByRole("button", { name: "تماس با سازنده" }).hover();
+    await page.waitForTimeout(300);
+    if (hasTouch) expect(await pose()).toBe("none");
+    else expect(await pose()).not.toBe("none");
+    await context.close();
   });
 }
 

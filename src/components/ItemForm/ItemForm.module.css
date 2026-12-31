@@ -1,3 +1,9 @@
+.content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
 .form {
   display: grid;
   gap: var(--space-4);
@@ -69,6 +75,7 @@
   color: var(--main);
   font-weight: 700;
   text-align: center;
+  transition: background-color var(--fade) ease;
 }
 
 .file input {
@@ -78,6 +85,12 @@
   block-size: 100%;
   opacity: 0;
   cursor: pointer;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .file:hover {
+    background: color-mix(in srgb, var(--main) 9%, var(--surface));
+  }
 }
 
 .file:has(input:focus-visible) {

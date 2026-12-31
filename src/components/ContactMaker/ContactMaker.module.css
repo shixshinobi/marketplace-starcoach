@@ -7,6 +7,19 @@
   background: var(--tint);
 }
 
+/* They only come after a press, and grow out of the place of the button. */
+.box,
+.failed {
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 .digits {
   display: flex;
   align-items: center;
@@ -23,4 +36,11 @@
 
 .note {
   font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .box,
+  .failed {
+    transition-property: opacity;
+  }
 }

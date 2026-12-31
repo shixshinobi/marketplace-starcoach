@@ -30,6 +30,12 @@
 }
 
 .error {
+  transition: opacity 180ms var(--ease-out);
+
+  @starting-style {
+    opacity: 0;
+  }
+
   color: var(--second);
   font-weight: 700;
 }

@@ -18,7 +18,9 @@
   font-weight: 700;
   line-height: 1.6;
   cursor: pointer;
-  transition: transform var(--press) var(--ease-out);
+  transition:
+    transform var(--press) var(--ease-out),
+    background-color var(--fade) ease;
 }
 
 .choice:active {
@@ -30,9 +32,19 @@
   color: var(--on-main);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .choice:hover {
+    background: color-mix(in srgb, var(--main) 9%, var(--surface));
+  }
+
+  .choice[aria-pressed="true"]:hover {
+    background: color-mix(in srgb, var(--main) 86%, var(--ink));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .choice {
-    transition: none;
+    transition: background-color var(--fade) ease;
   }
 
   .choice:active {

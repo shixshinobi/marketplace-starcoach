@@ -40,7 +40,9 @@ export function ItemForm(props: ItemFormProps) {
       {count && <StepCount {...count} />}
       <MomentArea moment={step} title={title}>
         {step !== "preview" && step !== "photo" && <SoFar answers={answers} />}
-        {content}
+        <div data-fresh className={styles.content}>
+          {content}
+        </div>
       </MomentArea>
     </>
   );
