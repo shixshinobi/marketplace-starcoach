@@ -79,18 +79,25 @@ test("a new سازنده gets from the home page to the ویترین", async ({ 
   await expect(page.getByText("۲۵ ساخته")).toBeVisible();
 });
 
-test("the whole form can be filled in without a mouse", async ({ page }) => {
-  await page.goto("/my-hojreh/new");
+test("a سازنده gets from the home page to the ویترین without a mouse", async ({ page }) => {
+  test.slow(); // every stop on the way is one press of Tab
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
   /** Goes on with Tab until it stands on this control. */
-  const reach = async (name: string | RegExp, role: "button" | "textbox" | "combobox" = "button") => {
+  const reach = async (name: string | RegExp, role: "button" | "link" | "textbox" | "combobox" = "button") => {
     const target = page.getByRole(role, { name });
     await expect(target).toBeVisible();
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 80; i++) {
       if (await target.evaluate((el) => el === document.activeElement)) return;
       await page.keyboard.press("Tab");
     }
     throw new Error(`Tab does not reach ${name}`);
   };
+  await reach("ساخته‌تان را بگذارید", "link");
+  await page.keyboard.press("Enter");
+  await reach("نخستین ساخته را بگذارید", "link");
+  await page.keyboard.press("Enter");
   await reach("عکس نمونه، مربای خانگی");
   await page.keyboard.press("Enter");
   await expect(question(page, "نامش را چه می‌گذارید؟")).toBeFocused();
@@ -124,6 +131,11 @@ test("the whole form can be filled in without a mouse", async ({ page }) => {
   await reach("گذاشتن در ویترین");
   await page.keyboard.press("Enter");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("«مربای تمشک» به ویترین رسید");
+  await reach("رفتن به بازارچه", "link");
+  await page.keyboard.press("Enter");
+  await expect(
+    page.getByRole("region", { name: "تازه از حجره‌ها" }).getByRole("listitem").first(),
+  ).toContainText("مربای تمشک");
 });
 
 test("a phone's photo is made small, stands upright, forgets its place and goes nowhere", async ({ page }) => {
@@ -239,6 +251,7 @@ test("a second ساخته asks nothing about the سازنده, and an edit waits
   await page.getByRole("link", { name: "عوض کردن بها" }).click();
   await page.getByLabel("بها به هزار تومان").fill("۵۰۰");
   await page.keyboard.press("Enter");
+  await expect(question(page, "در ویترین چنین دیده می‌شود")).toBeVisible();
   await expect(page.getByText("۵۰۰ هزار تومان")).toBeVisible();
   const other = await page.context().newPage();
   await other.goto("/items");
@@ -259,6 +272,7 @@ test("an edit that was left changes nothing", async ({ page }) => {
   await page.getByRole("link", { name: "عوض کردن بها" }).click();
   await page.getByLabel("بها به هزار تومان").fill("۵۰۰");
   await page.keyboard.press("Enter");
+  await expect(question(page, "در ویترین چنین دیده می‌شود")).toBeVisible();
   await expect(page.getByText("۵۰۰ هزار تومان")).toBeVisible();
   await page.goto("/my-hojreh");
   await expect(cards(page).first()).toContainText("۳۵۰ هزار تومان");

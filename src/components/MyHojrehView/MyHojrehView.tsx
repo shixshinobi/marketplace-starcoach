@@ -20,7 +20,7 @@ const NEW = "/my-hojreh/new";
 export function MyHojrehView() {
   const mine = useMyHojreh();
   const [removed, setRemoved] = useState<string>();
-  const news = useRef<HTMLParagraphElement>(null);
+  const news = useRef<HTMLDivElement>(null);
 
   // The pressed button went away with its ساخته.
   useEffect(() => {
@@ -32,9 +32,9 @@ export function MyHojrehView() {
   const items = newestFirst(myItems(mine));
   return (
     <div className={styles.page}>
-      <p ref={news} role="status" tabIndex={-1} className={styles.news}>
+      <div ref={news} role="status" tabIndex={-1} className={styles.news}>
         {removed && `«${removed}» از ویترین برداشته شد.`}
-      </p>
+      </div>
       {items.length === 0 || !maker ? (
         <Start draft={draft} isKnown={maker !== undefined} />
       ) : (
