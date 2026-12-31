@@ -1,0 +1,50 @@
+/* The drawings are made by `npm run frames` from the colours in tokens.css. */
+.frame {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  inline-size: 100%;
+}
+
+/* A ground under the margin, so that no hairline shows where two pieces of it meet. */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  background: var(--second);
+}
+
+/* A whole number of pixels keeps the ruled lines straight past the corners. */
+.margin {
+  --width: round(clamp(14px, 11cqi, 52px), 1px);
+  position: relative;
+  display: block;
+  border: var(--width) solid transparent;
+  border-image: url(/frames/katibe.svg) 46 / var(--width) / 0 round;
+}
+
+/* A photo of another shape stands whole on the ground, as a painting on its page.
+   `scripts/optimize-photos.mjs` and `scripts/optimize-characters.mjs` cut to the same ratio. */
+.painting {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1 / 1.12;
+  background: var(--painting-ground, var(--surface));
+}
+
+.painting img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+}
+
+/* Here the plaques could not be read any more; larger and fewer flowers can. */
+@container (max-width: 130px) {
+  .margin {
+    --width: round(clamp(8px, 11cqi, 13px), 1px);
+    border-image-source: url(/frames/katibe-small.svg);
+    border-image-slice: 20;
+  }
+}

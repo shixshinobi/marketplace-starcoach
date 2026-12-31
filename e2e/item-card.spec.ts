@@ -17,7 +17,7 @@ test("wide and tall photos sit in equal frames without being stretched", async (
   await expect(frame(wide).locator("img")).toHaveCSS("object-fit", "contain");
 });
 
-test("the whole photo is inside the ruled lines, with nothing of it cut", async ({ page }) => {
+test("the whole photo is inside the painted margin, with nothing of it cut", async ({ page }) => {
   for (const path of ["/items", "/items/blue-mug", "/my-hojreh/new"]) {
     await page.goto(path);
     const all = page.locator("main [data-frame]");
@@ -40,6 +40,25 @@ test("the whole photo is inside the ruled lines, with nothing of it cut", async 
       expect(ratio).toBeCloseTo(1.12, 1);
       expect(round).toBe("0px");
     }
+  }
+});
+
+test("the margin is really painted, and a small one more simply", async ({ page }) => {
+  const drawing = (target: Locator) =>
+    target.locator("[data-frame] > span").first().evaluate((el) => {
+      const { borderImageSource, borderTopWidth } = getComputedStyle(el);
+      return { file: borderImageSource.match(/([\w-]+\.svg)/)?.[1], width: Number.parseFloat(borderTopWidth) };
+    });
+  await page.goto("/items/blue-mug");
+  const large = await drawing(page.locator("main"));
+  await page.goto("/my-hojreh/new");
+  const small = await drawing(page.getByRole("button", { name: /عکس نمونه/ }).first());
+  expect([large.file, small.file]).toEqual(["katibe.svg", "katibe-small.svg"]);
+  // A part of a pixel would let the lines slip beside the corners.
+  expect([large.width % 1, small.width % 1]).toEqual([0, 0]);
+  for (const file of ["katibe.svg", "katibe-small.svg"]) {
+    const answer = await page.request.get(`/frames/${file}`);
+    expect(answer.headers()["content-type"]).toContain("image/svg+xml");
   }
 });
 

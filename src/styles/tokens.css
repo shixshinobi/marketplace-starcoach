@@ -8,6 +8,8 @@
   --bg: #eff8f8;
   --surface: #fdfcf7;
   --ink: #0a2b30;
+  /* Under gold, in the margin of the photos. */
+  --deep: #0d525c;
 
   /* Pure white is only for text on the main colour. */
   --on-main: #ffffff;
